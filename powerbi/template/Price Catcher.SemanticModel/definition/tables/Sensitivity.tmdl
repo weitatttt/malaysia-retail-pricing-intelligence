@@ -1,0 +1,83 @@
+table Sensitivity
+	lineageTag: c00ac623-c5ca-5a47-88b3-469b08481393
+
+	column alternative
+		dataType: string
+		lineageTag: a6cdf77a-f354-56ee-8c0f-e9720332e2fe
+		summarizeBy: none
+		sourceColumn: alternative
+
+	column base_queue
+		dataType: int64
+		formatString: 0
+		lineageTag: a3aa2120-1a2b-57ee-8881-3827ad76f667
+		summarizeBy: none
+		sourceColumn: base_queue
+
+	column alternative_queue
+		dataType: int64
+		formatString: 0
+		lineageTag: 965fdd80-8b53-536a-b8fb-75606652d0e7
+		summarizeBy: none
+		sourceColumn: alternative_queue
+
+	column shared_same_direction
+		dataType: int64
+		formatString: 0
+		lineageTag: 42db024e-1a6e-57d7-8893-541362b77547
+		summarizeBy: none
+		sourceColumn: shared_same_direction
+
+	column added
+		dataType: int64
+		formatString: 0
+		lineageTag: b54a595a-0b5e-5ce7-a33f-43c98cfaacb8
+		summarizeBy: none
+		sourceColumn: added
+
+	column removed
+		dataType: int64
+		formatString: 0
+		lineageTag: 7946efb0-d2ee-5e13-9d62-c21512139772
+		summarizeBy: none
+		sourceColumn: removed
+
+	column queue_jaccard
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: e09b83a2-d567-56ae-8393-c070861aa07f
+		summarizeBy: none
+		sourceColumn: queue_jaccard
+
+	column top_k_overlap
+		dataType: int64
+		formatString: 0
+		lineageTag: fd27545d-d234-5e1b-af54-78d650c91726
+		summarizeBy: none
+		sourceColumn: top_k_overlap
+
+	column base_top_k_size
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f9a56c2-d008-531a-87f1-068b66e165a8
+		summarizeBy: none
+		sourceColumn: base_top_k_size
+
+	column alternative_top_k_size
+		dataType: int64
+		formatString: 0
+		lineageTag: 61d0563d-2c35-5e42-9d8b-570a2e93d692
+		summarizeBy: none
+		sourceColumn: alternative_top_k_size
+
+	partition Sensitivity = m
+		mode: import
+		source =
+				let
+				    Raw = Csv.Document(File.Contents("__PRICECATCHER_DASHBOARD_DIR__\Sensitivity.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"alternative", "base_queue", "alternative_queue", "shared_same_direction", "added", "removed", "queue_jaccard", "top_k_overlap", "base_top_k_size", "alternative_top_k_size"}),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"alternative", type text}, {"base_queue", Int64.Type}, {"alternative_queue", Int64.Type}, {"shared_same_direction", Int64.Type}, {"added", Int64.Type}, {"removed", Int64.Type}, {"queue_jaccard", type number}, {"top_k_overlap", Int64.Type}, {"base_top_k_size", Int64.Type}, {"alternative_top_k_size", Int64.Type}}, "en-US")
+				in
+				    Typed
+

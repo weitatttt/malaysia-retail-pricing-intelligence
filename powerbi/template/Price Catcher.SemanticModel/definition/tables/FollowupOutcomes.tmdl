@@ -1,0 +1,49 @@
+table FollowupOutcomes
+	lineageTag: a323f2cc-3b51-5686-873d-810cd7d472ed
+
+	measure 'Followup occurrences' = SUM('FollowupOutcomes'[occurrences])
+		formatString: 0
+		lineageTag: 84412346-74b9-5943-8d11-ac709f874fd4
+
+	measure 'Evaluable followup' = CALCULATE([Followup occurrences], REMOVEFILTERS('FollowupOutcomes'[outcome]), 'FollowupOutcomes'[outcome] IN {"observed_gap_persists", "observed_gap_not_persistent"})
+		formatString: 0
+		lineageTag: a444121e-8f5b-5730-9621-9578c2ef1d04
+
+	measure 'Persisting followup' = CALCULATE([Followup occurrences], REMOVEFILTERS('FollowupOutcomes'[outcome]), 'FollowupOutcomes'[outcome] = "observed_gap_persists")
+		formatString: 0
+		lineageTag: ba81c5f5-9c35-50bd-a516-d7131c55d611
+
+	measure 'Followup persistence rate' = IF(HASONEVALUE('FollowupOutcomes'[cohort]), DIVIDE([Persisting followup], [Evaluable followup]))
+		formatString: 0.0%
+		lineageTag: 39d7d0ac-97fd-5281-a404-4819d44c644a
+
+	column cohort
+		dataType: string
+		lineageTag: feadddc0-3448-5eb1-aa68-4d494bdc81f4
+		summarizeBy: none
+		sourceColumn: cohort
+
+	column outcome
+		dataType: string
+		lineageTag: b983e67e-48f7-58ed-86e0-535037748051
+		summarizeBy: none
+		sourceColumn: outcome
+
+	column occurrences
+		dataType: int64
+		formatString: 0
+		lineageTag: a7a7531d-994a-54b8-9f84-b490a81daa1d
+		summarizeBy: none
+		sourceColumn: occurrences
+
+	partition FollowupOutcomes = m
+		mode: import
+		source =
+				let
+				    Raw = Csv.Document(File.Contents("__PRICECATCHER_DASHBOARD_DIR__\FollowupOutcomes.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"cohort", "outcome", "occurrences"}),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"cohort", type text}, {"outcome", type text}, {"occurrences", Int64.Type}}, "en-US")
+				in
+				    Typed
+

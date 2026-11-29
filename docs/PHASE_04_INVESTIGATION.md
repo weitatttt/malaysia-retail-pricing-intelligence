@@ -1,0 +1,30 @@
+# Phase 4 — Pricing Investigation Centre (historical pilot)
+
+## Purpose
+Direct analyst attention to persistent, material price differences within comparable observed supermarket categories. This is triage, not price optimisation. The 31 October 2026 replay is not a live view on 26 November. Publication latency and historic mapping correctness are unknown. No demand, cost, margin, SKU barcode or promotion data are available.
+
+## Inputs and contract
+Consume the three CSVs under `outputs/benchmark/` only after validating their byte sizes and SHA-256 hashes against `benchmark_report.json`. Require the earlier fixture, complete Python-vs-SQL check and reconciliation to have passed. Pin the identity review to the hash in the benchmark report. Reconcile target rows and eligible rows; reconstruct distinct external banner sets and outlet counts from banner evidence; verify the price-gap formula. Do not rewrite any earlier output. No additional dependencies needed.
+
+## Baseline operating policy (provisional, not an industry standard)
+- Primary: supported-only banner mapping, exact item code, same observed date, same recorded state/district and outlet format; external-banner-weighted median. Secondary mapping is sensitivity only.
+- Evaluation grain: one outlet-item series per scenario, at an explicit historical as-of date. Latest *observed* date, not latest eligible date. Missing dates are not prices and are not filled. Window is 14 calendar days inclusive. Maximum age of latest observed price: 2 days relative to replay date. Latest comparison needs at least 3 other mapped banners. Suppress unknown, stale and insufficient-peer targets.
+- Any eligible observation in the window with absolute gap >=50% goes to verification instead of commercial triage, after freshness and latest peer checks. This is a conservative screening rule, not a test or proof of error; investigate units, grades, promotions and peer evidence. Preserve the dates; never discard the observation silently.
+- For a pricing investigation, require >=5 eligible dates in the window and eligible/observed dates >=80%. This is observed comparison coverage, not calendar completeness or population coverage. Require a latest gap >=10% **and** >=RM0.50 absolute, then >=70% of eligible dates with a material gap in that same direction. Positive and negative gaps are separate reasons. These are starting worklist rules, not evidence of lost revenue or inappropriate pricing. Calendar span and observed days are shown separately.
+- Rank eligible pricing investigations lexicographically by persistence, then absolute latest percentage gap, then absolute latest RM difference, descending; tie-break by outlet and product codes. No weights or implied economic importance. Verification cases are a separate queue. An analyst's real worklist would additionally depend on sales exposure, margin, promotions and category strategy.
+- Evidence tier: coverage/history/freshness gate and latest external banner count (3 minimum; >=4 broader peer support). It is not a calibrated confidence score or proof of independent legal ownership or physical equivalence. Median Jaccard overlap of adjacent eligible-date external banner sets is a diagnostic, not a gate. No presumption of independent repeated days. A changing panel may explain a gap; a stable panel does not prove causality.
+
+## Sensitivity and acceptance
+Vary percentage thresholds 5/15%, persistence 60/80%, minimum 4 banners, 7 eligible dates, RM1 absolute, and use the secondary mapping separately. Report directional membership intersection, additions, removals, Jaccard and top-10 membership overlap (not rank correlation). Do not tune thresholds to maximise flags. No observed outcome labels; commercial effectiveness cannot be established. Same-month sensitivity is not independent temporal validation. Next phase should replay historical dates using past-only information and test prospective observed persistence with coverage/censoring before interpreting findings. Additional months need versioned metadata and source validation.
+
+Acceptance: all hand-labelled synthetic cases pass; all series pass independent queue-membership/direction and count checks; all benchmark files hash verified; no future rows considered; one row per series per scenario; suppressed comparisons not ranked; primary/verification worklists disjoint. Test fixtures cover freshness, latest ineligible, extreme gap, both directions, materiality, persistence, coverage, window boundary and future leakage. Local synthetic integration test (18 series; generated from earlier Python benchmark reference) and tamper rejection passed in the authoring environment; actual local source CSVs were not available there.
+
+## Outputs
+`outputs/investigations/all_series.csv`, `pricing_queue.csv`, `verification_queue.csv`, `daily_history.csv`, `investigation_report.json`. Report includes hash references, tests, counts, top cases and sensitivity. Source benchmark evidence remains drillable using scenario/date/item/premise keys (`target_premise_code` in peer/banner evidence). Report published last; consumers should verify CSV hashes. Single-writer local workflow.
+
+## Research rationale
+- McKinsey, *Pricing in retail: Setting strategy*, https://www.mckinsey.com/industries/retail/our-insights/pricing-in-retail-setting-strategy — competition, geography, category objectives and margin strategy matter; public price observations cannot alone determine prices.
+- McKinsey, *Six strategic priorities for modern merchant leaders*, https://www.mckinsey.com/industries/retail/our-insights/six-strategic-priorities-for-modern-merchant-leaders — interpretable rule-based decision support is a reasonable starting point.
+- NIST, *Detection of Outliers*, https://itl.nist.gov/div898/handbook/eda/section3/eda35h.htm — flag unusual observations for investigation rather than assuming they are erroneous. Our 50% screen is a heuristic, not a NIST test or recommended cutoff.
+
+The numerical rules above are our provisional pilot decisions, not borrowed thresholds or empirically established business standards.

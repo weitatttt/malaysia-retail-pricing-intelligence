@@ -1,0 +1,293 @@
+{
+  "phase": "5 observation-time historical replay",
+  "generated_at_utc": "2026-11-26T08:24:26.740150+00:00",
+  "snapshot_id": "fb0d8a3bb3ce76e70e4339f3ed5c308b7ce21f3d2ca537b4c0ee0d130661479d",
+  "investigation_report_sha256": "3a50566fcef4930ac59d79b5019535338bde82202ba2bb70892751af986cbf3d",
+  "benchmark_report_sha256": "e81baf77e6b4dbf7f434ea7dce90768c3164abb6b02a4336a73fadf3b222c088",
+  "rules_sha256": "73aaa6bec83236d4f0a100484ed085d1ad805e96cc14a1d568a385df0b0bffc7",
+  "script_sha256": "b370f2a0ad153b027371ed4b495f392ea790e31f0dc4b1d665031e103b6b3d93",
+  "fixture": {
+    "passed": true,
+    "cases": 8
+  },
+  "observed_date_range": [
+    "2026-10-10",
+    "2026-10-31"
+  ],
+  "replay_dates": [
+    "2026-10-23",
+    "2026-10-24",
+    "2026-10-25",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-10-31"
+  ],
+  "full_horizon_origins": 6,
+  "followup_calendar_days": 3,
+  "min_future_eligible_days": 2,
+  "independent_queue_membership_checks": 2752,
+  "prefix_invariance_checks": 2752,
+  "final_reconciled_series": 306,
+  "distinct_directional_alerts": 37,
+  "pricing_alert_occurrences": 222,
+  "daily_workload": [
+    {
+      "as_of": "2026-10-23",
+      "series": 152,
+      "pricing_queue": 29,
+      "verification_queue": 7,
+      "new_to_previous_day": null,
+      "removed_from_previous_day": null,
+      "first_seen_in_replay": 29,
+      "queue_jaccard_previous_day": null,
+      "top_k_overlap_previous_day": null,
+      "counts": {
+        "below_gap_threshold": 47,
+        "not_persistent": 20,
+        "persistent_premium": 14,
+        "persistent_discount": 15,
+        "stale_observation": 4,
+        "unmapped_target": 45,
+        "verify_extreme_gap": 7
+      }
+    },
+    {
+      "as_of": "2026-10-24",
+      "series": 153,
+      "pricing_queue": 26,
+      "verification_queue": 8,
+      "new_to_previous_day": 1,
+      "removed_from_previous_day": 4,
+      "first_seen_in_replay": 1,
+      "queue_jaccard_previous_day": 0.8333333333333334,
+      "top_k_overlap_previous_day": 6,
+      "counts": {
+        "below_gap_threshold": 56,
+        "not_persistent": 14,
+        "persistent_premium": 12,
+        "persistent_discount": 14,
+        "stale_observation": 2,
+        "unmapped_target": 45,
+        "verify_extreme_gap": 8,
+        "insufficient_history": 2
+      }
+    },
+    {
+      "as_of": "2026-10-25",
+      "series": 153,
+      "pricing_queue": 25,
+      "verification_queue": 8,
+      "new_to_previous_day": 0,
+      "removed_from_previous_day": 1,
+      "first_seen_in_replay": 0,
+      "queue_jaccard_previous_day": 0.9615384615384616,
+      "top_k_overlap_previous_day": 10,
+      "counts": {
+        "below_gap_threshold": 55,
+        "not_persistent": 15,
+        "persistent_premium": 12,
+        "persistent_discount": 13,
+        "stale_observation": 3,
+        "unmapped_target": 45,
+        "verify_extreme_gap": 8,
+        "insufficient_history": 2
+      }
+    },
+    {
+      "as_of": "2026-10-26",
+      "series": 153,
+      "pricing_queue": 24,
+      "verification_queue": 8,
+      "new_to_previous_day": 1,
+      "removed_from_previous_day": 2,
+      "first_seen_in_replay": 1,
+      "queue_jaccard_previous_day": 0.8846153846153846,
+      "top_k_overlap_previous_day": 9,
+      "counts": {
+        "below_gap_threshold": 55,
+        "not_persistent": 12,
+        "persistent_premium": 12,
+        "persistent_discount": 12,
+        "stale_observation": 7,
+        "unmapped_target": 45,
+        "verify_extreme_gap": 8,
+        "insufficient_history": 2
+      }
+    },
+    {
+      "as_of": "2026-10-27",
+      "series": 153,
+      "pricing_queue": 22,
+      "verification_queue": 9,
+      "new_to_previous_day": 4,
+      "removed_from_previous_day": 6,
+      "first_seen_in_replay": 1,
+      "queue_jaccard_previous_day": 0.6428571428571429,
+      "top_k_overlap_previous_day": 4,
+      "counts": {
+        "below_gap_threshold": 53,
+        "persistent_premium": 12,
+        "not_persistent": 17,
+        "persistent_discount": 10,
+        "insufficient_history": 3,
+        "stale_observation": 4,
+        "unmapped_target": 45,
+        "verify_extreme_gap": 9
+      }
+    },
+    {
+      "as_of": "2026-10-28",
+      "series": 153,
+      "pricing_queue": 21,
+      "verification_queue": 10,
+      "new_to_previous_day": 1,
+      "removed_from_previous_day": 2,
+      "first_seen_in_replay": 0,
+      "queue_jaccard_previous_day": 0.8695652173913043,
+      "top_k_overlap_previous_day": 9,
+      "counts": {
+        "below_gap_threshold": 57,
+        "persistent_premium": 12,
+        "persistent_discount": 9,
+        "insufficient_history": 3,
+        "not_persistent": 16,
+        "unmapped_target": 45,
+        "verify_extreme_gap": 10,
+        "stale_observation": 1
+      }
+    },
+    {
+      "as_of": "2026-10-29",
+      "series": 153,
+      "pricing_queue": 22,
+      "verification_queue": 11,
+      "new_to_previous_day": 3,
+      "removed_from_previous_day": 2,
+      "first_seen_in_replay": 2,
+      "queue_jaccard_previous_day": 0.7916666666666666,
+      "top_k_overlap_previous_day": 9,
+      "counts": {
+        "below_gap_threshold": 55,
+        "persistent_premium": 11,
+        "not_persistent": 17,
+        "persistent_discount": 11,
+        "unmapped_target": 45,
+        "verify_extreme_gap": 11,
+        "insufficient_history": 2,
+        "stale_observation": 1
+      }
+    },
+    {
+      "as_of": "2026-10-30",
+      "series": 153,
+      "pricing_queue": 27,
+      "verification_queue": 12,
+      "new_to_previous_day": 6,
+      "removed_from_previous_day": 1,
+      "first_seen_in_replay": 1,
+      "queue_jaccard_previous_day": 0.75,
+      "top_k_overlap_previous_day": 8,
+      "counts": {
+        "below_gap_threshold": 49,
+        "persistent_premium": 14,
+        "not_persistent": 19,
+        "persistent_discount": 13,
+        "unmapped_target": 45,
+        "verify_extreme_gap": 12,
+        "stale_observation": 1
+      }
+    },
+    {
+      "as_of": "2026-10-31",
+      "series": 153,
+      "pricing_queue": 26,
+      "verification_queue": 15,
+      "new_to_previous_day": 3,
+      "removed_from_previous_day": 4,
+      "first_seen_in_replay": 2,
+      "queue_jaccard_previous_day": 0.7666666666666667,
+      "top_k_overlap_previous_day": 8,
+      "counts": {
+        "below_gap_threshold": 43,
+        "persistent_premium": 11,
+        "not_persistent": 20,
+        "persistent_discount": 15,
+        "verify_extreme_gap": 15,
+        "unmapped_target": 45,
+        "stale_observation": 4
+      }
+    }
+  ],
+  "followup_cohorts": {
+    "persistence_gate_pass": {
+      "candidate_occurrences": 222,
+      "distinct_outlet_item_pairs": 37,
+      "outcomes": {
+        "insufficient_future_evidence": 53,
+        "future_extreme_requires_verification": 8,
+        "observed_gap_not_persistent": 21,
+        "observed_gap_persists": 65,
+        "right_censored": 75
+      },
+      "fully_evaluable_occurrences": 86,
+      "observed_persistence_rate_among_evaluable": 0.7558139534883721
+    },
+    "persistence_gate_fail": {
+      "candidate_occurrences": 150,
+      "distinct_outlet_item_pairs": 40,
+      "outcomes": {
+        "insufficient_future_evidence": 37,
+        "observed_gap_persists": 28,
+        "observed_gap_not_persistent": 26,
+        "future_extreme_requires_verification": 3,
+        "right_censored": 56
+      },
+      "fully_evaluable_occurrences": 54,
+      "observed_persistence_rate_among_evaluable": 0.5185185185185185
+    }
+  },
+  "min_4_banner_added_cases": [
+    {
+      "premise_code": 10203,
+      "item_code": 70,
+      "before": {
+        "status": "not_persistent",
+        "eligible_days": 12,
+        "same_direction_material_days": 8,
+        "persistence": 0.6666666666666666,
+        "eligible_share_of_observed": 1.0
+      },
+      "after": {
+        "status": "persistent_discount",
+        "eligible_days": 10,
+        "same_direction_material_days": 8,
+        "persistence": 0.8,
+        "eligible_share_of_observed": 0.8333333333333334
+      }
+    }
+  ],
+  "files": {
+    "daily_workload.csv": {
+      "bytes": 571,
+      "sha256": "518160e337bbac1ebfd79cc2913ea0cc4d2270288b84c07ca1187f16bbce5761"
+    },
+    "forward_followup.csv": {
+      "bytes": 53164,
+      "sha256": "aff0509bd786ddc67bf492133f9f58a7221c0d88f49c5d4b2cb8fe89d6adb828"
+    },
+    "replay_decisions.csv": {
+      "bytes": 720031,
+      "sha256": "cb2ec0c241284b53a798d55df24ec8e24821f71f4ff0e6b76fff4f2355e49f63"
+    }
+  },
+  "elapsed_seconds": 1.258,
+  "limitations": [
+    "Same October snapshot, retrospective rules and metadata; no independent month or publication-time availability. Full calendar window does not imply complete survey observations.",
+    "Three-day forward gap persistence is a proxy diagnostic, not business impact or true alert accuracy. Future extreme gaps and insufficient evidence are distinct from negative outcomes.",
+    "Overlapping windows and repeated outlet-item pairs are dependent; cohort rates are descriptive only, not a causal or statistically independent comparison. No tuning on these results.",
+    "Observed price gaps may reflect grade, promotions, sampling, or ownership differences. No repricing recommendations."
+  ]
+}

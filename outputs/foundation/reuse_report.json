@@ -1,0 +1,178 @@
+{
+  "action": "reused_verified_snapshot",
+  "checked_at_utc": "2026-11-26T08:10:59.373623+00:00",
+  "elapsed_seconds": 0.79,
+  "snapshot_relative_path": "data/curated/2026-10/fb0d8a3bb3ce76e70e4339f3ed5c308b7ce21f3d2ca537b4c0ee0d130661479d",
+  "snapshot_manifest_sha256": "ed4e67efda68b4aa6690930ca4338b4dfeae4f5ac649a8cba638d5647b717e43",
+  "snapshot_manifest": {
+    "snapshot_id": "fb0d8a3bb3ce76e70e4339f3ed5c308b7ce21f3d2ca537b4c0ee0d130661479d",
+    "provenance": {
+      "month": "2026-10",
+      "source_hashes": [
+        [
+          "lookup_item.parquet",
+          "b2d17377ac6b19bbc72020e472784e1401120f395f22a87fcd6bcc75ccede7b7"
+        ],
+        [
+          "lookup_premise.parquet",
+          "fb01ad4f28d934f7e0f4b5d4ce59dd0d24961a4408e9a7c63e2176dcf6b9cd8c"
+        ],
+        [
+          "pricecatcher_2026-10.parquet",
+          "3e9927f4e558ff8ed35ee68c73e1c07041e3b4b853ce0354412e692c6ad904f3"
+        ]
+      ],
+      "quality_script_sha256": "9dfb3ced5fbb2c4ece869c857dd95a929012f6ee1551d6b50b31c5ccb4371a4f",
+      "foundation_script_sha256": "76f4ebebab8a7dd7de32a7160292376cf6af1efec436c494d77500e713fb3a57",
+      "duckdb_version": "1.5.6"
+    },
+    "source_manifest_sha256": "c45953c29595c53c6e4b8a81786a4d20d4c1b477d3bb2ffa1f2167ead8706296",
+    "sources": {
+      "raw_prices": {
+        "rows": 1359706,
+        "bytes": 1811777,
+        "sha256": "3e9927f4e558ff8ed35ee68c73e1c07041e3b4b853ce0354412e692c6ad904f3",
+        "schema": {
+          "date": "DATE",
+          "premise_code": "BIGINT",
+          "item_code": "BIGINT",
+          "price": "DOUBLE"
+        },
+        "source_url": "https://storage.data.gov.my/pricecatcher/pricecatcher_2026-10.parquet",
+        "last_modified": "Sat, 31 Oct 2026 12:00:31 GMT",
+        "relative_path": "data/raw/3e9927f4e558ff8ed35ee68c73e1c07041e3b4b853ce0354412e692c6ad904f3/pricecatcher_2026-10.parquet"
+      },
+      "raw_items": {
+        "rows": 797,
+        "bytes": 16977,
+        "sha256": "b2d17377ac6b19bbc72020e472784e1401120f395f22a87fcd6bcc75ccede7b7",
+        "schema": {
+          "item_code": "BIGINT",
+          "item": "VARCHAR",
+          "unit": "VARCHAR",
+          "item_group": "VARCHAR",
+          "item_category": "VARCHAR"
+        },
+        "source_url": "https://storage.data.gov.my/pricecatcher/lookup_item.parquet",
+        "last_modified": "Wed, 09 Sep 2026 09:54:26 GMT",
+        "relative_path": "data/raw/b2d17377ac6b19bbc72020e472784e1401120f395f22a87fcd6bcc75ccede7b7/lookup_item.parquet"
+      },
+      "raw_premises": {
+        "rows": 3932,
+        "bytes": 142455,
+        "sha256": "fb01ad4f28d934f7e0f4b5d4ce59dd0d24961a4408e9a7c63e2176dcf6b9cd8c",
+        "schema": {
+          "premise_code": "BIGINT",
+          "premise": "VARCHAR",
+          "address": "VARCHAR",
+          "premise_type": "VARCHAR",
+          "state": "VARCHAR",
+          "district": "VARCHAR"
+        },
+        "source_url": "https://storage.data.gov.my/pricecatcher/lookup_premise.parquet",
+        "last_modified": "Mon, 02 Nov 2026 12:00:28 GMT",
+        "relative_path": "data/raw/fb01ad4f28d934f7e0f4b5d4ce59dd0d24961a4408e9a7c63e2176dcf6b9cd8c/lookup_premise.parquet"
+      }
+    },
+    "created_at_utc": "2026-11-26T08:10:55.704727+00:00",
+    "checks_passed": true,
+    "fixture": {
+      "passed": true,
+      "source_rows": 8,
+      "retained_keys": 2,
+      "duplicates_removed": 1,
+      "quarantined_rows": 5,
+      "calendar_days": 31
+    },
+    "reconciliation": {
+      "grouped_keys": 1359706,
+      "reconstructed_raw_rows": 1359706,
+      "retained_keys": 1339908,
+      "duplicates_removed": 0,
+      "quarantined_rows": 19798,
+      "source_rows": 1359706,
+      "grain_keys_before_lookup_join": 1359706,
+      "keys_after_lookup_join": 1359706,
+      "valid_table_rows": 1339908,
+      "valid_distinct_keys": 1339908,
+      "independent_raw_join_check": {
+        "retained_keys": 1339908,
+        "duplicates_removed": 0,
+        "sum_retained_prices": 16135030.89007999
+      },
+      "checks_passed": true
+    },
+    "tables": {
+      "fact_price": {
+        "rows": 1339908,
+        "bytes": 3453186,
+        "sha256": "0263e805d402df6c4f144a6c0554a714163df9180e8ef4dc4fe8d80abf784ffe",
+        "schema": {
+          "date": "DATE",
+          "premise_code": "BIGINT",
+          "item_code": "BIGINT",
+          "price": "DOUBLE",
+          "source_row_count": "BIGINT"
+        }
+      },
+      "dim_item": {
+        "rows": 325,
+        "bytes": 7596,
+        "sha256": "0b4cd3c54821db0f2073ac7b12e14f273ff9eb733417c46ba6e67365df5096e2",
+        "schema": {
+          "item_code": "BIGINT",
+          "item": "VARCHAR",
+          "unit": "VARCHAR",
+          "item_group": "VARCHAR",
+          "item_category": "VARCHAR"
+        }
+      },
+      "dim_premise": {
+        "rows": 2141,
+        "bytes": 82215,
+        "sha256": "bbb8951ca9a9642ad802523f84db5b18963a0f8de9725fe771ca5e287a21ae02",
+        "schema": {
+          "premise_code": "BIGINT",
+          "premise": "VARCHAR",
+          "address": "VARCHAR",
+          "premise_type": "VARCHAR",
+          "state": "VARCHAR",
+          "district": "VARCHAR"
+        }
+      },
+      "dim_date": {
+        "rows": 31,
+        "bytes": 422,
+        "sha256": "e4526ecbb9a2bf7921e571a7cff7f29e85b4b985b105d3e0742cf8a2bd5637af",
+        "schema": {
+          "date": "DATE",
+          "has_retained_observations": "BOOLEAN"
+        }
+      },
+      "quarantine": {
+        "rows": 19798,
+        "bytes": 48830,
+        "sha256": "2bd25834c72dad6e9dbabc46e88cdccd6ac31411f4c32851cb53888d8b033038",
+        "schema": {
+          "date": "DATE",
+          "premise_code": "BIGINT",
+          "item_code": "BIGINT",
+          "price": "DOUBLE",
+          "source_row_count": "BIGINT",
+          "disposition": "VARCHAR",
+          "item_status": "VARCHAR",
+          "premise_status": "VARCHAR"
+        }
+      }
+    },
+    "build_elapsed_seconds": 31.32
+  },
+  "raw_inputs_reverified": true,
+  "output_hashes_verified": true,
+  "limitations": [
+    "Single monthly revision per invocation; no multi-month historical dimension joins implemented.",
+    "Lookup metadata represents the fetched snapshot, not proven historical truth.",
+    "Cache reuse verifies exact file hashes against the original validated manifest; does not recompute transforms.",
+    "Single-writer local workflow; scheduled automation and backfill orchestration not implemented."
+  ]
+}

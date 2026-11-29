@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pbi/
+*.pbix
+outputs/automation/
+outputs/powerbi_portable/
+outputs/publication/
+*.log
+.env
+.env.*

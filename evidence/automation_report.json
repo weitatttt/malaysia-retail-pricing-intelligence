@@ -1,0 +1,278 @@
+{
+  "phase": "8 offline reproducibility automation",
+  "run_id": "20261129T073123224784Z",
+  "passed": true,
+  "fixture": {
+    "passed": true,
+    "checks": 5
+  },
+  "steps": [
+    {
+      "name": "foundation_build",
+      "exit_code": 0,
+      "elapsed_seconds": 65.043
+    },
+    {
+      "name": "foundation_reuse",
+      "exit_code": 0,
+      "elapsed_seconds": 0.972
+    },
+    {
+      "name": "benchmark",
+      "exit_code": 0,
+      "elapsed_seconds": 2.091
+    },
+    {
+      "name": "investigations",
+      "exit_code": 0,
+      "elapsed_seconds": 0.872
+    },
+    {
+      "name": "historical_replay",
+      "exit_code": 0,
+      "elapsed_seconds": 1.314
+    },
+    {
+      "name": "dashboard",
+      "exit_code": 0,
+      "elapsed_seconds": 5.737
+    },
+    {
+      "name": "november_frozen_replay",
+      "exit_code": 0,
+      "elapsed_seconds": 43.358
+    }
+  ],
+  "limitations": [
+    "Requires the original frozen sources and discovery evidence. Not a live data refresh or general monthly scheduler.",
+    "The November acquisition function alone is substituted with verified cached bytes; all analytical logic is unchanged.",
+    "Exact CSV row multisets are required. JSON floating values use a small numerical tolerance; Parquet comparisons are exact.",
+    "HTML integrity is checked, not interactive browser or native Power BI rendering. No remote CI or scheduled automation executed."
+  ],
+  "baseline_report_hashes": {
+    "outputs/foundation/build_report.json": "130a40daf354ef849466989dd6a7a469cf8e674770e5d5a525ad2867f4855e66",
+    "outputs/benchmark/benchmark_report.json": "e81baf77e6b4dbf7f434ea7dce90768c3164abb6b02a4336a73fadf3b222c088",
+    "outputs/investigations/investigation_report.json": "3a50566fcef4930ac59d79b5019535338bde82202ba2bb70892751af986cbf3d",
+    "outputs/validation/replay_report.json": "0e377ec6d0f4d9442c2cb62e49551cbf7c494bf3930cfba0071562e20af04cb2",
+    "outputs/dashboard/dashboard_report.json": "ffaf12c601529c0c7dd19730628859adb333992787c47c3b3b7bd3c72d3961ad",
+    "outputs/transfer_validation/transfer_report.json": "2410cb084a1408b9efbaf58f79ce1dc8f53234ad475d0404d32caf0f9b92dd7a",
+    "outputs/foundation/reuse_report.json": "556aa1fbaf5e442b3911138391049ffcd98cbb05a8ead8ac6a5c507b1f37d023",
+    "outputs/discovery/data_quality_profile.json": "867430592bf7bb2849d12065568336029870fadf296ee806abb0272fd00e09e5"
+  },
+  "source_hashes": {
+    "pricecatcher_2026-10.parquet": "3e9927f4e558ff8ed35ee68c73e1c07041e3b4b853ce0354412e692c6ad904f3",
+    "lookup_item.parquet": "b2d17377ac6b19bbc72020e472784e1401120f395f22a87fcd6bcc75ccede7b7",
+    "lookup_premise.parquet": "fb01ad4f28d934f7e0f4b5d4ce59dd0d24961a4408e9a7c63e2176dcf6b9cd8c",
+    "pricecatcher_2026-11.parquet": "f88c9a4a83d0e092708af7efd8fa1280f76b14a3c32465ba859a0b0d625f6497"
+  },
+  "frozen_input_hashes": {
+    "scripts/profile_data_quality.py": "9dfb3ced5fbb2c4ece869c857dd95a929012f6ee1551d6b50b31c5ccb4371a4f",
+    "scripts/build_foundation.py": "76f4ebebab8a7dd7de32a7160292376cf6af1efec436c494d77500e713fb3a57",
+    "scripts/build_pilot_benchmark.py": "9e7976b5e86ea42ff2c308be759f8eb055072126b1283ef4c83ee01b8c96cd2d",
+    "scripts/build_investigations.py": "9825dea9b14a7603e9c6484b8f53c1a086593948cdb966845ea523923bff4f69",
+    "scripts/replay_investigations.py": "b370f2a0ad153b027371ed4b495f392ea790e31f0dc4b1d665031e103b6b3d93",
+    "scripts/build_dashboard.py": "f0f98b8dc27e672fd88cfc57282a519562ec79c9cf99c16dbcc2c97a58eb03ff",
+    "scripts/validate_november_transfer.py": "5e76cc0545551366908032f550751f393fac9247ce125c341a00de431e53aaeb",
+    "sql/pilot_benchmark.sql": "ad677014163f6d70325fbd0c879c8fb98bced00d8bf26f4acf0bef26c3821cba",
+    "config/pilot_identity_review.json": "4573d5b59ed2d8c09a207124ea5b837e7cac98f4542c0e1caa8ee791d7e2b567",
+    "config/investigation_rules.json": "73aaa6bec83236d4f0a100484ed085d1ad805e96cc14a1d568a385df0b0bffc7",
+    "dashboard/investigation_centre.template.html": "229fc32386b230f8b5b98ae1d5dfe1fde5d6788d2a2f160556f48a66916eed52",
+    "outputs/discovery/source_manifest.json": "c45953c29595c53c6e4b8a81786a4d20d4c1b477d3bb2ffa1f2167ead8706296",
+    "outputs/discovery/banner_feasibility.json": "ee5ec6c94225c3201bdcad6b85c9abd3d2ad459b0923b72b53dc9c5093f5f182"
+  },
+  "duckdb_version": "1.5.6",
+  "parquet_comparisons": {
+    "fact_price": {
+      "rows": 1339908,
+      "exact_multiset_match": true
+    },
+    "dim_item": {
+      "rows": 325,
+      "exact_multiset_match": true
+    },
+    "dim_premise": {
+      "rows": 2141,
+      "exact_multiset_match": true
+    },
+    "dim_date": {
+      "rows": 31,
+      "exact_multiset_match": true
+    },
+    "quarantine": {
+      "rows": 19798,
+      "exact_multiset_match": true
+    }
+  },
+  "report_comparisons": {
+    "benchmark": {
+      "matched_fields": [
+        "fixture",
+        "independent_full_pilot_check",
+        "prior_feasibility_reconciled",
+        "metrics"
+      ]
+    },
+    "investigations": {
+      "matched_fields": [
+        "fixture",
+        "independent_series_checks",
+        "counts",
+        "series_total",
+        "pricing_queue_count",
+        "verification_queue_count",
+        "sensitivity"
+      ]
+    },
+    "validation": {
+      "matched_fields": [
+        "fixture",
+        "replay_dates",
+        "full_horizon_origins",
+        "independent_queue_membership_checks",
+        "prefix_invariance_checks",
+        "final_reconciled_series",
+        "daily_workload",
+        "followup_cohorts",
+        "min_4_banner_added_cases"
+      ]
+    },
+    "dashboard": {
+      "matched_fields": [
+        "fixture",
+        "checks_passed",
+        "table_rows",
+        "queue_counts",
+        "benchmark_reconciled",
+        "all_evidence_reconciled"
+      ]
+    },
+    "transfer_validation": {
+      "matched_fields": [
+        "window",
+        "source",
+        "frozen_hashes",
+        "quality_reconciliation",
+        "fixtures",
+        "benchmark_independent_check",
+        "pilot",
+        "queue_membership_checks",
+        "prefix_invariance_checks",
+        "distinct_directional_alerts",
+        "daily_workload",
+        "final_status_counts",
+        "followup_cohorts",
+        "october_reference_followup_cohorts"
+      ]
+    }
+  },
+  "csv_comparisons": {
+    "outputs/benchmark/banner_evidence.csv": {
+      "rows": 20218,
+      "exact_row_multiset_match": true,
+      "byte_identical": true
+    },
+    "outputs/benchmark/daily_benchmark.csv": {
+      "rows": 5758,
+      "exact_row_multiset_match": true,
+      "byte_identical": true
+    },
+    "outputs/benchmark/peer_evidence.csv": {
+      "rows": 22230,
+      "exact_row_multiset_match": true,
+      "byte_identical": true
+    },
+    "outputs/investigations/all_series.csv": {
+      "rows": 306,
+      "exact_row_multiset_match": true,
+      "byte_identical": true
+    },
+    "outputs/investigations/daily_history.csv": {
+      "rows": 2879,
+      "exact_row_multiset_match": true,
+      "byte_identical": true
+    },
+    "outputs/investigations/pricing_queue.csv": {
+      "rows": 26,
+      "exact_row_multiset_match": true,
+      "byte_identical": true
+    },
+    "outputs/investigations/verification_queue.csv": {
+      "rows": 15,
+      "exact_row_multiset_match": true,
+      "byte_identical": true
+    },
+    "outputs/validation/daily_workload.csv": {
+      "rows": 9,
+      "exact_row_multiset_match": true,
+      "byte_identical": true
+    },
+    "outputs/validation/forward_followup.csv": {
+      "rows": 372,
+      "exact_row_multiset_match": true,
+      "byte_identical": true
+    },
+    "outputs/validation/replay_decisions.csv": {
+      "rows": 2752,
+      "exact_row_multiset_match": true,
+      "byte_identical": true
+    },
+    "outputs/dashboard/BannerEvidence.csv": {
+      "rows": 8658,
+      "exact_row_multiset_match": true,
+      "byte_identical": true
+    },
+    "outputs/dashboard/Cases.csv": {
+      "rows": 153,
+      "exact_row_multiset_match": true,
+      "byte_identical": true
+    },
+    "outputs/dashboard/FollowupOutcomes.csv": {
+      "rows": 10,
+      "exact_row_multiset_match": true,
+      "byte_identical": true
+    },
+    "outputs/dashboard/History.csv": {
+      "rows": 2879,
+      "exact_row_multiset_match": true,
+      "byte_identical": true
+    },
+    "outputs/dashboard/OutletEvidence.csv": {
+      "rows": 9184,
+      "exact_row_multiset_match": true,
+      "byte_identical": true
+    },
+    "outputs/dashboard/ReplayWorkload.csv": {
+      "rows": 9,
+      "exact_row_multiset_match": true,
+      "byte_identical": true
+    },
+    "outputs/dashboard/Sensitivity.csv": {
+      "rows": 8,
+      "exact_row_multiset_match": true,
+      "byte_identical": true
+    },
+    "outputs/transfer_validation/f88c9a4a83d0e092/daily_workload.csv": {
+      "rows": 9,
+      "exact_row_multiset_match": true,
+      "byte_identical": true
+    },
+    "outputs/transfer_validation/f88c9a4a83d0e092/forward_followup.csv": {
+      "rows": 361,
+      "exact_row_multiset_match": true,
+      "byte_identical": true
+    },
+    "outputs/transfer_validation/f88c9a4a83d0e092/replay_decisions.csv": {
+      "rows": 2754,
+      "exact_row_multiset_match": true,
+      "byte_identical": true
+    }
+  },
+  "html_integrity_verified": true,
+  "html_byte_identical": true,
+  "october_snapshot_id": "fb0d8a3bb3ce76e70e4339f3ed5c308b7ce21f3d2ca537b4c0ee0d130661479d",
+  "october_pricing_queue": 26,
+  "november_pricing_queue": 24,
+  "original_dashboard_modified": false,
+  "temporary_workspace_removed": true,
+  "elapsed_seconds": 127.893
+}

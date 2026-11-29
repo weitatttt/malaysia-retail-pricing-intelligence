@@ -1,0 +1,116 @@
+{
+  "month": "2026-10",
+  "created_at_utc": "2026-11-26T07:28:30.073457+00:00",
+  "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "duckdb_version": "1.5.6",
+  "sources": [
+    {
+      "source_url": "https://storage.data.gov.my/pricecatcher/pricecatcher_2026-10.parquet",
+      "final_url": "https://storage.data.gov.my/pricecatcher/pricecatcher_2026-10.parquet",
+      "fetched_at_utc": "2026-11-26T07:28:29.757742+00:00",
+      "http_status": 200,
+      "http_headers": {
+        "Content-Type": "binary/octet-stream",
+        "Content-Length": "1811777",
+        "Connection": "close",
+        "Accept-Ranges": "bytes",
+        "Date": "Thu, 26 Nov 2026 07:28:29 GMT",
+        "Server": "AmazonS3",
+        "Last-Modified": "Sat, 31 Oct 2026 12:00:31 GMT",
+        "ETag": "\"feb7b88e6c4f338d0f49adc5f80bb459\"",
+        "x-amz-version-id": "_IgcD_gsm75CzJJNwAU4LMjLdAMiNQmw",
+        "x-amz-server-side-encryption": "AES256",
+        "X-Cache": "Miss from cloudfront",
+        "Via": "1.1 41ea72aeb78beb8c9b6b013fbf327b88.cloudfront.net (CloudFront)",
+        "X-Amz-Cf-Pop": "KUL50-P2",
+        "Alt-Svc": "h3=\":443\"; ma=86400",
+        "X-Amz-Cf-Id": "w741TKMuf5PoaBFkSuwVFqhMFnbob5mkKDumfdPlxe3lc3AXNmdTTQ=="
+      },
+      "bytes": 1811777,
+      "sha256": "3e9927f4e558ff8ed35ee68c73e1c07041e3b4b853ce0354412e692c6ad904f3",
+      "relative_path": "data/raw/3e9927f4e558ff8ed35ee68c73e1c07041e3b4b853ce0354412e692c6ad904f3/pricecatcher_2026-10.parquet",
+      "rows": 1359706,
+      "schema": {
+        "date": "DATE",
+        "premise_code": "BIGINT",
+        "item_code": "BIGINT",
+        "price": "DOUBLE"
+      },
+      "observed_date_range": [
+        "2026-10-10",
+        "2026-10-31"
+      ]
+    },
+    {
+      "source_url": "https://storage.data.gov.my/pricecatcher/lookup_item.parquet",
+      "final_url": "https://storage.data.gov.my/pricecatcher/lookup_item.parquet",
+      "fetched_at_utc": "2026-11-26T07:28:29.879931+00:00",
+      "http_status": 200,
+      "http_headers": {
+        "Content-Type": "binary/octet-stream",
+        "Content-Length": "16977",
+        "Connection": "close",
+        "Accept-Ranges": "bytes",
+        "Date": "Thu, 26 Nov 2026 07:28:29 GMT",
+        "Server": "AmazonS3",
+        "Last-Modified": "Wed, 09 Sep 2026 09:54:26 GMT",
+        "ETag": "\"f7f221ba67038253c81fd00891b1c6ab\"",
+        "x-amz-version-id": "q6CZmb8qPXdY5o2_uWYHLjMnWmFX.wGd",
+        "x-amz-server-side-encryption": "AES256",
+        "X-Cache": "Miss from cloudfront",
+        "Via": "1.1 dcd73b13bacf4796149c90c74b715d52.cloudfront.net (CloudFront)",
+        "X-Amz-Cf-Pop": "KUL50-P2",
+        "Alt-Svc": "h3=\":443\"; ma=86400",
+        "X-Amz-Cf-Id": "UNArW_LJW0yhgeYh3ZLIOvaPchq5EN04Nda_AhP6Mk01kGEb0Pgb2w=="
+      },
+      "bytes": 16977,
+      "sha256": "b2d17377ac6b19bbc72020e472784e1401120f395f22a87fcd6bcc75ccede7b7",
+      "relative_path": "data/raw/b2d17377ac6b19bbc72020e472784e1401120f395f22a87fcd6bcc75ccede7b7/lookup_item.parquet",
+      "rows": 797,
+      "schema": {
+        "item_code": "BIGINT",
+        "item": "VARCHAR",
+        "unit": "VARCHAR",
+        "item_group": "VARCHAR",
+        "item_category": "VARCHAR"
+      },
+      "observed_date_range": null
+    },
+    {
+      "source_url": "https://storage.data.gov.my/pricecatcher/lookup_premise.parquet",
+      "final_url": "https://storage.data.gov.my/pricecatcher/lookup_premise.parquet",
+      "fetched_at_utc": "2026-11-26T07:28:30.052424+00:00",
+      "http_status": 200,
+      "http_headers": {
+        "Content-Type": "binary/octet-stream",
+        "Content-Length": "142455",
+        "Connection": "close",
+        "Accept-Ranges": "bytes",
+        "Date": "Thu, 26 Nov 2026 07:28:29 GMT",
+        "Server": "AmazonS3",
+        "Last-Modified": "Mon, 02 Nov 2026 12:00:28 GMT",
+        "ETag": "\"face928098dd22e26871dde845f30f82\"",
+        "x-amz-version-id": "yvyBJXR3.3E7h7fm_rkkjncN.Qen6KMN",
+        "x-amz-server-side-encryption": "AES256",
+        "X-Cache": "Miss from cloudfront",
+        "Via": "1.1 e06f19486fc5fd763bca13abb5e994da.cloudfront.net (CloudFront)",
+        "X-Amz-Cf-Pop": "KUL50-P2",
+        "Alt-Svc": "h3=\":443\"; ma=86400",
+        "X-Amz-Cf-Id": "TBOyibrI5k9wKfsQJRExyo3c-1m_D5iaIG346gngvnSQXmnXJF8GYA=="
+      },
+      "bytes": 142455,
+      "sha256": "fb01ad4f28d934f7e0f4b5d4ce59dd0d24961a4408e9a7c63e2176dcf6b9cd8c",
+      "relative_path": "data/raw/fb01ad4f28d934f7e0f4b5d4ce59dd0d24961a4408e9a7c63e2176dcf6b9cd8c/lookup_premise.parquet",
+      "rows": 3932,
+      "schema": {
+        "premise_code": "BIGINT",
+        "premise": "VARCHAR",
+        "address": "VARCHAR",
+        "premise_type": "VARCHAR",
+        "state": "VARCHAR",
+        "district": "VARCHAR"
+      },
+      "observed_date_range": null
+    }
+  ]
+}

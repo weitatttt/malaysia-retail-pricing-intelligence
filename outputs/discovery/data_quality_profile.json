@@ -1,0 +1,2739 @@
+{
+  "phase": "1.2 quality and initial coverage (not full feasibility gate)",
+  "month": "2026-10",
+  "generated_at_utc": "2026-11-26T07:42:37.382526+00:00",
+  "source_manifest_sha256": "c45953c29595c53c6e4b8a81786a4d20d4c1b477d3bb2ffa1f2167ead8706296",
+  "script_sha256": "9dfb3ced5fbb2c4ece869c857dd95a929012f6ee1551d6b50b31c5ccb4371a4f",
+  "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "duckdb_version": "1.5.6",
+  "elapsed_seconds_including_fixture_and_verification": 16.123,
+  "runtime_settings": {
+    "threads": 2,
+    "memory_limit": "1GB (DuckDB setting, not measured peak memory)"
+  },
+  "method_notes": [
+    "Hypothesised grain: date, premise_code, item_code. Raw exact duplicates count all four columns; conflict means more than one distinct non-null price (includes nonfinite values). Raw duplicate and conflict metrics can overlap.",
+    "Official lookup snapshots show -1 unknown codes; other nonpositive codes are conservatively ineligible pending review. Physical match rates use all raw rows, separately from eligibility.",
+    "Dispositions are mutually exclusive by precedence: invalid date, invalid code, invalid price anywhere in key, conflicting prices, item lookup ineligible, premise lookup ineligible, retained. Remove exact duplicates only within retained keys; all other raw rows in quarantined keys count as quarantined.",
+    "Item eligibility requires unique lookup, item description and unit; premise eligibility requires unique lookup, premise name, premise type, state and district. Address and category metadata are profiled but not mandatory at this stage. Metadata matching does not prove product equivalence or historical correctness.",
+    "Geography uses state and district jointly. Trim outer whitespace only; no chain identity inferred. Repeated names are review candidates, not confirmed chains.",
+    "No final analytical threshold, pricing recommendation, commercial impact or peer-comparison eligibility established. Single month snapshot only."
+  ],
+  "sources": {
+    "raw_prices": {
+      "rows": 1359706,
+      "bytes": 1811777,
+      "sha256": "3e9927f4e558ff8ed35ee68c73e1c07041e3b4b853ce0354412e692c6ad904f3",
+      "schema": {
+        "date": "DATE",
+        "premise_code": "BIGINT",
+        "item_code": "BIGINT",
+        "price": "DOUBLE"
+      },
+      "source_url": "https://storage.data.gov.my/pricecatcher/pricecatcher_2026-10.parquet",
+      "last_modified": "Sat, 31 Oct 2026 12:00:31 GMT",
+      "relative_path": "data/raw/3e9927f4e558ff8ed35ee68c73e1c07041e3b4b853ce0354412e692c6ad904f3/pricecatcher_2026-10.parquet"
+    },
+    "raw_items": {
+      "rows": 797,
+      "bytes": 16977,
+      "sha256": "b2d17377ac6b19bbc72020e472784e1401120f395f22a87fcd6bcc75ccede7b7",
+      "schema": {
+        "item_code": "BIGINT",
+        "item": "VARCHAR",
+        "unit": "VARCHAR",
+        "item_group": "VARCHAR",
+        "item_category": "VARCHAR"
+      },
+      "source_url": "https://storage.data.gov.my/pricecatcher/lookup_item.parquet",
+      "last_modified": "Wed, 09 Sep 2026 09:54:26 GMT",
+      "relative_path": "data/raw/b2d17377ac6b19bbc72020e472784e1401120f395f22a87fcd6bcc75ccede7b7/lookup_item.parquet"
+    },
+    "raw_premises": {
+      "rows": 3932,
+      "bytes": 142455,
+      "sha256": "fb01ad4f28d934f7e0f4b5d4ce59dd0d24961a4408e9a7c63e2176dcf6b9cd8c",
+      "schema": {
+        "premise_code": "BIGINT",
+        "premise": "VARCHAR",
+        "address": "VARCHAR",
+        "premise_type": "VARCHAR",
+        "state": "VARCHAR",
+        "district": "VARCHAR"
+      },
+      "source_url": "https://storage.data.gov.my/pricecatcher/lookup_premise.parquet",
+      "last_modified": "Mon, 02 Nov 2026 12:00:28 GMT",
+      "relative_path": "data/raw/fb01ad4f28d934f7e0f4b5d4ce59dd0d24961a4408e9a7c63e2176dcf6b9cd8c/lookup_premise.parquet"
+    }
+  },
+  "synthetic_checks": {
+    "passed": true,
+    "fixture_rows": 19,
+    "expected_retained": 2,
+    "expected_duplicates_removed": 1,
+    "expected_quarantined": 16,
+    "checks": [
+      "hand-labelled dispositions and retained prices",
+      "grain conflict and exact duplicate counts",
+      "unmatched codes",
+      "duplicate lookup keys",
+      "independent raw-join reconciliation",
+      "join cardinality"
+    ]
+  },
+  "results": {
+    "raw_prices": {
+      "null_blank_counts": {
+        "date_null": 0,
+        "premise_code_null": 0,
+        "item_code_null": 0,
+        "price_null": 0
+      },
+      "sample_rows": [
+        {
+          "date": "2026-10-10",
+          "premise_code": 2,
+          "item_code": 1,
+          "price": 11.0
+        },
+        {
+          "date": "2026-10-10",
+          "premise_code": 2,
+          "item_code": 47,
+          "price": 9.0
+        },
+        {
+          "date": "2026-10-10",
+          "premise_code": 2,
+          "item_code": 55,
+          "price": 9.0
+        },
+        {
+          "date": "2026-10-10",
+          "premise_code": 2,
+          "item_code": 70,
+          "price": 18.0
+        },
+        {
+          "date": "2026-10-10",
+          "premise_code": 2,
+          "item_code": 88,
+          "price": 10.0
+        }
+      ],
+      "price_quality": {
+        "null_prices": 0,
+        "nonfinite_prices": 0,
+        "zero_prices": 0,
+        "negative_prices": 0,
+        "min_positive_price": 0.02,
+        "positive_price_quantiles": [
+          1.7,
+          5.5,
+          8.99,
+          14.9,
+          48.5
+        ],
+        "max_positive_price": 1740.0
+      },
+      "code_quality": {
+        "item_unknown_rows": 0,
+        "premise_unknown_rows": 0,
+        "item_other_nonpositive_rows": 0,
+        "premise_other_nonpositive_rows": 0
+      }
+    },
+    "raw_items": {
+      "null_blank_counts": {
+        "item_code_null": 0,
+        "item_null": 1,
+        "item_blank": 0,
+        "unit_null": 1,
+        "unit_blank": 0,
+        "item_group_null": 1,
+        "item_group_blank": 0,
+        "item_category_null": 1,
+        "item_category_blank": 0
+      },
+      "sample_rows": [
+        {
+          "item_code": -1,
+          "item": null,
+          "unit": null,
+          "item_group": null,
+          "item_category": null
+        },
+        {
+          "item_code": 1,
+          "item": "AYAM BERSIH - STANDARD",
+          "unit": "1kg",
+          "item_group": "BARANGAN SEGAR",
+          "item_category": "AYAM"
+        },
+        {
+          "item_code": 2,
+          "item": "AYAM BERSIH - SUPER",
+          "unit": "1kg",
+          "item_group": "BARANGAN SEGAR",
+          "item_category": "AYAM"
+        },
+        {
+          "item_code": 3,
+          "item": "AYAM HIDUP",
+          "unit": "1kg",
+          "item_group": "BARANGAN SEGAR",
+          "item_category": "AYAM"
+        },
+        {
+          "item_code": 9,
+          "item": "DAGING KAMBING BEBIRI IMPORT BERTULANG (MUTTON) (AUSTRALIA - KOTAK)",
+          "unit": "1kg",
+          "item_group": "BARANGAN SEGAR",
+          "item_category": "DAGING"
+        }
+      ],
+      "key_counts": {
+        "n_rows": 797,
+        "distinct_nonnull_codes": 797,
+        "null_code_rows": 0,
+        "documented_unknown_code_rows": 1,
+        "other_nonpositive_code_rows": 0
+      },
+      "duplicate_keys": {
+        "n_keys": 0,
+        "affected_rows": 0,
+        "extra_rows": 0
+      },
+      "duplicate_key_examples": [],
+      "nonpositive_code_values": [
+        {
+          "code": -1,
+          "n_rows": 1
+        }
+      ]
+    },
+    "raw_premises": {
+      "null_blank_counts": {
+        "premise_code_null": 0,
+        "premise_null": 0,
+        "premise_blank": 0,
+        "address_null": 0,
+        "address_blank": 0,
+        "premise_type_null": 1,
+        "premise_type_blank": 0,
+        "state_null": 1,
+        "state_blank": 0,
+        "district_null": 1,
+        "district_blank": 0
+      },
+      "sample_rows": [
+        {
+          "premise_code": -1,
+          "premise": "Unknown Premise",
+          "address": "Unknown Address",
+          "premise_type": null,
+          "state": null,
+          "district": null
+        },
+        {
+          "premise_code": 2,
+          "premise": "PASAR BESAR IPOH",
+          "address": "JALAN LAKSAMANA,TAMAN JUBILEE,30300 IPOH, PERAK",
+          "premise_type": "Pasar Basah ",
+          "state": "Perak",
+          "district": "Kinta"
+        },
+        {
+          "premise_code": 3,
+          "premise": "JUSCO AYER KEROH",
+          "address": "LOT 4991,MUKIM BUKIT BARU,75450 LEBUH AYER KEROH, MELAKA",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "Melaka",
+          "district": "Melaka Tengah"
+        },
+        {
+          "premise_code": 6,
+          "premise": "KEDAI RUNCIT TAFAZ MAJU PRESINT 9",
+          "address": "NO.5, JALAN P9B/1,PRESINT 9,62250 PUTRAJAYA",
+          "premise_type": "Kedai Runcit",
+          "state": "W.P. Putrajaya",
+          "district": "Wp Putrajaya"
+        },
+        {
+          "premise_code": 7,
+          "premise": "KEDAI RUNCIT SYAZ MAJU PRESINT 9",
+          "address": "NO.5, JALAN P9E/1,PRESINT 9,62250 PUTRAJAYA",
+          "premise_type": "Kedai Runcit",
+          "state": "W.P. Putrajaya",
+          "district": "Wp Putrajaya"
+        }
+      ],
+      "key_counts": {
+        "n_rows": 3932,
+        "distinct_nonnull_codes": 3932,
+        "null_code_rows": 0,
+        "documented_unknown_code_rows": 1,
+        "other_nonpositive_code_rows": 0
+      },
+      "duplicate_keys": {
+        "n_keys": 0,
+        "affected_rows": 0,
+        "extra_rows": 0
+      },
+      "duplicate_key_examples": [],
+      "nonpositive_code_values": [
+        {
+          "code": -1,
+          "n_rows": 1
+        }
+      ]
+    },
+    "grain": {
+      "grouped_keys_including_nulls": 1359706,
+      "nonnull_keys": 1359706,
+      "repeated_keys": 0,
+      "rows_in_repeated_keys": 0,
+      "exact_duplicate_extra_rows_all_raw": 0,
+      "conflicting_keys": 0,
+      "rows_in_conflicting_keys": 0,
+      "extra_rows_in_conflicting_keys": 0
+    },
+    "conflict_examples": [],
+    "lookup_match": {
+      "item_code": {
+        "physical_join_coverage": {
+          "raw_rows": 1359706,
+          "unmatched_nonnull_rows": 19798,
+          "unmatched_distinct_nonnull_codes": 14,
+          "null_code_rows": 0,
+          "physically_matched_rows": 1339908,
+          "unmatched_nonnull_row_pct_of_all_raw": 1.4560500578801594
+        },
+        "eligibility_by_status": [
+          {
+            "status": "eligible_lookup",
+            "raw_rows": 1339908,
+            "distinct_nonnull_codes": 325
+          },
+          {
+            "status": "unmatched",
+            "raw_rows": 19798,
+            "distinct_nonnull_codes": 14
+          }
+        ],
+        "unmatched_examples": [
+          {
+            "code": 2057,
+            "raw_rows": 2225
+          },
+          {
+            "code": 2094,
+            "raw_rows": 2153
+          },
+          {
+            "code": 2059,
+            "raw_rows": 2132
+          },
+          {
+            "code": 2095,
+            "raw_rows": 2049
+          },
+          {
+            "code": 2053,
+            "raw_rows": 1992
+          },
+          {
+            "code": 2089,
+            "raw_rows": 1828
+          },
+          {
+            "code": 2090,
+            "raw_rows": 1656
+          },
+          {
+            "code": 2091,
+            "raw_rows": 1325
+          },
+          {
+            "code": 2092,
+            "raw_rows": 1206
+          },
+          {
+            "code": 2023,
+            "raw_rows": 1164
+          },
+          {
+            "code": 2096,
+            "raw_rows": 1148
+          },
+          {
+            "code": 2093,
+            "raw_rows": 889
+          },
+          {
+            "code": 2048,
+            "raw_rows": 18
+          },
+          {
+            "code": 2035,
+            "raw_rows": 13
+          }
+        ]
+      },
+      "premise_code": {
+        "physical_join_coverage": {
+          "raw_rows": 1359706,
+          "unmatched_nonnull_rows": 0,
+          "unmatched_distinct_nonnull_codes": 0,
+          "null_code_rows": 0,
+          "physically_matched_rows": 1359706,
+          "unmatched_nonnull_row_pct_of_all_raw": 0.0
+        },
+        "eligibility_by_status": [
+          {
+            "status": "eligible_lookup",
+            "raw_rows": 1359706,
+            "distinct_nonnull_codes": 2141
+          }
+        ],
+        "unmatched_examples": []
+      }
+    },
+    "disposition_by_reason": [
+      {
+        "disposition": "retained",
+        "n_keys": 1339908,
+        "source_rows": 1339908
+      },
+      {
+        "disposition": "item_lookup_ineligible",
+        "n_keys": 19798,
+        "source_rows": 19798
+      }
+    ],
+    "reconciliation": {
+      "grouped_keys": 1359706,
+      "reconstructed_raw_rows": 1359706,
+      "retained_keys": 1339908,
+      "duplicates_removed": 0,
+      "quarantined_rows": 19798,
+      "source_rows": 1359706,
+      "grain_keys_before_lookup_join": 1359706,
+      "keys_after_lookup_join": 1359706,
+      "valid_table_rows": 1339908,
+      "valid_distinct_keys": 1339908,
+      "independent_raw_join_check": {
+        "retained_keys": 1339908,
+        "duplicates_removed": 0,
+        "sum_retained_prices": 16135030.89007999
+      },
+      "checks_passed": true
+    },
+    "coverage": {
+      "raw": {
+        "n_rows": 1359706,
+        "observed_days": 22,
+        "distinct_nonnull_item_codes": 339,
+        "distinct_nonnull_premise_codes": 2141
+      },
+      "valid": {
+        "n_rows": 1339908,
+        "observed_days": 22,
+        "distinct_items": 325,
+        "distinct_premises": 2141,
+        "distinct_states": 16,
+        "distinct_markets": 165,
+        "distinct_premise_types": 5,
+        "distinct_nonnull_categories": 36
+      },
+      "raw_unique_geography_lookup_only": {
+        "raw_rows": 1359706,
+        "distinct_states": 16,
+        "distinct_markets": 165,
+        "distinct_premise_types": 5
+      }
+    },
+    "daily_coverage": [
+      {
+        "date": "2026-10-01",
+        "raw_rows": 0,
+        "raw_item_codes": 0,
+        "raw_premise_codes": 0,
+        "valid_rows": 0,
+        "valid_items": 0,
+        "valid_premises": 0
+      },
+      {
+        "date": "2026-10-02",
+        "raw_rows": 0,
+        "raw_item_codes": 0,
+        "raw_premise_codes": 0,
+        "valid_rows": 0,
+        "valid_items": 0,
+        "valid_premises": 0
+      },
+      {
+        "date": "2026-10-03",
+        "raw_rows": 0,
+        "raw_item_codes": 0,
+        "raw_premise_codes": 0,
+        "valid_rows": 0,
+        "valid_items": 0,
+        "valid_premises": 0
+      },
+      {
+        "date": "2026-10-04",
+        "raw_rows": 0,
+        "raw_item_codes": 0,
+        "raw_premise_codes": 0,
+        "valid_rows": 0,
+        "valid_items": 0,
+        "valid_premises": 0
+      },
+      {
+        "date": "2026-10-05",
+        "raw_rows": 0,
+        "raw_item_codes": 0,
+        "raw_premise_codes": 0,
+        "valid_rows": 0,
+        "valid_items": 0,
+        "valid_premises": 0
+      },
+      {
+        "date": "2026-10-06",
+        "raw_rows": 0,
+        "raw_item_codes": 0,
+        "raw_premise_codes": 0,
+        "valid_rows": 0,
+        "valid_items": 0,
+        "valid_premises": 0
+      },
+      {
+        "date": "2026-10-07",
+        "raw_rows": 0,
+        "raw_item_codes": 0,
+        "raw_premise_codes": 0,
+        "valid_rows": 0,
+        "valid_items": 0,
+        "valid_premises": 0
+      },
+      {
+        "date": "2026-10-08",
+        "raw_rows": 0,
+        "raw_item_codes": 0,
+        "raw_premise_codes": 0,
+        "valid_rows": 0,
+        "valid_items": 0,
+        "valid_premises": 0
+      },
+      {
+        "date": "2026-10-09",
+        "raw_rows": 0,
+        "raw_item_codes": 0,
+        "raw_premise_codes": 0,
+        "valid_rows": 0,
+        "valid_items": 0,
+        "valid_premises": 0
+      },
+      {
+        "date": "2026-10-10",
+        "raw_rows": 36223,
+        "raw_item_codes": 60,
+        "raw_premise_codes": 999,
+        "valid_rows": 36223,
+        "valid_items": 60,
+        "valid_premises": 999
+      },
+      {
+        "date": "2026-10-11",
+        "raw_rows": 39914,
+        "raw_item_codes": 145,
+        "raw_premise_codes": 1130,
+        "valid_rows": 39914,
+        "valid_items": 145,
+        "valid_premises": 1130
+      },
+      {
+        "date": "2026-10-12",
+        "raw_rows": 195354,
+        "raw_item_codes": 318,
+        "raw_premise_codes": 2093,
+        "valid_rows": 188738,
+        "valid_items": 304,
+        "valid_premises": 2093
+      },
+      {
+        "date": "2026-10-13",
+        "raw_rows": 39136,
+        "raw_item_codes": 63,
+        "raw_premise_codes": 1128,
+        "valid_rows": 39135,
+        "valid_items": 62,
+        "valid_premises": 1128
+      },
+      {
+        "date": "2026-10-14",
+        "raw_rows": 39608,
+        "raw_item_codes": 62,
+        "raw_premise_codes": 1135,
+        "valid_rows": 39608,
+        "valid_items": 62,
+        "valid_premises": 1135
+      },
+      {
+        "date": "2026-10-15",
+        "raw_rows": 39826,
+        "raw_item_codes": 63,
+        "raw_premise_codes": 1135,
+        "valid_rows": 39826,
+        "valid_items": 63,
+        "valid_premises": 1135
+      },
+      {
+        "date": "2026-10-16",
+        "raw_rows": 40030,
+        "raw_item_codes": 60,
+        "raw_premise_codes": 1135,
+        "valid_rows": 40030,
+        "valid_items": 60,
+        "valid_premises": 1135
+      },
+      {
+        "date": "2026-10-17",
+        "raw_rows": 40216,
+        "raw_item_codes": 60,
+        "raw_premise_codes": 1133,
+        "valid_rows": 40216,
+        "valid_items": 60,
+        "valid_premises": 1133
+      },
+      {
+        "date": "2026-10-18",
+        "raw_rows": 40335,
+        "raw_item_codes": 146,
+        "raw_premise_codes": 1127,
+        "valid_rows": 40335,
+        "valid_items": 146,
+        "valid_premises": 1127
+      },
+      {
+        "date": "2026-10-19",
+        "raw_rows": 196645,
+        "raw_item_codes": 316,
+        "raw_premise_codes": 2096,
+        "valid_rows": 190071,
+        "valid_items": 302,
+        "valid_premises": 2096
+      },
+      {
+        "date": "2026-10-20",
+        "raw_rows": 39708,
+        "raw_item_codes": 63,
+        "raw_premise_codes": 1131,
+        "valid_rows": 39708,
+        "valid_items": 63,
+        "valid_premises": 1131
+      },
+      {
+        "date": "2026-10-21",
+        "raw_rows": 40234,
+        "raw_item_codes": 60,
+        "raw_premise_codes": 1136,
+        "valid_rows": 40234,
+        "valid_items": 60,
+        "valid_premises": 1136
+      },
+      {
+        "date": "2026-10-22",
+        "raw_rows": 52678,
+        "raw_item_codes": 297,
+        "raw_premise_codes": 1189,
+        "valid_rows": 52194,
+        "valid_items": 285,
+        "valid_premises": 1189
+      },
+      {
+        "date": "2026-10-23",
+        "raw_rows": 40213,
+        "raw_item_codes": 60,
+        "raw_premise_codes": 1135,
+        "valid_rows": 40213,
+        "valid_items": 60,
+        "valid_premises": 1135
+      },
+      {
+        "date": "2026-10-24",
+        "raw_rows": 40224,
+        "raw_item_codes": 60,
+        "raw_premise_codes": 1133,
+        "valid_rows": 40224,
+        "valid_items": 60,
+        "valid_premises": 1133
+      },
+      {
+        "date": "2026-10-25",
+        "raw_rows": 37250,
+        "raw_item_codes": 160,
+        "raw_premise_codes": 1053,
+        "valid_rows": 37250,
+        "valid_items": 160,
+        "valid_premises": 1053
+      },
+      {
+        "date": "2026-10-26",
+        "raw_rows": 203447,
+        "raw_item_codes": 336,
+        "raw_premise_codes": 1969,
+        "valid_rows": 197324,
+        "valid_items": 322,
+        "valid_premises": 1969
+      },
+      {
+        "date": "2026-10-27",
+        "raw_rows": 39423,
+        "raw_item_codes": 64,
+        "raw_premise_codes": 1132,
+        "valid_rows": 39423,
+        "valid_items": 64,
+        "valid_premises": 1132
+      },
+      {
+        "date": "2026-10-28",
+        "raw_rows": 39786,
+        "raw_item_codes": 75,
+        "raw_premise_codes": 1138,
+        "valid_rows": 39786,
+        "valid_items": 75,
+        "valid_premises": 1138
+      },
+      {
+        "date": "2026-10-29",
+        "raw_rows": 39737,
+        "raw_item_codes": 60,
+        "raw_premise_codes": 1135,
+        "valid_rows": 39737,
+        "valid_items": 60,
+        "valid_premises": 1135
+      },
+      {
+        "date": "2026-10-30",
+        "raw_rows": 39817,
+        "raw_item_codes": 60,
+        "raw_premise_codes": 1136,
+        "valid_rows": 39817,
+        "valid_items": 60,
+        "valid_premises": 1136
+      },
+      {
+        "date": "2026-10-31",
+        "raw_rows": 39902,
+        "raw_item_codes": 60,
+        "raw_premise_codes": 1134,
+        "valid_rows": 39902,
+        "valid_items": 60,
+        "valid_premises": 1134
+      }
+    ],
+    "missing_calendar_dates": [
+      "2026-10-01",
+      "2026-10-02",
+      "2026-10-03",
+      "2026-10-04",
+      "2026-10-05",
+      "2026-10-06",
+      "2026-10-07",
+      "2026-10-08",
+      "2026-10-09"
+    ],
+    "dates_outside_partition": [],
+    "market_coverage": [
+      {
+        "state": "Johor",
+        "district": "Johor Bahru",
+        "valid_rows": 56875,
+        "premises": 65,
+        "items": 288,
+        "observed_days": 22
+      },
+      {
+        "state": "Kelantan",
+        "district": "Kota Bharu",
+        "valid_rows": 37895,
+        "premises": 63,
+        "items": 260,
+        "observed_days": 22
+      },
+      {
+        "state": "Perak",
+        "district": "Kinta",
+        "valid_rows": 30448,
+        "premises": 40,
+        "items": 286,
+        "observed_days": 22
+      },
+      {
+        "state": "Selangor",
+        "district": "Petaling",
+        "valid_rows": 28586,
+        "premises": 41,
+        "items": 272,
+        "observed_days": 20
+      },
+      {
+        "state": "Pulau Pinang",
+        "district": "Timur Laut",
+        "valid_rows": 28261,
+        "premises": 38,
+        "items": 277,
+        "observed_days": 22
+      },
+      {
+        "state": "Pahang",
+        "district": "Kuantan",
+        "valid_rows": 25888,
+        "premises": 43,
+        "items": 265,
+        "observed_days": 22
+      },
+      {
+        "state": "Sarawak",
+        "district": "Kuching",
+        "valid_rows": 23893,
+        "premises": 32,
+        "items": 258,
+        "observed_days": 21
+      },
+      {
+        "state": "Pulau Pinang",
+        "district": "Seberang Perai Tengah",
+        "valid_rows": 22496,
+        "premises": 34,
+        "items": 271,
+        "observed_days": 22
+      },
+      {
+        "state": "Pulau Pinang",
+        "district": "Seberang Perai Utara",
+        "valid_rows": 22131,
+        "premises": 38,
+        "items": 275,
+        "observed_days": 22
+      },
+      {
+        "state": "Negeri Sembilan",
+        "district": "Seremban",
+        "valid_rows": 22032,
+        "premises": 25,
+        "items": 284,
+        "observed_days": 22
+      },
+      {
+        "state": "Perak",
+        "district": "Larut, Matang & Selama",
+        "valid_rows": 19635,
+        "premises": 28,
+        "items": 282,
+        "observed_days": 22
+      },
+      {
+        "state": "W.P. Kuala Lumpur",
+        "district": "Bandar Tun Razak",
+        "valid_rows": 19122,
+        "premises": 21,
+        "items": 274,
+        "observed_days": 22
+      },
+      {
+        "state": "Terengganu",
+        "district": "Kuala Terengganu",
+        "valid_rows": 18943,
+        "premises": 36,
+        "items": 253,
+        "observed_days": 22
+      },
+      {
+        "state": "Johor",
+        "district": "Muar",
+        "valid_rows": 16751,
+        "premises": 22,
+        "items": 261,
+        "observed_days": 22
+      },
+      {
+        "state": "W.P. Kuala Lumpur",
+        "district": "Setiawangsa",
+        "valid_rows": 16429,
+        "premises": 20,
+        "items": 267,
+        "observed_days": 22
+      },
+      {
+        "state": "Selangor",
+        "district": "Petaling Jaya",
+        "valid_rows": 16358,
+        "premises": 20,
+        "items": 272,
+        "observed_days": 20
+      },
+      {
+        "state": "Kedah",
+        "district": "Kota Setar",
+        "valid_rows": 16344,
+        "premises": 21,
+        "items": 261,
+        "observed_days": 22
+      },
+      {
+        "state": "Pahang",
+        "district": "Temerloh",
+        "valid_rows": 16082,
+        "premises": 31,
+        "items": 259,
+        "observed_days": 22
+      },
+      {
+        "state": "W.P. Kuala Lumpur",
+        "district": "Cheras",
+        "valid_rows": 16014,
+        "premises": 20,
+        "items": 278,
+        "observed_days": 22
+      },
+      {
+        "state": "Perak",
+        "district": "Kuala Kangsar",
+        "valid_rows": 15800,
+        "premises": 20,
+        "items": 271,
+        "observed_days": 22
+      },
+      {
+        "state": "Kedah",
+        "district": "Kuala Muda",
+        "valid_rows": 15689,
+        "premises": 19,
+        "items": 266,
+        "observed_days": 22
+      },
+      {
+        "state": "Melaka",
+        "district": "Melaka Tengah",
+        "valid_rows": 15684,
+        "premises": 25,
+        "items": 276,
+        "observed_days": 22
+      },
+      {
+        "state": "Johor",
+        "district": "Segamat",
+        "valid_rows": 15439,
+        "premises": 21,
+        "items": 249,
+        "observed_days": 22
+      },
+      {
+        "state": "W.P. Putrajaya",
+        "district": "Wp Putrajaya",
+        "valid_rows": 15404,
+        "premises": 21,
+        "items": 282,
+        "observed_days": 22
+      },
+      {
+        "state": "Sarawak",
+        "district": "Miri",
+        "valid_rows": 15339,
+        "premises": 19,
+        "items": 241,
+        "observed_days": 22
+      },
+      {
+        "state": "W.P. Kuala Lumpur",
+        "district": "Wangsa Maju",
+        "valid_rows": 15168,
+        "premises": 17,
+        "items": 266,
+        "observed_days": 22
+      },
+      {
+        "state": "Pahang",
+        "district": "Rompin",
+        "valid_rows": 15085,
+        "premises": 24,
+        "items": 239,
+        "observed_days": 22
+      },
+      {
+        "state": "Perak",
+        "district": "Manjung",
+        "valid_rows": 15059,
+        "premises": 23,
+        "items": 279,
+        "observed_days": 22
+      },
+      {
+        "state": "Pulau Pinang",
+        "district": "Barat Daya",
+        "valid_rows": 14717,
+        "premises": 21,
+        "items": 271,
+        "observed_days": 22
+      },
+      {
+        "state": "W.P. Kuala Lumpur",
+        "district": "Bukit Bintang",
+        "valid_rows": 14434,
+        "premises": 18,
+        "items": 274,
+        "observed_days": 22
+      },
+      {
+        "state": "Johor",
+        "district": "Kluang",
+        "valid_rows": 13469,
+        "premises": 23,
+        "items": 252,
+        "observed_days": 22
+      },
+      {
+        "state": "W.P. Kuala Lumpur",
+        "district": "Lembah Pantai",
+        "valid_rows": 13119,
+        "premises": 15,
+        "items": 276,
+        "observed_days": 22
+      },
+      {
+        "state": "W.P. Kuala Lumpur",
+        "district": "Segambut",
+        "valid_rows": 13041,
+        "premises": 15,
+        "items": 261,
+        "observed_days": 22
+      },
+      {
+        "state": "Perak",
+        "district": "Kerian",
+        "valid_rows": 12790,
+        "premises": 19,
+        "items": 267,
+        "observed_days": 22
+      },
+      {
+        "state": "Terengganu",
+        "district": "Kuala Nerus",
+        "valid_rows": 12629,
+        "premises": 27,
+        "items": 246,
+        "observed_days": 22
+      },
+      {
+        "state": "Johor",
+        "district": "Batu Pahat",
+        "valid_rows": 12540,
+        "premises": 15,
+        "items": 263,
+        "observed_days": 22
+      },
+      {
+        "state": "W.P. Kuala Lumpur",
+        "district": "Batu",
+        "valid_rows": 12418,
+        "premises": 15,
+        "items": 267,
+        "observed_days": 22
+      },
+      {
+        "state": "Johor",
+        "district": "Mersing",
+        "valid_rows": 12287,
+        "premises": 22,
+        "items": 244,
+        "observed_days": 22
+      },
+      {
+        "state": "Johor",
+        "district": "Pontian",
+        "valid_rows": 12052,
+        "premises": 17,
+        "items": 254,
+        "observed_days": 22
+      },
+      {
+        "state": "W.P. Kuala Lumpur",
+        "district": "Titiwangsa",
+        "valid_rows": 11954,
+        "premises": 15,
+        "items": 266,
+        "observed_days": 22
+      },
+      {
+        "state": "Pahang",
+        "district": "Jerantut",
+        "valid_rows": 11775,
+        "premises": 23,
+        "items": 253,
+        "observed_days": 22
+      },
+      {
+        "state": "Perak",
+        "district": "Hulu Perak",
+        "valid_rows": 11769,
+        "premises": 15,
+        "items": 275,
+        "observed_days": 22
+      },
+      {
+        "state": "Perak",
+        "district": "Hilir Perak",
+        "valid_rows": 11426,
+        "premises": 21,
+        "items": 268,
+        "observed_days": 22
+      },
+      {
+        "state": "Terengganu",
+        "district": "Besut",
+        "valid_rows": 11013,
+        "premises": 21,
+        "items": 243,
+        "observed_days": 22
+      },
+      {
+        "state": "Sabah",
+        "district": "Sandakan",
+        "valid_rows": 10682,
+        "premises": 22,
+        "items": 240,
+        "observed_days": 22
+      },
+      {
+        "state": "W.P. Kuala Lumpur",
+        "district": "Kepong",
+        "valid_rows": 10622,
+        "premises": 12,
+        "items": 274,
+        "observed_days": 22
+      },
+      {
+        "state": "Johor",
+        "district": "Kota Tinggi",
+        "valid_rows": 10262,
+        "premises": 21,
+        "items": 258,
+        "observed_days": 22
+      },
+      {
+        "state": "Sabah",
+        "district": "Keningau",
+        "valid_rows": 10168,
+        "premises": 17,
+        "items": 246,
+        "observed_days": 22
+      },
+      {
+        "state": "Selangor",
+        "district": "Kuala Selangor",
+        "valid_rows": 10138,
+        "premises": 16,
+        "items": 250,
+        "observed_days": 20
+      },
+      {
+        "state": "Kedah",
+        "district": "Kubang Pasu",
+        "valid_rows": 9972,
+        "premises": 19,
+        "items": 239,
+        "observed_days": 22
+      },
+      {
+        "state": "Sarawak",
+        "district": "Sibu",
+        "valid_rows": 9719,
+        "premises": 15,
+        "items": 205,
+        "observed_days": 21
+      },
+      {
+        "state": "Sabah",
+        "district": "Kota Kinabalu",
+        "valid_rows": 9428,
+        "premises": 17,
+        "items": 248,
+        "observed_days": 22
+      },
+      {
+        "state": "Melaka",
+        "district": "Alor Gajah",
+        "valid_rows": 9336,
+        "premises": 16,
+        "items": 263,
+        "observed_days": 22
+      },
+      {
+        "state": "Selangor",
+        "district": "Klang",
+        "valid_rows": 9275,
+        "premises": 9,
+        "items": 258,
+        "observed_days": 20
+      },
+      {
+        "state": "Kelantan",
+        "district": "Tanah Merah",
+        "valid_rows": 9202,
+        "premises": 19,
+        "items": 226,
+        "observed_days": 22
+      },
+      {
+        "state": "Kelantan",
+        "district": "Gua Musang",
+        "valid_rows": 9152,
+        "premises": 19,
+        "items": 246,
+        "observed_days": 22
+      },
+      {
+        "state": "Terengganu",
+        "district": "Kemaman",
+        "valid_rows": 9100,
+        "premises": 16,
+        "items": 231,
+        "observed_days": 22
+      },
+      {
+        "state": "W.P. Kuala Lumpur",
+        "district": "Seputeh",
+        "valid_rows": 8878,
+        "premises": 12,
+        "items": 268,
+        "observed_days": 22
+      },
+      {
+        "state": "Kelantan",
+        "district": "Pasir Mas",
+        "valid_rows": 8787,
+        "premises": 15,
+        "items": 228,
+        "observed_days": 22
+      },
+      {
+        "state": "Perlis",
+        "district": "Kangar",
+        "valid_rows": 8721,
+        "premises": 13,
+        "items": 255,
+        "observed_days": 22
+      },
+      {
+        "state": "Sarawak",
+        "district": "Bintulu",
+        "valid_rows": 8597,
+        "premises": 12,
+        "items": 229,
+        "observed_days": 21
+      },
+      {
+        "state": "Selangor",
+        "district": "Hulu Langat",
+        "valid_rows": 8573,
+        "premises": 13,
+        "items": 257,
+        "observed_days": 20
+      },
+      {
+        "state": "Pahang",
+        "district": "Pekan",
+        "valid_rows": 8544,
+        "premises": 15,
+        "items": 234,
+        "observed_days": 22
+      },
+      {
+        "state": "Pahang",
+        "district": "Bera",
+        "valid_rows": 8416,
+        "premises": 13,
+        "items": 250,
+        "observed_days": 22
+      },
+      {
+        "state": "Kelantan",
+        "district": "Tumpat",
+        "valid_rows": 8361,
+        "premises": 17,
+        "items": 229,
+        "observed_days": 22
+      },
+      {
+        "state": "Melaka",
+        "district": "Jasin",
+        "valid_rows": 8222,
+        "premises": 12,
+        "items": 257,
+        "observed_days": 22
+      },
+      {
+        "state": "Kelantan",
+        "district": "Bachok",
+        "valid_rows": 8187,
+        "premises": 15,
+        "items": 221,
+        "observed_days": 22
+      },
+      {
+        "state": "Kedah",
+        "district": "Kulim",
+        "valid_rows": 8013,
+        "premises": 13,
+        "items": 247,
+        "observed_days": 22
+      },
+      {
+        "state": "Kelantan",
+        "district": "Pasir Puteh",
+        "valid_rows": 7995,
+        "premises": 11,
+        "items": 245,
+        "observed_days": 22
+      },
+      {
+        "state": "Pahang",
+        "district": "Raub",
+        "valid_rows": 7756,
+        "premises": 12,
+        "items": 250,
+        "observed_days": 22
+      },
+      {
+        "state": "Selangor",
+        "district": "Gombak",
+        "valid_rows": 7599,
+        "premises": 8,
+        "items": 265,
+        "observed_days": 20
+      },
+      {
+        "state": "Selangor",
+        "district": "Sepang",
+        "valid_rows": 7597,
+        "premises": 12,
+        "items": 258,
+        "observed_days": 22
+      },
+      {
+        "state": "Sabah",
+        "district": "Tawau",
+        "valid_rows": 7470,
+        "premises": 18,
+        "items": 228,
+        "observed_days": 22
+      },
+      {
+        "state": "Terengganu",
+        "district": "Dungun",
+        "valid_rows": 7432,
+        "premises": 12,
+        "items": 217,
+        "observed_days": 22
+      },
+      {
+        "state": "Negeri Sembilan",
+        "district": "Port Dickson",
+        "valid_rows": 7328,
+        "premises": 11,
+        "items": 255,
+        "observed_days": 22
+      },
+      {
+        "state": "Kelantan",
+        "district": "Kuala Krai",
+        "valid_rows": 7257,
+        "premises": 11,
+        "items": 232,
+        "observed_days": 22
+      },
+      {
+        "state": "Pulau Pinang",
+        "district": "Seberang Perai Selatan",
+        "valid_rows": 7081,
+        "premises": 15,
+        "items": 239,
+        "observed_days": 22
+      },
+      {
+        "state": "Pahang",
+        "district": "Bentong",
+        "valid_rows": 7063,
+        "premises": 11,
+        "items": 248,
+        "observed_days": 22
+      },
+      {
+        "state": "Perak",
+        "district": "Batang Padang",
+        "valid_rows": 6979,
+        "premises": 12,
+        "items": 261,
+        "observed_days": 22
+      },
+      {
+        "state": "Sarawak",
+        "district": "Sarikei",
+        "valid_rows": 6974,
+        "premises": 10,
+        "items": 211,
+        "observed_days": 21
+      },
+      {
+        "state": "Sarawak",
+        "district": "Serian",
+        "valid_rows": 6920,
+        "premises": 8,
+        "items": 230,
+        "observed_days": 21
+      },
+      {
+        "state": "Kedah",
+        "district": "Langkawi",
+        "valid_rows": 6513,
+        "premises": 12,
+        "items": 225,
+        "observed_days": 22
+      },
+      {
+        "state": "Kedah",
+        "district": "Baling",
+        "valid_rows": 6336,
+        "premises": 8,
+        "items": 233,
+        "observed_days": 22
+      },
+      {
+        "state": "Selangor",
+        "district": "Hulu Selangor",
+        "valid_rows": 6332,
+        "premises": 8,
+        "items": 233,
+        "observed_days": 21
+      },
+      {
+        "state": "Johor",
+        "district": "Tangkak",
+        "valid_rows": 6029,
+        "premises": 7,
+        "items": 251,
+        "observed_days": 22
+      },
+      {
+        "state": "Terengganu",
+        "district": "Hulu Terengganu",
+        "valid_rows": 5928,
+        "premises": 10,
+        "items": 222,
+        "observed_days": 22
+      },
+      {
+        "state": "Negeri Sembilan",
+        "district": "Bahau",
+        "valid_rows": 5764,
+        "premises": 7,
+        "items": 249,
+        "observed_days": 22
+      },
+      {
+        "state": "Pahang",
+        "district": "Lipis",
+        "valid_rows": 5609,
+        "premises": 10,
+        "items": 224,
+        "observed_days": 22
+      },
+      {
+        "state": "W.P. Putrajaya",
+        "district": "Cyberjaya",
+        "valid_rows": 5580,
+        "premises": 8,
+        "items": 252,
+        "observed_days": 22
+      },
+      {
+        "state": "Sarawak",
+        "district": "Sri Aman",
+        "valid_rows": 5375,
+        "premises": 11,
+        "items": 186,
+        "observed_days": 21
+      },
+      {
+        "state": "Kelantan",
+        "district": "Machang",
+        "valid_rows": 5352,
+        "premises": 12,
+        "items": 232,
+        "observed_days": 22
+      },
+      {
+        "state": "Perlis",
+        "district": "Arau",
+        "valid_rows": 5314,
+        "premises": 11,
+        "items": 221,
+        "observed_days": 22
+      },
+      {
+        "state": "Terengganu",
+        "district": "Marang",
+        "valid_rows": 5281,
+        "premises": 10,
+        "items": 217,
+        "observed_days": 22
+      },
+      {
+        "state": "Perlis",
+        "district": "Padang Besar",
+        "valid_rows": 5078,
+        "premises": 13,
+        "items": 193,
+        "observed_days": 22
+      },
+      {
+        "state": "Sarawak",
+        "district": "Mukah",
+        "valid_rows": 5027,
+        "premises": 8,
+        "items": 212,
+        "observed_days": 21
+      },
+      {
+        "state": "Sabah",
+        "district": "Tuaran",
+        "valid_rows": 4984,
+        "premises": 9,
+        "items": 221,
+        "observed_days": 22
+      },
+      {
+        "state": "Sarawak",
+        "district": "Limbang",
+        "valid_rows": 4959,
+        "premises": 15,
+        "items": 210,
+        "observed_days": 21
+      },
+      {
+        "state": "Pahang",
+        "district": "Maran",
+        "valid_rows": 4904,
+        "premises": 8,
+        "items": 244,
+        "observed_days": 22
+      },
+      {
+        "state": "Negeri Sembilan",
+        "district": "Kuala Pilah",
+        "valid_rows": 4805,
+        "premises": 11,
+        "items": 234,
+        "observed_days": 22
+      },
+      {
+        "state": "Sabah",
+        "district": "Lahad Datu",
+        "valid_rows": 4637,
+        "premises": 18,
+        "items": 198,
+        "observed_days": 22
+      },
+      {
+        "state": "Sarawak",
+        "district": "Bau",
+        "valid_rows": 4434,
+        "premises": 7,
+        "items": 226,
+        "observed_days": 21
+      },
+      {
+        "state": "Sarawak",
+        "district": "Kota Samarahan",
+        "valid_rows": 4431,
+        "premises": 5,
+        "items": 233,
+        "observed_days": 21
+      },
+      {
+        "state": "Sabah",
+        "district": "Semporna",
+        "valid_rows": 4318,
+        "premises": 9,
+        "items": 211,
+        "observed_days": 22
+      },
+      {
+        "state": "W.P. Labuan",
+        "district": "Kawasan Bandar",
+        "valid_rows": 4219,
+        "premises": 7,
+        "items": 203,
+        "observed_days": 22
+      },
+      {
+        "state": "Perak",
+        "district": "Muallim",
+        "valid_rows": 4180,
+        "premises": 6,
+        "items": 240,
+        "observed_days": 22
+      },
+      {
+        "state": "Sabah",
+        "district": "Beaufort",
+        "valid_rows": 4146,
+        "premises": 9,
+        "items": 215,
+        "observed_days": 22
+      },
+      {
+        "state": "Sarawak",
+        "district": "Kota Padawan",
+        "valid_rows": 4034,
+        "premises": 6,
+        "items": 230,
+        "observed_days": 21
+      },
+      {
+        "state": "Sarawak",
+        "district": "Lawas",
+        "valid_rows": 4006,
+        "premises": 12,
+        "items": 214,
+        "observed_days": 21
+      },
+      {
+        "state": "Selangor",
+        "district": "Sabak Bernam",
+        "valid_rows": 3991,
+        "premises": 6,
+        "items": 241,
+        "observed_days": 20
+      },
+      {
+        "state": "Perak",
+        "district": "Perak Tengah",
+        "valid_rows": 3811,
+        "premises": 5,
+        "items": 245,
+        "observed_days": 22
+      },
+      {
+        "state": "Kedah",
+        "district": "Yan",
+        "valid_rows": 3714,
+        "premises": 10,
+        "items": 190,
+        "observed_days": 22
+      },
+      {
+        "state": "Kedah",
+        "district": "Sik",
+        "valid_rows": 3499,
+        "premises": 8,
+        "items": 195,
+        "observed_days": 22
+      },
+      {
+        "state": "Sabah",
+        "district": "Putatan",
+        "valid_rows": 3455,
+        "premises": 7,
+        "items": 231,
+        "observed_days": 22
+      },
+      {
+        "state": "Sabah",
+        "district": "Penampang",
+        "valid_rows": 3326,
+        "premises": 6,
+        "items": 227,
+        "observed_days": 22
+      },
+      {
+        "state": "Sabah",
+        "district": "Kota Marudu",
+        "valid_rows": 3234,
+        "premises": 6,
+        "items": 202,
+        "observed_days": 22
+      },
+      {
+        "state": "Sarawak",
+        "district": "Kapit",
+        "valid_rows": 3222,
+        "premises": 13,
+        "items": 178,
+        "observed_days": 21
+      },
+      {
+        "state": "W.P. Labuan",
+        "district": "Kawasan Luar Bandar",
+        "valid_rows": 3221,
+        "premises": 6,
+        "items": 198,
+        "observed_days": 22
+      },
+      {
+        "state": "Sabah",
+        "district": "Papar",
+        "valid_rows": 2935,
+        "premises": 4,
+        "items": 194,
+        "observed_days": 22
+      },
+      {
+        "state": "Sarawak",
+        "district": "Sibujaya",
+        "valid_rows": 2935,
+        "premises": 5,
+        "items": 180,
+        "observed_days": 21
+      },
+      {
+        "state": "Perak",
+        "district": "Bagan Datuk",
+        "valid_rows": 2688,
+        "premises": 3,
+        "items": 234,
+        "observed_days": 22
+      },
+      {
+        "state": "Sabah",
+        "district": "Kunak",
+        "valid_rows": 2682,
+        "premises": 6,
+        "items": 204,
+        "observed_days": 22
+      },
+      {
+        "state": "Sabah",
+        "district": "Kota Belud",
+        "valid_rows": 2634,
+        "premises": 5,
+        "items": 208,
+        "observed_days": 22
+      },
+      {
+        "state": "Sabah",
+        "district": "Kudat",
+        "valid_rows": 2576,
+        "premises": 7,
+        "items": 192,
+        "observed_days": 22
+      },
+      {
+        "state": "Negeri Sembilan",
+        "district": "Rembau",
+        "valid_rows": 2497,
+        "premises": 4,
+        "items": 217,
+        "observed_days": 22
+      },
+      {
+        "state": "Kedah",
+        "district": "Pendang",
+        "valid_rows": 2479,
+        "premises": 4,
+        "items": 195,
+        "observed_days": 22
+      },
+      {
+        "state": "Kedah",
+        "district": "Pokok Sena",
+        "valid_rows": 2433,
+        "premises": 3,
+        "items": 193,
+        "observed_days": 22
+      },
+      {
+        "state": "Selangor",
+        "district": "Kuala Langat",
+        "valid_rows": 2403,
+        "premises": 2,
+        "items": 213,
+        "observed_days": 20
+      },
+      {
+        "state": "Sabah",
+        "district": "Tamparuli",
+        "valid_rows": 2347,
+        "premises": 5,
+        "items": 203,
+        "observed_days": 22
+      },
+      {
+        "state": "Sarawak",
+        "district": "Meradong",
+        "valid_rows": 2291,
+        "premises": 4,
+        "items": 177,
+        "observed_days": 21
+      },
+      {
+        "state": "Terengganu",
+        "district": "Setiu",
+        "valid_rows": 2273,
+        "premises": 6,
+        "items": 180,
+        "observed_days": 22
+      },
+      {
+        "state": "Sarawak",
+        "district": "Tatau",
+        "valid_rows": 2111,
+        "premises": 4,
+        "items": 175,
+        "observed_days": 21
+      },
+      {
+        "state": "Negeri Sembilan",
+        "district": "Tampin",
+        "valid_rows": 2101,
+        "premises": 2,
+        "items": 213,
+        "observed_days": 22
+      },
+      {
+        "state": "Kedah",
+        "district": "Padang Terap",
+        "valid_rows": 2020,
+        "premises": 5,
+        "items": 201,
+        "observed_days": 22
+      },
+      {
+        "state": "Sabah",
+        "district": "Kalabakan",
+        "valid_rows": 1959,
+        "premises": 7,
+        "items": 181,
+        "observed_days": 22
+      },
+      {
+        "state": "Sabah",
+        "district": "Sipitang",
+        "valid_rows": 1929,
+        "premises": 3,
+        "items": 188,
+        "observed_days": 22
+      },
+      {
+        "state": "Negeri Sembilan",
+        "district": "Jelebu",
+        "valid_rows": 1461,
+        "premises": 3,
+        "items": 135,
+        "observed_days": 22
+      },
+      {
+        "state": "Sarawak",
+        "district": "Song",
+        "valid_rows": 1369,
+        "premises": 5,
+        "items": 110,
+        "observed_days": 21
+      },
+      {
+        "state": "Sarawak",
+        "district": "Bekenu",
+        "valid_rows": 1265,
+        "premises": 7,
+        "items": 115,
+        "observed_days": 21
+      },
+      {
+        "state": "Kelantan",
+        "district": "Jeli",
+        "valid_rows": 1259,
+        "premises": 10,
+        "items": 117,
+        "observed_days": 3
+      },
+      {
+        "state": "Sarawak",
+        "district": "Kanowit",
+        "valid_rows": 1168,
+        "premises": 2,
+        "items": 141,
+        "observed_days": 21
+      },
+      {
+        "state": "Sarawak",
+        "district": "Betong",
+        "valid_rows": 1159,
+        "premises": 2,
+        "items": 145,
+        "observed_days": 21
+      },
+      {
+        "state": "W.P. Labuan",
+        "district": "W.P Labuan",
+        "valid_rows": 955,
+        "premises": 2,
+        "items": 150,
+        "observed_days": 22
+      },
+      {
+        "state": "Johor",
+        "district": "Ledang",
+        "valid_rows": 857,
+        "premises": 1,
+        "items": 70,
+        "observed_days": 19
+      },
+      {
+        "state": "Sarawak",
+        "district": "Lundu",
+        "valid_rows": 717,
+        "premises": 3,
+        "items": 132,
+        "observed_days": 3
+      },
+      {
+        "state": "Sarawak",
+        "district": "Selangau",
+        "valid_rows": 607,
+        "premises": 3,
+        "items": 116,
+        "observed_days": 3
+      },
+      {
+        "state": "Kelantan",
+        "district": "Dabong",
+        "valid_rows": 605,
+        "premises": 7,
+        "items": 88,
+        "observed_days": 3
+      },
+      {
+        "state": "Sabah",
+        "district": "Ranau",
+        "valid_rows": 603,
+        "premises": 4,
+        "items": 107,
+        "observed_days": 3
+      },
+      {
+        "state": "Sabah",
+        "district": "Kuala Penyu",
+        "valid_rows": 500,
+        "premises": 3,
+        "items": 103,
+        "observed_days": 22
+      },
+      {
+        "state": "Sabah",
+        "district": "Kimanis",
+        "valid_rows": 492,
+        "premises": 3,
+        "items": 108,
+        "observed_days": 22
+      },
+      {
+        "state": "Sarawak",
+        "district": "Sebauh",
+        "valid_rows": 448,
+        "premises": 4,
+        "items": 86,
+        "observed_days": 3
+      },
+      {
+        "state": "Sarawak",
+        "district": "Marudi",
+        "valid_rows": 432,
+        "premises": 3,
+        "items": 97,
+        "observed_days": 3
+      },
+      {
+        "state": "Sarawak",
+        "district": "Simunjan",
+        "valid_rows": 331,
+        "premises": 3,
+        "items": 90,
+        "observed_days": 3
+      },
+      {
+        "state": "Sabah",
+        "district": "Tenom",
+        "valid_rows": 322,
+        "premises": 3,
+        "items": 85,
+        "observed_days": 3
+      },
+      {
+        "state": "Sarawak",
+        "district": "Dalat",
+        "valid_rows": 295,
+        "premises": 2,
+        "items": 82,
+        "observed_days": 3
+      },
+      {
+        "state": "Sabah",
+        "district": "Tambunan",
+        "valid_rows": 294,
+        "premises": 3,
+        "items": 79,
+        "observed_days": 3
+      },
+      {
+        "state": "Sabah",
+        "district": "Pitas",
+        "valid_rows": 289,
+        "premises": 2,
+        "items": 74,
+        "observed_days": 3
+      },
+      {
+        "state": "Sarawak",
+        "district": "Tanjung Manis",
+        "valid_rows": 261,
+        "premises": 2,
+        "items": 85,
+        "observed_days": 3
+      },
+      {
+        "state": "Sarawak",
+        "district": "Pakan",
+        "valid_rows": 258,
+        "premises": 2,
+        "items": 70,
+        "observed_days": 3
+      },
+      {
+        "state": "Sarawak",
+        "district": "Batu Niah",
+        "valid_rows": 250,
+        "premises": 1,
+        "items": 102,
+        "observed_days": 3
+      },
+      {
+        "state": "Sabah",
+        "district": "Sook",
+        "valid_rows": 247,
+        "premises": 2,
+        "items": 74,
+        "observed_days": 3
+      },
+      {
+        "state": "Sarawak",
+        "district": "Engkelili",
+        "valid_rows": 247,
+        "premises": 2,
+        "items": 74,
+        "observed_days": 3
+      },
+      {
+        "state": "Sabah",
+        "district": "Nabawan",
+        "valid_rows": 246,
+        "premises": 2,
+        "items": 72,
+        "observed_days": 3
+      },
+      {
+        "state": "Negeri Sembilan",
+        "district": "Johol",
+        "valid_rows": 225,
+        "premises": 1,
+        "items": 83,
+        "observed_days": 3
+      },
+      {
+        "state": "Sarawak",
+        "district": "Julau",
+        "valid_rows": 165,
+        "premises": 2,
+        "items": 58,
+        "observed_days": 3
+      },
+      {
+        "state": "Sabah",
+        "district": "Membakut",
+        "valid_rows": 151,
+        "premises": 1,
+        "items": 61,
+        "observed_days": 3
+      }
+    ],
+    "premise_type_coverage": [
+      {
+        "premise_type": "Pasar Raya / Supermarket",
+        "valid_rows": 724659,
+        "premises": 678,
+        "items": 324
+      },
+      {
+        "premise_type": "Pasar Basah",
+        "valid_rows": 250578,
+        "premises": 305,
+        "items": 202
+      },
+      {
+        "premise_type": "Hypermarket",
+        "valid_rows": 167648,
+        "premises": 149,
+        "items": 310
+      },
+      {
+        "premise_type": "Pasar Mini",
+        "valid_rows": 143387,
+        "premises": 660,
+        "items": 310
+      },
+      {
+        "premise_type": "Kedai Runcit",
+        "valid_rows": 53636,
+        "premises": 349,
+        "items": 267
+      }
+    ],
+    "frequency_distributions": {
+      "days_per_outlet_item": {
+        "groups": 235830,
+        "minimum": 1,
+        "q25_q50_q75_q90": [
+          3.0,
+          3.0,
+          3.0,
+          21.0
+        ],
+        "maximum": 22
+      },
+      "items_per_outlet": {
+        "groups": 2141,
+        "minimum": 3,
+        "q25_q50_q75_q90": [
+          65.0,
+          91.0,
+          160.0,
+          198.0
+        ],
+        "maximum": 236
+      },
+      "outlets_per_item": {
+        "groups": 325,
+        "minimum": 1,
+        "q25_q50_q75_q90": [
+          250.0,
+          655.0,
+          1181.0,
+          1478.2
+        ],
+        "maximum": 1952
+      }
+    },
+    "candidate_metadata_review": {
+      "most_common_units": [
+        {
+          "unit": "1kg",
+          "lookup_rows": 194
+        },
+        {
+          "unit": "sepinggan",
+          "lookup_rows": 43
+        },
+        {
+          "unit": "semangkuk",
+          "lookup_rows": 26
+        },
+        {
+          "unit": "sepiring",
+          "lookup_rows": 23
+        },
+        {
+          "unit": "250 g",
+          "lookup_rows": 22
+        },
+        {
+          "unit": "1 ekor",
+          "lookup_rows": 21
+        },
+        {
+          "unit": "600 g",
+          "lookup_rows": 20
+        },
+        {
+          "unit": "10 kg",
+          "lookup_rows": 19
+        },
+        {
+          "unit": "100 g",
+          "lookup_rows": 19
+        },
+        {
+          "unit": "400 g",
+          "lookup_rows": 18
+        },
+        {
+          "unit": "gelas besar",
+          "lookup_rows": 17
+        },
+        {
+          "unit": "sekeping",
+          "lookup_rows": 17
+        },
+        {
+          "unit": "gelas kecil",
+          "lookup_rows": 16
+        },
+        {
+          "unit": "500 g",
+          "lookup_rows": 15
+        },
+        {
+          "unit": "sebiji",
+          "lookup_rows": 14
+        },
+        {
+          "unit": "2 kg",
+          "lookup_rows": 12
+        },
+        {
+          "unit": "5 kg",
+          "lookup_rows": 10
+        },
+        {
+          "unit": "1 liter",
+          "lookup_rows": 9
+        },
+        {
+          "unit": "200 g",
+          "lookup_rows": 9
+        },
+        {
+          "unit": "1 biji",
+          "lookup_rows": 8
+        },
+        {
+          "unit": "paket",
+          "lookup_rows": 7
+        },
+        {
+          "unit": "segelas",
+          "lookup_rows": 7
+        },
+        {
+          "unit": "250 ml",
+          "lookup_rows": 6
+        },
+        {
+          "unit": "850g",
+          "lookup_rows": 6
+        },
+        {
+          "unit": "seketul",
+          "lookup_rows": 6
+        }
+      ],
+      "same_normalized_item_name_multiple_codes": [
+        {
+          "normalized_name": "milo (paket)",
+          "codes": 3,
+          "distinct_units": 3
+        },
+        {
+          "normalized_name": "minyak jagung cap daisy",
+          "codes": 3,
+          "distinct_units": 3
+        },
+        {
+          "normalized_name": "minyak jagung cap mazola",
+          "codes": 3,
+          "distinct_units": 3
+        },
+        {
+          "normalized_name": "minyak jagung cap vecorn",
+          "codes": 3,
+          "distinct_units": 3
+        },
+        {
+          "normalized_name": "minyak masak sebatian cap adela gold",
+          "codes": 3,
+          "distinct_units": 3
+        },
+        {
+          "normalized_name": "minyak masak sebatian cap knife",
+          "codes": 3,
+          "distinct_units": 3
+        },
+        {
+          "normalized_name": "minyak masak sebatian cap neptune",
+          "codes": 3,
+          "distinct_units": 3
+        },
+        {
+          "normalized_name": "minyak masak sebatian cap red eagle",
+          "codes": 3,
+          "distinct_units": 3
+        },
+        {
+          "normalized_name": "minyak masak tulen cap alif",
+          "codes": 3,
+          "distinct_units": 3
+        },
+        {
+          "normalized_name": "minyak masak tulen cap buruh",
+          "codes": 3,
+          "distinct_units": 3
+        },
+        {
+          "normalized_name": "minyak masak tulen cap saji",
+          "codes": 3,
+          "distinct_units": 3
+        },
+        {
+          "normalized_name": "minyak masak tulen cap seri murni",
+          "codes": 3,
+          "distinct_units": 3
+        },
+        {
+          "normalized_name": "minyak masak tulen cap vesawit",
+          "codes": 3,
+          "distinct_units": 3
+        },
+        {
+          "normalized_name": "susu tepung segera everyday",
+          "codes": 3,
+          "distinct_units": 3
+        },
+        {
+          "normalized_name": "telur masin",
+          "codes": 3,
+          "distinct_units": 3
+        },
+        {
+          "normalized_name": "bihun kering import (pelbagai jenama)",
+          "codes": 2,
+          "distinct_units": 1
+        },
+        {
+          "normalized_name": "drypers drypantz",
+          "codes": 2,
+          "distinct_units": 2
+        },
+        {
+          "normalized_name": "drypers wee wee dry",
+          "codes": 2,
+          "distinct_units": 2
+        },
+        {
+          "normalized_name": "dynamo power gel (perfect clean)",
+          "codes": 2,
+          "distinct_units": 2
+        },
+        {
+          "normalized_name": "huggies dry pants",
+          "codes": 2,
+          "distinct_units": 2
+        },
+        {
+          "normalized_name": "kicap tamin (dark soy sauce)",
+          "codes": 2,
+          "distinct_units": 2
+        },
+        {
+          "normalized_name": "kordial sunquick (oren)",
+          "codes": 2,
+          "distinct_units": 2
+        },
+        {
+          "normalized_name": "lepaan buttercup",
+          "codes": 2,
+          "distinct_units": 2
+        },
+        {
+          "normalized_name": "mackarel cap ayam (sos tomato)",
+          "codes": 2,
+          "distinct_units": 2
+        },
+        {
+          "normalized_name": "mackarel cap king cup (sos tomato)",
+          "codes": 2,
+          "distinct_units": 2
+        }
+      ],
+      "same_normalized_premise_name_multiple_codes": [
+        {
+          "normalized_name": "99 speedmart",
+          "codes": 3,
+          "states": 2
+        },
+        {
+          "normalized_name": "premis test",
+          "codes": 3,
+          "states": 1
+        },
+        {
+          "normalized_name": "servay evergreen sdn bhd",
+          "codes": 3,
+          "states": 2
+        },
+        {
+          "normalized_name": "88 fresh mart",
+          "codes": 2,
+          "states": 1
+        },
+        {
+          "normalized_name": "99 speed mart",
+          "codes": 2,
+          "states": 2
+        },
+        {
+          "normalized_name": "99 speedmart sdn bhd",
+          "codes": 2,
+          "states": 1
+        },
+        {
+          "normalized_name": "alias mini market",
+          "codes": 2,
+          "states": 1
+        },
+        {
+          "normalized_name": "bataras superstore",
+          "codes": 2,
+          "states": 1
+        },
+        {
+          "normalized_name": "bataras superstore keningau",
+          "codes": 2,
+          "states": 1
+        },
+        {
+          "normalized_name": "best fresh mart",
+          "codes": 2,
+          "states": 2
+        },
+        {
+          "normalized_name": "big 10 grocer",
+          "codes": 2,
+          "states": 2
+        },
+        {
+          "normalized_name": "bs freshmart",
+          "codes": 2,
+          "states": 2
+        },
+        {
+          "normalized_name": "cb wholesale mart",
+          "codes": 2,
+          "states": 2
+        },
+        {
+          "normalized_name": "cck fresh mart sdn bhd",
+          "codes": 2,
+          "states": 1
+        },
+        {
+          "normalized_name": "cks retail sdn bhd",
+          "codes": 2,
+          "states": 1
+        },
+        {
+          "normalized_name": "daily wholesale & retail sdn bhd",
+          "codes": 2,
+          "states": 2
+        },
+        {
+          "normalized_name": "doremart sdn bhd",
+          "codes": 2,
+          "states": 1
+        },
+        {
+          "normalized_name": "econsave cash & carry (em) sdn. bhd",
+          "codes": 2,
+          "states": 1
+        },
+        {
+          "normalized_name": "econsave cash & carry (em) sdn. bhd.",
+          "codes": 2,
+          "states": 2
+        },
+        {
+          "normalized_name": "food court giant hypermarket",
+          "codes": 2,
+          "states": 2
+        },
+        {
+          "normalized_name": "g-mart",
+          "codes": 2,
+          "states": 2
+        },
+        {
+          "normalized_name": "g-mart borneo retail sdn bhd",
+          "codes": 2,
+          "states": 1
+        },
+        {
+          "normalized_name": "g-mart sg sdn bhd",
+          "codes": 2,
+          "states": 1
+        },
+        {
+          "normalized_name": "giant nilai",
+          "codes": 2,
+          "states": 1
+        },
+        {
+          "normalized_name": "kedai runcit chop hiap guan",
+          "codes": 2,
+          "states": 1
+        }
+      ],
+      "observed_premise_name_examples": [
+        {
+          "premise_code": 17636,
+          "premise": "BILLION JELAPANG",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "Perak",
+          "district": "Kinta",
+          "valid_rows": 1529
+        },
+        {
+          "premise_code": 21079,
+          "premise": "TF VALUE MART ( TAMAN CONNOUGHT )",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "W.P. Kuala Lumpur",
+          "district": "Bandar Tun Razak",
+          "valid_rows": 1512
+        },
+        {
+          "premise_code": 5870,
+          "premise": "FAMILY STORE (JASIN)",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "Melaka",
+          "district": "Jasin",
+          "valid_rows": 1511
+        },
+        {
+          "premise_code": 15903,
+          "premise": "MYDIN MERU RAYA",
+          "premise_type": "Hypermarket",
+          "state": "Perak",
+          "district": "Kinta",
+          "valid_rows": 1511
+        },
+        {
+          "premise_code": 10975,
+          "premise": "TF VALUE MART BATU GAJAH",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "Perak",
+          "district": "Kinta",
+          "valid_rows": 1508
+        },
+        {
+          "premise_code": 5355,
+          "premise": "PASARAYA ONG TAI KIM ( WANGSA MAJU )",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "W.P. Kuala Lumpur",
+          "district": "Wangsa Maju",
+          "valid_rows": 1506
+        },
+        {
+          "premise_code": 15976,
+          "premise": "TF VALUE MART TAPAH",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "Perak",
+          "district": "Batang Padang",
+          "valid_rows": 1506
+        },
+        {
+          "premise_code": 17371,
+          "premise": "TF VALUE MART GERIK",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "Perak",
+          "district": "Hulu Perak",
+          "valid_rows": 1501
+        },
+        {
+          "premise_code": 18673,
+          "premise": "TF VALUEMART KUALA KANGSAR",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "Perak",
+          "district": "Kuala Kangsar",
+          "valid_rows": 1498
+        },
+        {
+          "premise_code": 5416,
+          "premise": "TF VALUE MART RAUB",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "Pahang",
+          "district": "Raub",
+          "valid_rows": 1496
+        },
+        {
+          "premise_code": 506,
+          "premise": "PASARAYA ONG TAI KIM ( SENTUL )",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "W.P. Kuala Lumpur",
+          "district": "Batu",
+          "valid_rows": 1492
+        },
+        {
+          "premise_code": 21361,
+          "premise": "ECONSAVE JELAPANG",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "Perak",
+          "district": "Kinta",
+          "valid_rows": 1492
+        },
+        {
+          "premise_code": 20705,
+          "premise": "MYDIN RTC GOPENG",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "Perak",
+          "district": "Kinta",
+          "valid_rows": 1487
+        },
+        {
+          "premise_code": 3103,
+          "premise": "PASARAYA TF VALUE MART JERANTUT",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "Pahang",
+          "district": "Jerantut",
+          "valid_rows": 1478
+        },
+        {
+          "premise_code": 18063,
+          "premise": "MYDIN HYPERMARKET MUTIARA RINI",
+          "premise_type": "Hypermarket",
+          "state": "Johor",
+          "district": "Johor Bahru",
+          "valid_rows": 1478
+        },
+        {
+          "premise_code": 5137,
+          "premise": "HERO MARKET ( BANDAR SRI PERMAISURI )",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "W.P. Kuala Lumpur",
+          "district": "Bandar Tun Razak",
+          "valid_rows": 1474
+        },
+        {
+          "premise_code": 16547,
+          "premise": "MYDIN SEREMBAN 2",
+          "premise_type": "Hypermarket",
+          "state": "Negeri Sembilan",
+          "district": "Seremban",
+          "valid_rows": 1473
+        },
+        {
+          "premise_code": 18700,
+          "premise": "TF VALUE MART SDN BHD",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "Perak",
+          "district": "Larut, Matang & Selama",
+          "valid_rows": 1473
+        },
+        {
+          "premise_code": 21618,
+          "premise": "PASARAYA HOME FRESH GROCER PERMAISURI",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "W.P. Kuala Lumpur",
+          "district": "Bandar Tun Razak",
+          "valid_rows": 1471
+        },
+        {
+          "premise_code": 22150,
+          "premise": "ST.ROSYAM MART JAKEL SQUARE",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "W.P. Kuala Lumpur",
+          "district": "Bukit Bintang",
+          "valid_rows": 1471
+        },
+        {
+          "premise_code": 1259,
+          "premise": "ECONSAVE PARIT BUNTAR",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "Perak",
+          "district": "Kerian",
+          "valid_rows": 1470
+        },
+        {
+          "premise_code": 20789,
+          "premise": "PASARAYA TF VALUE MART MUAR",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "Johor",
+          "district": "Muar",
+          "valid_rows": 1462
+        },
+        {
+          "premise_code": 16088,
+          "premise": "PASARAYA BILLION JALAN LUMUT",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "Perak",
+          "district": "Manjung",
+          "valid_rows": 1458
+        },
+        {
+          "premise_code": 11222,
+          "premise": "MYDIN MITC MELAKA",
+          "premise_type": "Hypermarket",
+          "state": "Melaka",
+          "district": "Melaka Tengah",
+          "valid_rows": 1457
+        },
+        {
+          "premise_code": 17036,
+          "premise": "ECONSAVE KLEBANG",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "Perak",
+          "district": "Kinta",
+          "valid_rows": 1456
+        },
+        {
+          "premise_code": 21078,
+          "premise": "HERO MARKET ( SUNGAI MAS PLAZA )",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "W.P. Kuala Lumpur",
+          "district": "Batu",
+          "valid_rows": 1454
+        },
+        {
+          "premise_code": 17330,
+          "premise": "PASARAYA TF VALUE MART SDN BHD (BERA)",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "Pahang",
+          "district": "Bera",
+          "valid_rows": 1449
+        },
+        {
+          "premise_code": 17940,
+          "premise": "NSK TRADE CITY ( JALAN PEEL )",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "W.P. Kuala Lumpur",
+          "district": "Cheras",
+          "valid_rows": 1447
+        },
+        {
+          "premise_code": 20703,
+          "premise": "TF VALUE MART TAMBUN",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "Perak",
+          "district": "Kinta",
+          "valid_rows": 1447
+        },
+        {
+          "premise_code": 20704,
+          "premise": "ECONSAVE BOTANI VILLAGE",
+          "premise_type": "Pasar Raya / Supermarket",
+          "state": "Perak",
+          "district": "Kinta",
+          "valid_rows": 1446
+        }
+      ]
+    }
+  }
+}

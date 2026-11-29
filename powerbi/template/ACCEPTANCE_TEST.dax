@@ -1,0 +1,29 @@
+EVALUATE
+ROW(
+    "Cases", COUNTROWS('Cases'),
+    "History rows", COUNTROWS('History'),
+    "Banner rows", COUNTROWS('BannerEvidence'),
+    "Outlet rows", COUNTROWS('OutletEvidence'),
+    "Pricing investigations", [Pricing investigations],
+    "Verification cases", [Verification cases],
+    "Monitor", [Monitor or suppressed]
+)
+EVALUATE
+CALCULATETABLE(
+    ROW(
+        "Observed", [Latest observed price],
+        "Benchmark", [Latest benchmark price],
+        "Gap", [Latest gap percentage],
+        "Gap RM", [Latest gap RM],
+        "Guidance", [Selected case guidance]
+    ),
+    'Cases'[case_id] = "183:1564"
+)
+EVALUATE
+SUMMARIZECOLUMNS(
+    'History'[day],
+    TREATAS({"183:1564"}, 'Cases'[case_id]),
+    "Observed", [History observed price],
+    "Benchmark", [History benchmark price]
+)
+ORDER BY 'History'[day]

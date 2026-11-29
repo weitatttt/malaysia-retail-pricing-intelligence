@@ -1,0 +1,441 @@
+{
+  "identity_audit_sha256": "c094c155840624593711f561f9be925cc5ef25e9ac9fc3ee1450061207c6a6db",
+  "review_version": "1.0",
+  "reviewed_on": "2026-11-26",
+  "scope": "Historical October snapshot with present-day or separately dated branch evidence; banner affiliation proxy only, not certified ownership or historical identity.",
+  "outlets": [
+    {
+      "premise_code": 3336,
+      "premise": "GIANT SEKSYEN 7 SHAH ALAM",
+      "address": "GROUND FLOOR KOMERSIAL BLOK A PUSAT KOMERSIAL,NO.2, JALAN PLUMBUM T 7/T, SEKSYEN 7,40000 SHAH ALAM, SELANGOR",
+      "district": "Petaling",
+      "banner_id": "giant",
+      "status": "supported",
+      "evidence_url": "https://www.giant.com.my/store-locations",
+      "evidence_note": "Official locator matches Shah Alam Section 7 and street/building.",
+      "reviewed_on": "2026-11-26",
+      "historical_affiliation_verified": false,
+      "ultimate_ownership_verified": false
+    },
+    {
+      "premise_code": 5823,
+      "premise": "PASARAYA HERO SEK 13",
+      "address": "HERO SEKSYEN 13HERO DISTRIBUTION SDN.BHD (666770-U),NO 2, JALAN BADMINTON 13/29, SEKSYEN 13,40100 SHAH ALAM, SELANGOR",
+      "district": "Petaling",
+      "banner_id": null,
+      "status": "unresolved",
+      "evidence_url": "https://www.heromarket.com.my/stores/heromarket-seksyen-13-shah-alam/",
+      "evidence_note": "Official branch address on Jalan Maraton differs from source Jalan Badminton. Possible relocation; do not count.",
+      "reviewed_on": "2026-11-26",
+      "historical_affiliation_verified": false,
+      "ultimate_ownership_verified": false
+    },
+    {
+      "premise_code": 9548,
+      "premise": "ONG THAI KIM (OTK)",
+      "address": "C-01, 01, JALAN PRIMA 5/1,TAMAN PUCHONG PRIMA,47100 PUCHONG, SELANGOR",
+      "district": "Petaling",
+      "banner_id": null,
+      "status": "unresolved",
+      "evidence_url": "https://biz.puchong.co/businesses/otk-supermarket-puchong-prima/",
+      "evidence_note": "Directory supports store name, not ownership or reliable address-level chain affiliation.",
+      "reviewed_on": "2026-11-26",
+      "historical_affiliation_verified": false,
+      "ultimate_ownership_verified": false
+    },
+    {
+      "premise_code": 10203,
+      "premise": "ECONSAVE KOTA KEMUNING",
+      "address": "NO 2, PT 45233, JALAN SUNGAI KERANJI M32/M,SEKSYEN 32,40640 SHAH ALAM, SELANGOR",
+      "district": "Petaling",
+      "banner_id": "econsave",
+      "status": "supported",
+      "evidence_url": "https://econsave.com.my/econsave-offers-news-articles/store/econsave-bukit-kemuning/",
+      "evidence_note": "Official Bukit Kemuning page matches lot and street; source uses Kota Kemuning name and different postcode.",
+      "reviewed_on": "2026-11-26",
+      "historical_affiliation_verified": false,
+      "ultimate_ownership_verified": false
+    },
+    {
+      "premise_code": 21245,
+      "premise": "MYDIN MART SEKSYEN 18",
+      "address": "4-16 JALAN PINANG G, 18/G SEKSYEN 18,40200 SHAH ALAM,",
+      "district": "Petaling",
+      "banner_id": "mydin",
+      "status": "supported",
+      "evidence_url": "https://www.mydin.my/bm/store-location",
+      "evidence_note": "Official Shah Alam Mart address matches units and street.",
+      "reviewed_on": "2026-11-26",
+      "historical_affiliation_verified": false,
+      "ultimate_ownership_verified": false
+    },
+    {
+      "premise_code": 21301,
+      "premise": "SEGI PUCHONG",
+      "address": "NO 33,35,37,39 & 41, JALAN DENAI UTAMA,,TAMAN DENAI PUCHONG, 47100 PUCHONG,",
+      "district": "Petaling",
+      "banner_id": "segi",
+      "status": "supported",
+      "evidence_url": "https://www.segigroup.com/store-listing/",
+      "evidence_note": "Official Puchong Denai listing matches units and street.",
+      "reviewed_on": "2026-11-26",
+      "historical_affiliation_verified": false,
+      "ultimate_ownership_verified": false
+    },
+    {
+      "premise_code": 21303,
+      "premise": "SEGI KEM RIMBA",
+      "address": "EHSAN SEGI SDN BHD, NO 45, JALAN LENGKUAS B 16/B,,RIMBA JAYA, 41300 SHAH ALAM,",
+      "district": "Petaling",
+      "banner_id": "segi",
+      "status": "supported",
+      "evidence_url": "https://www.segigroup.com/store-listing/",
+      "evidence_note": "Official Ehsan Segi Fresh Ken Rimba listing matches road and overlapping unit 45; grouped conservatively under Segi banner.",
+      "reviewed_on": "2026-11-26",
+      "historical_affiliation_verified": false,
+      "ultimate_ownership_verified": false
+    },
+    {
+      "premise_code": 21336,
+      "premise": "HERO KG BARU SUBANG",
+      "address": "LOT 4243, KOMPLEKS PERNIAGAAN SRI GAYA,,JALAN TAMAN SUBANG JASA 3, TAMAN SUBANG JASA,,",
+      "district": "Petaling",
+      "banner_id": "hero",
+      "status": "supported",
+      "evidence_url": "https://www.heromarket.com.my/region/1-selangor/",
+      "evidence_note": "Official Kg Baru Subang branch matches lot and complex.",
+      "reviewed_on": "2026-11-26",
+      "historical_affiliation_verified": false,
+      "ultimate_ownership_verified": false
+    },
+    {
+      "premise_code": 183,
+      "premise": "GIANT SUPERMARKET KELANA JAYA",
+      "address": "JALAN SS 6/3,PUSAT BANDAR KELANA JAYA,47301 PETALING JAYA, SELANGOR",
+      "district": "Petaling Jaya",
+      "banner_id": "giant",
+      "status": "supported",
+      "evidence_url": "https://www.giant.com.my/store-locations",
+      "evidence_note": "Official locator identifies Kelana Jaya Dataran Glomac on SS6/3; source lacks unit number.",
+      "reviewed_on": "2026-11-26",
+      "historical_affiliation_verified": false,
+      "ultimate_ownership_verified": false
+    },
+    {
+      "premise_code": 16482,
+      "premise": "PUSAT PERNIAGAAN MATAHARI SDN BHD",
+      "address": "1, JALAN PJS 2/18,TAMAN MAJU JAYA,46000 PETALING JAYA, SELANGOR",
+      "district": "Petaling Jaya",
+      "banner_id": "matahari",
+      "status": "supported",
+      "evidence_url": "https://www.pasarayaborongmatahari.com/locate-us",
+      "evidence_note": "Official locator matches 1 Jalan PJS 2/18.",
+      "reviewed_on": "2026-11-26",
+      "historical_affiliation_verified": false,
+      "ultimate_ownership_verified": false
+    },
+    {
+      "premise_code": 18116,
+      "premise": "HERO MARKET KELANA JAYA",
+      "address": "119, JALAN SS 6/12,SS6,47301 PETALING JAYA, SELANGOR",
+      "district": "Petaling Jaya",
+      "banner_id": "hero",
+      "status": "supported",
+      "evidence_url": "https://www.heromarket.com.my/region/1-selangor/",
+      "evidence_note": "Official Kelana Jaya listing matches unit and street.",
+      "reviewed_on": "2026-11-26",
+      "historical_affiliation_verified": false,
+      "ultimate_ownership_verified": false
+    },
+    {
+      "premise_code": 20861,
+      "premise": "STAR GROCER SDN BHD",
+      "address": "NO 2, JALAN 20/16 PARAMOUNT GARDEN,46300 PETALING JAYA,",
+      "district": "Petaling Jaya",
+      "banner_id": "star_grocer",
+      "status": "secondary",
+      "evidence_url": "https://www.sun-signature.com/index.php?page_type=store-locator",
+      "evidence_note": "Supplier listing matches Taman Paramount street, not exact unit; expanded scenario only.",
+      "reviewed_on": "2026-11-26",
+      "historical_affiliation_verified": false,
+      "ultimate_ownership_verified": false
+    },
+    {
+      "premise_code": 20883,
+      "premise": "PASARAYA JAYA GROCER SEKSYEN 14",
+      "address": "LOT LG-17, 18, 18A & 19 JAYA SHOPPING CENTER,,JALAN SEMANGAT, 46100 PETALING JAYA,",
+      "district": "Petaling Jaya",
+      "banner_id": "jaya_grocer",
+      "status": "secondary",
+      "evidence_url": "https://shopklcc.com/shop/jaya-grocer-jaya-shopping-centre",
+      "evidence_note": "Directory matches mall and LG17; not official retailer confirmation; expanded scenario only.",
+      "reviewed_on": "2026-11-26",
+      "historical_affiliation_verified": false,
+      "ultimate_ownership_verified": false
+    },
+    {
+      "premise_code": 20902,
+      "premise": "JAYA 33 SUPERMARKET",
+      "address": "PG-01, JAYA 33, NO 3 JALAN SEMANGAT, SECTION 13,SECTION 13, 46200 PETALING JAYA,",
+      "district": "Petaling Jaya",
+      "banner_id": "jaya_grocer",
+      "status": "supported",
+      "evidence_url": "https://pj33.com.my/jaya-grocer/",
+      "evidence_note": "Mall tenant page matches PG-01 and Section 13; retailer history also confirms Jaya 33 origin: https://info.jayagrocer.com/.",
+      "reviewed_on": "2026-11-26",
+      "historical_affiliation_verified": false,
+      "ultimate_ownership_verified": false
+    },
+    {
+      "premise_code": 20903,
+      "premise": "PASARAYA HM (HOCK MEI TRADING SDN BHD)",
+      "address": "NO 1, BLOCK B,C &D, JALAN PJS 3/2,PETALING JAYA SELATAN, 46000 PETALING JAYA,",
+      "district": "Petaling Jaya",
+      "banner_id": null,
+      "status": "unresolved",
+      "evidence_url": null,
+      "evidence_note": "No independent branch/affiliation confirmation found; source-derived mirrors insufficient.",
+      "reviewed_on": "2026-11-26",
+      "historical_affiliation_verified": false,
+      "ultimate_ownership_verified": false
+    },
+    {
+      "premise_code": 21174,
+      "premise": "NSK GROCER AMCORP MALL",
+      "address": "LG-22, LOWER GROUND FLOOR, AMCORP MALL,,NO 18, PERSIARAN BARAT, 46050 PETALING JAYA,",
+      "district": "Petaling Jaya",
+      "banner_id": "nsk_grocer",
+      "status": "supported",
+      "evidence_url": "https://www.thestar.com.my/metro/metro-news/2024/03/13/grocer-opens-sixth-outlet-at-pj-mall",
+      "evidence_note": "Dated 2024 branch-opening report names NSK Grocer and Amcorp Mall; supplier 2026 promotion list also identifies LG22. Continuous historical operation not verified.",
+      "reviewed_on": "2026-11-26",
+      "historical_affiliation_verified": false,
+      "ultimate_ownership_verified": false
+    },
+    {
+      "premise_code": 21284,
+      "premise": "SEGI FRESH ARA DAMANSARA",
+      "address": "J-G-06, J-G-07, J-G-08, BLOK J, NO 2 JALAN PJU 1A/41B,,PUSAT DAGANGAN NZX, ARA DAMANSARA, 47310 PETALING JAYA,",
+      "district": "Petaling Jaya",
+      "banner_id": "segi",
+      "status": "supported",
+      "evidence_url": "https://www.segigroup.com/store-listing/",
+      "evidence_note": "Official Ara Damansara listing matches units and street; postcode differs.",
+      "reviewed_on": "2026-11-26",
+      "historical_affiliation_verified": false,
+      "ultimate_ownership_verified": false
+    }
+  ],
+  "products": [
+    {
+      "item_code": 1,
+      "item": "AYAM BERSIH - STANDARD",
+      "unit": "1kg",
+      "review_class": "specified_category_candidate",
+      "note": "Standard chicken category and unit specified; supplier, processing, freshness and grade beyond source description unknown."
+    },
+    {
+      "item_code": 114,
+      "item": "TOMATO",
+      "unit": "1kg",
+      "review_class": "descriptive_only",
+      "note": "Exact code and unit retained for coverage sensitivity only; variety/quality/grade or brand/pack details insufficient for a stronger initial product claim. Not a verified SKU."
+    },
+    {
+      "item_code": 1131,
+      "item": "UBI KENTANG IMPORT (CHINA)",
+      "unit": "1kg",
+      "review_class": "specified_category_candidate",
+      "note": "Origin and commodity specified; grade/size/quality not established."
+    },
+    {
+      "item_code": 1926,
+      "item": "CILI AKAR HIJAU",
+      "unit": "1kg",
+      "review_class": "descriptive_only",
+      "note": "Exact code and unit retained for coverage sensitivity only; variety/quality/grade or brand/pack details insufficient for a stronger initial product claim. Not a verified SKU."
+    },
+    {
+      "item_code": 1564,
+      "item": "BAWANG PUTIH IMPORT (CHINA)",
+      "unit": "1kg",
+      "review_class": "specified_category_candidate",
+      "note": "Origin and commodity specified; grade/size/quality not established."
+    },
+    {
+      "item_code": 94,
+      "item": "CILI MERAH - MINYAK",
+      "unit": "1kg",
+      "review_class": "descriptive_only",
+      "note": "Exact code and unit retained for coverage sensitivity only; variety/quality/grade or brand/pack details insufficient for a stronger initial product claim. Not a verified SKU."
+    },
+    {
+      "item_code": 129,
+      "item": "BAWANG BESAR KUNING/HOLLAND",
+      "unit": "1kg",
+      "review_class": "descriptive_only",
+      "note": "Exact code and unit retained for coverage sensitivity only; variety/quality/grade or brand/pack details insufficient for a stronger initial product claim. Not a verified SKU."
+    },
+    {
+      "item_code": 1927,
+      "item": "CILI AKAR MERAH",
+      "unit": "1kg",
+      "review_class": "descriptive_only",
+      "note": "Exact code and unit retained for coverage sensitivity only; variety/quality/grade or brand/pack details insufficient for a stronger initial product claim. Not a verified SKU."
+    },
+    {
+      "item_code": 95,
+      "item": "HALIA BASAH (TUA)",
+      "unit": "1kg",
+      "review_class": "descriptive_only",
+      "note": "Exact code and unit retained for coverage sensitivity only; variety/quality/grade or brand/pack details insufficient for a stronger initial product claim. Not a verified SKU."
+    },
+    {
+      "item_code": 109,
+      "item": "LOBAK MERAH",
+      "unit": "1kg",
+      "review_class": "descriptive_only",
+      "note": "Exact code and unit retained for coverage sensitivity only; variety/quality/grade or brand/pack details insufficient for a stronger initial product claim. Not a verified SKU."
+    },
+    {
+      "item_code": 1819,
+      "item": "LENGKUAS",
+      "unit": "1kg",
+      "review_class": "descriptive_only",
+      "note": "Exact code and unit retained for coverage sensitivity only; variety/quality/grade or brand/pack details insufficient for a stronger initial product claim. Not a verified SKU."
+    },
+    {
+      "item_code": 108,
+      "item": "KUNYIT HIDUP",
+      "unit": "1kg",
+      "review_class": "descriptive_only",
+      "note": "Exact code and unit retained for coverage sensitivity only; variety/quality/grade or brand/pack details insufficient for a stronger initial product claim. Not a verified SKU."
+    },
+    {
+      "item_code": 1132,
+      "item": "LIMAU NIPIS",
+      "unit": "1kg",
+      "review_class": "descriptive_only",
+      "note": "Exact code and unit retained for coverage sensitivity only; variety/quality/grade or brand/pack details insufficient for a stronger initial product claim. Not a verified SKU."
+    },
+    {
+      "item_code": 47,
+      "item": "IKAN CENCARU (ANTARA 4 HINGGA 6 EKOR SEKILOGRAM)",
+      "unit": "1kg",
+      "review_class": "specified_category_candidate",
+      "note": "Size/count band and fish description specified; freshness, handling and quality not established."
+    },
+    {
+      "item_code": 113,
+      "item": "TIMUN",
+      "unit": "1kg",
+      "review_class": "descriptive_only",
+      "note": "Exact code and unit retained for coverage sensitivity only; variety/quality/grade or brand/pack details insufficient for a stronger initial product claim. Not a verified SKU."
+    },
+    {
+      "item_code": 1481,
+      "item": "KUBIS BUNGA (CAULIFLOWER)",
+      "unit": "1kg",
+      "review_class": "descriptive_only",
+      "note": "Exact code and unit retained for coverage sensitivity only; variety/quality/grade or brand/pack details insufficient for a stronger initial product claim. Not a verified SKU."
+    },
+    {
+      "item_code": 96,
+      "item": "KACANG BENDI",
+      "unit": "1kg",
+      "review_class": "descriptive_only",
+      "note": "Exact code and unit retained for coverage sensitivity only; variety/quality/grade or brand/pack details insufficient for a stronger initial product claim. Not a verified SKU."
+    },
+    {
+      "item_code": 1458,
+      "item": "KUBIS BULAT IMPORT (BEIJING)",
+      "unit": "1kg",
+      "review_class": "descriptive_only",
+      "note": "Exact code and unit retained for coverage sensitivity only; variety/quality/grade or brand/pack details insufficient for a stronger initial product claim. Not a verified SKU."
+    },
+    {
+      "item_code": 98,
+      "item": "KACANG PANJANG",
+      "unit": "1kg",
+      "review_class": "descriptive_only",
+      "note": "Exact code and unit retained for coverage sensitivity only; variety/quality/grade or brand/pack details insufficient for a stronger initial product claim. Not a verified SKU."
+    },
+    {
+      "item_code": 92,
+      "item": "CILI HIJAU",
+      "unit": "1kg",
+      "review_class": "descriptive_only",
+      "note": "Exact code and unit retained for coverage sensitivity only; variety/quality/grade or brand/pack details insufficient for a stronger initial product claim. Not a verified SKU."
+    },
+    {
+      "item_code": 2087,
+      "item": "LOBAK PUTIH (1KG)",
+      "unit": "1kg",
+      "review_class": "descriptive_only",
+      "note": "Exact code and unit retained for coverage sensitivity only; variety/quality/grade or brand/pack details insufficient for a stronger initial product claim. Not a verified SKU."
+    },
+    {
+      "item_code": 97,
+      "item": "KACANG BUNCIS",
+      "unit": "1kg",
+      "review_class": "descriptive_only",
+      "note": "Exact code and unit retained for coverage sensitivity only; variety/quality/grade or brand/pack details insufficient for a stronger initial product claim. Not a verified SKU."
+    },
+    {
+      "item_code": 70,
+      "item": "IKAN SELAR/PELATA (≤ 7 EKOR SEKILOGRAM)",
+      "unit": "1kg",
+      "review_class": "specified_category_candidate",
+      "note": "Size/count band and fish description specified; freshness, handling and quality not established."
+    },
+    {
+      "item_code": 1436,
+      "item": "IKAN KERISI (ANTARA 5 HINGGA 10 EKOR SEKILOGRAM)",
+      "unit": "1kg",
+      "review_class": "specified_category_candidate",
+      "note": "Size/count band and fish description specified; freshness, handling and quality not established."
+    },
+    {
+      "item_code": 1442,
+      "item": "BAWANG KECIL MERAH BIASA IMPORT (INDIA)",
+      "unit": "1kg",
+      "review_class": "descriptive_only",
+      "note": "Exact code and unit retained for coverage sensitivity only; variety/quality/grade or brand/pack details insufficient for a stronger initial product claim. Not a verified SKU."
+    },
+    {
+      "item_code": 1109,
+      "item": "TELUR AYAM GRED A",
+      "unit": "30 biji",
+      "review_class": "specified_category_candidate",
+      "note": "Grade and pack count specified; brand, egg weight and packaging not established."
+    },
+    {
+      "item_code": 2045,
+      "item": "IKAN SELAYANG/SARDIN (ANTARA 8-12 EKOR SEKILOGRAM)",
+      "unit": "1kg",
+      "review_class": "specified_category_candidate",
+      "note": "Size/count band and fish description specified; freshness, handling and quality not established."
+    },
+    {
+      "item_code": 1558,
+      "item": "SAWI HIJAU",
+      "unit": "1kg",
+      "review_class": "descriptive_only",
+      "note": "Exact code and unit retained for coverage sensitivity only; variety/quality/grade or brand/pack details insufficient for a stronger initial product claim. Not a verified SKU."
+    },
+    {
+      "item_code": 104,
+      "item": "KUBIS BULAT IMPORT (CHINA)",
+      "unit": "1kg",
+      "review_class": "descriptive_only",
+      "note": "Exact code and unit retained for coverage sensitivity only; variety/quality/grade or brand/pack details insufficient for a stronger initial product claim. Not a verified SKU."
+    },
+    {
+      "item_code": 1111,
+      "item": "TELUR AYAM GRED C",
+      "unit": "30 biji",
+      "review_class": "specified_category_candidate",
+      "note": "Grade and pack count specified; brand, egg weight and packaging not established."
+    }
+  ]
+}

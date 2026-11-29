@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "524658b5d3a65cfbad32",
+  "displayName": "03 | Peer evidence",
+  "displayOption": "FitToPage",
+  "width": 1440,
+  "height": 900
+}

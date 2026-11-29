@@ -1,0 +1,364 @@
+{
+  "phase": "cross-month frozen-rule transfer (partial November)",
+  "window": [
+    "2026-11-07",
+    "2026-11-28"
+  ],
+  "source": {
+    "url": "https://storage.data.gov.my/pricecatcher/pricecatcher_2026-11.parquet",
+    "last_modified": "Sat, 28 Nov 2026 12:00:34 GMT",
+    "etag": "\"5b862cc6c08a024ab2a4d00a5e8d7d25\"",
+    "sha256": "f88c9a4a83d0e092708af7efd8fa1280f76b14a3c32465ba859a0b0d625f6497",
+    "bytes": 2144751,
+    "relative_path": "data/raw/f88c9a4a83d0e092708af7efd8fa1280f76b14a3c32465ba859a0b0d625f6497/pricecatcher_2026-11.parquet",
+    "retrieved_at_utc": "2026-11-29T07:23:24.152163+00:00"
+  },
+  "frozen_hashes": {
+    "identity": "4573d5b59ed2d8c09a207124ea5b837e7cac98f4542c0e1caa8ee791d7e2b567",
+    "rules": "73aaa6bec83236d4f0a100484ed085d1ad805e96cc14a1d568a385df0b0bffc7",
+    "benchmark_sql": "ad677014163f6d70325fbd0c879c8fb98bced00d8bf26f4acf0bef26c3821cba",
+    "investigations": "9825dea9b14a7603e9c6484b8f53c1a086593948cdb966845ea523923bff4f69",
+    "replay": "b370f2a0ad153b027371ed4b495f392ea790e31f0dc4b1d665031e103b6b3d93",
+    "transfer_script": "5e76cc0545551366908032f550751f393fac9247ce125c341a00de431e53aaeb"
+  },
+  "raw_source_date_range": [
+    "2026-11-01",
+    "2026-11-28"
+  ],
+  "raw_observed_dates": 28,
+  "quality_reconciliation": {
+    "grouped_keys": 1678123,
+    "reconstructed_raw_rows": 1678123,
+    "retained_keys": 1651798,
+    "duplicates_removed": 0,
+    "quarantined_rows": 26325,
+    "source_rows": 1678123,
+    "grain_keys_before_lookup_join": 1678123,
+    "keys_after_lookup_join": 1678123,
+    "valid_table_rows": 1651798,
+    "valid_distinct_keys": 1651798,
+    "independent_raw_join_check": {
+      "retained_keys": 1651798,
+      "duplicates_removed": 0,
+      "sum_retained_prices": 19864247.77011042
+    },
+    "checks_passed": true
+  },
+  "fixtures": {
+    "benchmark": {
+      "passed": true,
+      "target_scenario_rows": 28,
+      "peer_evidence_rows": 82,
+      "banner_evidence_rows": 53
+    },
+    "investigation": {
+      "passed": true,
+      "classification_cases": 16,
+      "hand_calculated_metrics": true
+    },
+    "followup": {
+      "passed": true,
+      "cases": 8
+    }
+  },
+  "benchmark_independent_check": {
+    "passed": true,
+    "target_scenario_rows": 5760,
+    "peer_evidence_rows": 22136,
+    "banner_evidence_rows": 20110
+  },
+  "pilot": {
+    "observed_dates": 20,
+    "missing_calendar_dates": [
+      "2026-11-08",
+      "2026-11-09"
+    ],
+    "targets": 2880,
+    "mapped_targets": 2013,
+    "eligible_targets": 2010,
+    "eligible_share_all": 0.6979166666666666,
+    "eligible_share_mapped": 0.9985096870342772,
+    "outlet_count": 17,
+    "new_outlet_codes_unmapped": [],
+    "absent_reviewed_outlet_codes": [],
+    "absent_product_codes": []
+  },
+  "queue_membership_checks": 2754,
+  "prefix_invariance_checks": 2754,
+  "distinct_directional_alerts": 34,
+  "daily_workload": [
+    {
+      "as_of": "2026-11-20",
+      "series": 153,
+      "pricing_queue": 25,
+      "verification_queue": 12,
+      "new_to_previous_day": null,
+      "removed_from_previous_day": null,
+      "first_seen_in_replay": 25,
+      "queue_jaccard_previous_day": null,
+      "top_k_overlap_previous_day": null,
+      "counts": {
+        "below_gap_threshold": 54,
+        "persistent_premium": 9,
+        "not_persistent": 14,
+        "persistent_discount": 16,
+        "unmapped_target": 45,
+        "verify_extreme_gap": 12,
+        "stale_observation": 1,
+        "insufficient_history": 2
+      }
+    },
+    {
+      "as_of": "2026-11-21",
+      "series": 153,
+      "pricing_queue": 27,
+      "verification_queue": 12,
+      "new_to_previous_day": 3,
+      "removed_from_previous_day": 1,
+      "first_seen_in_replay": 3,
+      "queue_jaccard_previous_day": 0.8571428571428571,
+      "top_k_overlap_previous_day": 10,
+      "counts": {
+        "below_gap_threshold": 52,
+        "persistent_premium": 11,
+        "not_persistent": 13,
+        "persistent_discount": 16,
+        "unmapped_target": 45,
+        "verify_extreme_gap": 12,
+        "stale_observation": 2,
+        "insufficient_history": 2
+      }
+    },
+    {
+      "as_of": "2026-11-22",
+      "series": 153,
+      "pricing_queue": 24,
+      "verification_queue": 12,
+      "new_to_previous_day": 1,
+      "removed_from_previous_day": 4,
+      "first_seen_in_replay": 0,
+      "queue_jaccard_previous_day": 0.8214285714285714,
+      "top_k_overlap_previous_day": 8,
+      "counts": {
+        "below_gap_threshold": 54,
+        "persistent_premium": 9,
+        "not_persistent": 15,
+        "persistent_discount": 15,
+        "unmapped_target": 45,
+        "verify_extreme_gap": 12,
+        "stale_observation": 1,
+        "insufficient_history": 2
+      }
+    },
+    {
+      "as_of": "2026-11-23",
+      "series": 153,
+      "pricing_queue": 26,
+      "verification_queue": 12,
+      "new_to_previous_day": 3,
+      "removed_from_previous_day": 1,
+      "first_seen_in_replay": 0,
+      "queue_jaccard_previous_day": 0.8518518518518519,
+      "top_k_overlap_previous_day": 7,
+      "counts": {
+        "below_gap_threshold": 50,
+        "not_persistent": 14,
+        "persistent_premium": 10,
+        "persistent_discount": 16,
+        "unmapped_target": 45,
+        "verify_extreme_gap": 12,
+        "latest_insufficient_peers": 3,
+        "stale_observation": 1,
+        "insufficient_history": 2
+      }
+    },
+    {
+      "as_of": "2026-11-24",
+      "series": 153,
+      "pricing_queue": 26,
+      "verification_queue": 12,
+      "new_to_previous_day": 2,
+      "removed_from_previous_day": 2,
+      "first_seen_in_replay": 2,
+      "queue_jaccard_previous_day": 0.8571428571428571,
+      "top_k_overlap_previous_day": 9,
+      "counts": {
+        "below_gap_threshold": 54,
+        "persistent_premium": 10,
+        "persistent_discount": 16,
+        "not_persistent": 13,
+        "unmapped_target": 45,
+        "verify_extreme_gap": 12,
+        "stale_observation": 2,
+        "insufficient_history": 1
+      }
+    },
+    {
+      "as_of": "2026-11-25",
+      "series": 153,
+      "pricing_queue": 25,
+      "verification_queue": 11,
+      "new_to_previous_day": 2,
+      "removed_from_previous_day": 3,
+      "first_seen_in_replay": 1,
+      "queue_jaccard_previous_day": 0.8214285714285714,
+      "top_k_overlap_previous_day": 8,
+      "counts": {
+        "below_gap_threshold": 55,
+        "persistent_premium": 12,
+        "persistent_discount": 13,
+        "not_persistent": 12,
+        "unmapped_target": 45,
+        "stale_observation": 4,
+        "verify_extreme_gap": 11,
+        "insufficient_history": 1
+      }
+    },
+    {
+      "as_of": "2026-11-26",
+      "series": 153,
+      "pricing_queue": 27,
+      "verification_queue": 13,
+      "new_to_previous_day": 4,
+      "removed_from_previous_day": 2,
+      "first_seen_in_replay": 3,
+      "queue_jaccard_previous_day": 0.7931034482758621,
+      "top_k_overlap_previous_day": 9,
+      "counts": {
+        "below_gap_threshold": 49,
+        "persistent_premium": 13,
+        "not_persistent": 16,
+        "verify_extreme_gap": 13,
+        "persistent_discount": 14,
+        "unmapped_target": 45,
+        "stale_observation": 3
+      }
+    },
+    {
+      "as_of": "2026-11-27",
+      "series": 153,
+      "pricing_queue": 26,
+      "verification_queue": 13,
+      "new_to_previous_day": 2,
+      "removed_from_previous_day": 3,
+      "first_seen_in_replay": 0,
+      "queue_jaccard_previous_day": 0.8275862068965517,
+      "top_k_overlap_previous_day": 9,
+      "counts": {
+        "below_gap_threshold": 47,
+        "not_persistent": 19,
+        "verify_extreme_gap": 13,
+        "persistent_discount": 12,
+        "persistent_premium": 14,
+        "unmapped_target": 45,
+        "stale_observation": 3
+      }
+    },
+    {
+      "as_of": "2026-11-28",
+      "series": 153,
+      "pricing_queue": 24,
+      "verification_queue": 13,
+      "new_to_previous_day": 0,
+      "removed_from_previous_day": 2,
+      "first_seen_in_replay": 0,
+      "queue_jaccard_previous_day": 0.9230769230769231,
+      "top_k_overlap_previous_day": 8,
+      "counts": {
+        "below_gap_threshold": 52,
+        "not_persistent": 15,
+        "verify_extreme_gap": 13,
+        "persistent_discount": 11,
+        "persistent_premium": 13,
+        "unmapped_target": 45,
+        "stale_observation": 4
+      }
+    }
+  ],
+  "final_status_counts": {
+    "below_gap_threshold": 52,
+    "not_persistent": 15,
+    "verify_extreme_gap": 13,
+    "persistent_discount": 11,
+    "persistent_premium": 13,
+    "unmapped_target": 45,
+    "stale_observation": 4
+  },
+  "followup_cohorts": {
+    "persistence_gate_pass": {
+      "candidate_occurrences": 230,
+      "distinct_outlet_item_pairs": 34,
+      "outcomes": {
+        "observed_gap_persists": 112,
+        "observed_gap_not_persistent": 30,
+        "insufficient_future_evidence": 8,
+        "future_extreme_requires_verification": 3,
+        "right_censored": 77
+      },
+      "fully_evaluable_occurrences": 142,
+      "observed_persistence_rate_among_evaluable": 0.7887323943661971
+    },
+    "persistence_gate_fail": {
+      "candidate_occurrences": 131,
+      "distinct_outlet_item_pairs": 37,
+      "outcomes": {
+        "observed_gap_persists": 28,
+        "observed_gap_not_persistent": 47,
+        "insufficient_future_evidence": 3,
+        "future_extreme_requires_verification": 3,
+        "right_censored": 50
+      },
+      "fully_evaluable_occurrences": 75,
+      "observed_persistence_rate_among_evaluable": 0.37333333333333335
+    }
+  },
+  "october_reference_followup_cohorts": {
+    "persistence_gate_pass": {
+      "candidate_occurrences": 222,
+      "distinct_outlet_item_pairs": 37,
+      "outcomes": {
+        "insufficient_future_evidence": 53,
+        "future_extreme_requires_verification": 8,
+        "observed_gap_not_persistent": 21,
+        "observed_gap_persists": 65,
+        "right_censored": 75
+      },
+      "fully_evaluable_occurrences": 86,
+      "observed_persistence_rate_among_evaluable": 0.7558139534883721
+    },
+    "persistence_gate_fail": {
+      "candidate_occurrences": 150,
+      "distinct_outlet_item_pairs": 40,
+      "outcomes": {
+        "insufficient_future_evidence": 37,
+        "observed_gap_persists": 28,
+        "observed_gap_not_persistent": 26,
+        "future_extreme_requires_verification": 3,
+        "right_censored": 56
+      },
+      "fully_evaluable_occurrences": 54,
+      "observed_persistence_rate_among_evaluable": 0.5185185185185185
+    }
+  },
+  "files": {
+    "daily_workload.csv": {
+      "bytes": 590,
+      "sha256": "e0c925ae2cd72fafa6c259be0d740edb1e05b594876d5f72225982454d6b6088"
+    },
+    "forward_followup.csv": {
+      "bytes": 51973,
+      "sha256": "f75b6810e7d6d817ea650924ac45732a501e7341fa215c679570d1812b981248"
+    },
+    "replay_decisions.csv": {
+      "bytes": 724245,
+      "sha256": "7c747e9a94eef18f326c6ffd1af91646dd80f631c0a60b9f5bd8f99e72dabad1"
+    }
+  },
+  "elapsed_seconds": 20.88,
+  "limitations": [
+    "Partial November snapshot; fixed Nov 7–28 window mirrors October 10–31 calendar length. Source revisions after cutoff possible; observation dates are not publication dates.",
+    "Same frozen lookup snapshot and provisional banner mappings; no verification of November changes or historical ownership. New outlets with known frozen lookup remain unmapped; unmatched lookup codes quarantined.",
+    "Rules and scope developed before this transfer test but not prospectively preregistered before November observation dates. Descriptive retrospective transfer, not a live or independent statistical accuracy test.",
+    "Overlapping origins and repeated pairs are dependent; rates exclude censored, insufficient and extreme cases. No threshold tuning or commercial outcome claims."
+  ]
+}

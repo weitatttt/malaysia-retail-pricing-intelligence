@@ -1,0 +1,96 @@
+table OutletEvidence
+	lineageTag: f237e078-acbf-5d0d-81d4-04d5ad260747
+
+	column observation_id
+		dataType: string
+		lineageTag: 093ea4cc-21c8-5a53-a822-c80f2839939a
+		summarizeBy: none
+		sourceColumn: observation_id
+
+	column peer_evidence_id
+		dataType: string
+		lineageTag: 52ae97c5-b413-5bf4-b5a6-accfc42d892d
+		summarizeBy: none
+		sourceColumn: peer_evidence_id
+
+	column scenario
+		dataType: string
+		lineageTag: b8ba2070-d0df-5086-9a05-5533ab9de1d2
+		summarizeBy: none
+		sourceColumn: scenario
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 7d870c94-fe27-5435-9643-adba4182bc33
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column state
+		dataType: string
+		lineageTag: b4bc87ee-9317-56c9-a91c-498ff3a8be71
+		summarizeBy: none
+		sourceColumn: state
+
+	column district
+		dataType: string
+		lineageTag: b1b59771-4993-528a-a9e8-60f453221d54
+		summarizeBy: none
+		sourceColumn: district
+
+	column premise_type
+		dataType: string
+		lineageTag: 8f3e6268-bf6a-57a2-85a3-369c43b22827
+		summarizeBy: none
+		sourceColumn: premise_type
+
+	column item_code
+		dataType: string
+		lineageTag: b0f4b38e-b340-5e35-a37c-c0dccc7e1143
+		summarizeBy: none
+		sourceColumn: item_code
+
+	column target_premise_code
+		dataType: string
+		lineageTag: 83fc2604-7a53-5c63-9fb9-eca5dc211530
+		summarizeBy: none
+		sourceColumn: target_premise_code
+
+	column target_banner
+		dataType: string
+		lineageTag: 9329d475-134d-594d-920f-20c62e597040
+		summarizeBy: none
+		sourceColumn: target_banner
+
+	column peer_premise_code
+		dataType: string
+		lineageTag: 6d873c4c-8640-59c8-bb8c-a51f43bd8c76
+		summarizeBy: none
+		sourceColumn: peer_premise_code
+
+	column peer_banner
+		dataType: string
+		lineageTag: bfa2ab5d-1166-5b44-8320-58140a509f26
+		summarizeBy: none
+		sourceColumn: peer_banner
+
+	column peer_price
+		dataType: double
+		formatString: "RM "#,0.00;"-RM "#,0.00;"RM "0.00
+		lineageTag: 15f7c074-b6db-5c65-99e8-a77d75e03e10
+		summarizeBy: none
+		sourceColumn: peer_price
+
+	partition OutletEvidence = m
+		mode: import
+		source =
+				let
+				    Raw = Csv.Document(File.Contents("__PRICECATCHER_DASHBOARD_DIR__\OutletEvidence.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"observation_id", "peer_evidence_id", "scenario", "date", "state", "district", "premise_type", "item_code", "target_premise_code", "target_banner", "peer_premise_code", "peer_banner", "peer_price"}),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"observation_id", type text}, {"peer_evidence_id", type text}, {"scenario", type text}, {"date", type date}, {"state", type text}, {"district", type text}, {"premise_type", type text}, {"item_code", type text}, {"target_premise_code", type text}, {"target_banner", type text}, {"peer_premise_code", type text}, {"peer_banner", type text}, {"peer_price", type number}}, "en-US")
+				in
+				    Typed
+

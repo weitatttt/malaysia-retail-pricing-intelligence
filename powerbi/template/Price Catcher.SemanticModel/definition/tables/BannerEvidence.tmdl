@@ -1,0 +1,97 @@
+table BannerEvidence
+	lineageTag: bb852f67-d06e-5187-91aa-70c307ce1ae7
+
+	column observation_id
+		dataType: string
+		lineageTag: 83b2c515-37fa-5859-9162-12c0ae5be240
+		summarizeBy: none
+		sourceColumn: observation_id
+
+	column banner_evidence_id
+		dataType: string
+		lineageTag: 6506ed9e-41c7-5e18-a700-aeb7f8b03a50
+		summarizeBy: none
+		sourceColumn: banner_evidence_id
+
+	column scenario
+		dataType: string
+		lineageTag: a735dd67-31ef-5759-8a9f-edb049c8bff5
+		summarizeBy: none
+		sourceColumn: scenario
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: b41e6046-68d6-571f-9c4b-81a40e35667d
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column state
+		dataType: string
+		lineageTag: 14dc73ee-e286-5e34-b717-f2439d55698f
+		summarizeBy: none
+		sourceColumn: state
+
+	column district
+		dataType: string
+		lineageTag: 3556071b-08bf-5084-9e88-b1a584496eff
+		summarizeBy: none
+		sourceColumn: district
+
+	column premise_type
+		dataType: string
+		lineageTag: 9927ac9f-fb80-57b7-8dd9-24849c821b85
+		summarizeBy: none
+		sourceColumn: premise_type
+
+	column item_code
+		dataType: string
+		lineageTag: 99733f71-6236-5690-a446-06843dc8b101
+		summarizeBy: none
+		sourceColumn: item_code
+
+	column target_premise_code
+		dataType: string
+		lineageTag: 85680044-5ec4-5818-ba92-321efbd35bc3
+		summarizeBy: none
+		sourceColumn: target_premise_code
+
+	column target_banner
+		dataType: string
+		lineageTag: 577aa154-f3ca-5f9c-aab8-9a22ea1d2e18
+		summarizeBy: none
+		sourceColumn: target_banner
+
+	column peer_banner
+		dataType: string
+		lineageTag: 8493fd88-2cec-5ba2-b498-7335a66de280
+		summarizeBy: none
+		sourceColumn: peer_banner
+
+	column n_outlets
+		dataType: int64
+		formatString: 0
+		lineageTag: ded4982e-6ff1-5686-aba2-59758dfdf72f
+		summarizeBy: none
+		sourceColumn: n_outlets
+
+	column banner_median
+		dataType: double
+		formatString: "RM "#,0.00;"-RM "#,0.00;"RM "0.00
+		lineageTag: 511dd4bc-68f6-5f81-bb8d-95a0bfedf144
+		summarizeBy: none
+		sourceColumn: banner_median
+
+	partition BannerEvidence = m
+		mode: import
+		source =
+				let
+				    Raw = Csv.Document(File.Contents("__PRICECATCHER_DASHBOARD_DIR__\BannerEvidence.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"observation_id", "banner_evidence_id", "scenario", "date", "state", "district", "premise_type", "item_code", "target_premise_code", "target_banner", "peer_banner", "n_outlets", "banner_median"}),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"observation_id", type text}, {"banner_evidence_id", type text}, {"scenario", type text}, {"date", type date}, {"state", type text}, {"district", type text}, {"premise_type", type text}, {"item_code", type text}, {"target_premise_code", type text}, {"target_banner", type text}, {"peer_banner", type text}, {"n_outlets", Int64.Type}, {"banner_median", type number}}, "en-US")
+				in
+				    Typed
+

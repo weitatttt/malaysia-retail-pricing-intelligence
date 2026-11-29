@@ -1,0 +1,333 @@
+table Cases
+	lineageTag: 2ad4d823-db3d-587a-983b-7fd38af008c2
+
+	measure 'Total cases' = ```
+			
+			        COUNTROWS('Cases')
+			```
+		formatString: 0
+		lineageTag: a1e47534-eaa4-579a-b64f-07ff6cb4c746
+
+	measure 'Pricing investigations' = ```
+			
+			        COALESCE(CALCULATE([Total cases], KEEPFILTERS('Cases'[queue] = "Pricing investigation")), 0)
+			```
+		formatString: 0
+		lineageTag: af1b267e-daec-5d18-9a74-6b5c377e2541
+
+	measure 'Premium cases' = ```
+			
+			        COALESCE(CALCULATE([Total cases], KEEPFILTERS('Cases'[status] = "persistent_premium")), 0)
+			```
+		formatString: 0
+		lineageTag: 74e7eee3-b934-5850-8a50-71a5c5a0ccdb
+
+	measure 'Discount cases' = ```
+			
+			        COALESCE(CALCULATE([Total cases], KEEPFILTERS('Cases'[status] = "persistent_discount")), 0)
+			```
+		formatString: 0
+		lineageTag: 6330c7ad-7a88-5b57-a4bc-c9c8d97d360a
+
+	measure 'Verification cases' = ```
+			
+			        COALESCE(CALCULATE([Total cases], KEEPFILTERS('Cases'[queue] = "Data verification")), 0)
+			```
+		formatString: 0
+		lineageTag: 603eb59c-4ea6-51c5-8ece-4a5a2b6282ce
+
+	measure 'Monitor or suppressed' = ```
+			
+			        COALESCE(CALCULATE([Total cases], KEEPFILTERS('Cases'[queue] = "Monitor / suppressed")), 0)
+			```
+		formatString: 0
+		lineageTag: acd939b1-a351-516b-acd6-d5e789e9689a
+
+	measure 'Latest observed price' = ```
+			
+			        IF(HASONEVALUE('Cases'[case_id]), SELECTEDVALUE('Cases'[latest_price]))
+			```
+		formatString: "RM "#,0.00
+		lineageTag: 08c09fab-d281-5a3a-b816-617e7b34155f
+
+	measure 'Latest benchmark price' = ```
+			
+			        IF(HASONEVALUE('Cases'[case_id]), SELECTEDVALUE('Cases'[benchmark_price]))
+			```
+		formatString: "RM "#,0.00
+		lineageTag: 39d64e11-672c-5b42-af5b-4b00081380f0
+
+	measure 'Latest gap percentage' = ```
+			
+			        IF(HASONEVALUE('Cases'[case_id]), SELECTEDVALUE('Cases'[gap_fraction]))
+			```
+		formatString: 0.0%
+		lineageTag: 8afb70df-25e9-50ae-8dee-9fe64a15d232
+
+	measure 'Latest gap RM' = ```
+			
+			        IF(HASONEVALUE('Cases'[case_id]), SELECTEDVALUE('Cases'[gap_rm]))
+			```
+		formatString: "RM "#,0.00
+		lineageTag: cb2edff4-1fa1-59b3-8a83-5bfcb18c7441
+
+	measure 'Selected case guidance' = IF(HASONEVALUE('Cases'[case_id]), SELECTEDVALUE('Cases'[recommended_action], "No guidance available"), "Select exactly one case")
+		lineageTag: 2732fede-d903-5f04-852c-91913c5bdd04
+
+	column case_id
+		dataType: string
+		lineageTag: 30b77780-2c9c-5921-bd1e-f8746b130249
+		summarizeBy: none
+		sourceColumn: case_id
+
+	column case_label
+		dataType: string
+		lineageTag: 7e648365-1725-5a21-8986-d83fd75b5973
+		summarizeBy: none
+		sourceColumn: case_label
+
+	column queue
+		dataType: string
+		lineageTag: e8964596-ca47-59e8-8cec-f7a940ce8ad7
+		summarizeBy: none
+		sourceColumn: queue
+
+	column as_of
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 5db32e71-51c9-5d4b-a99c-432351adaedf
+		summarizeBy: none
+		sourceColumn: as_of
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column window_start
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: b0b9248a-3dfb-56d8-885a-a3578cc65778
+		summarizeBy: none
+		sourceColumn: window_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column scenario
+		dataType: string
+		lineageTag: d0cc83d8-eb94-5e77-8b9d-7dc6b4bf5c66
+		summarizeBy: none
+		sourceColumn: scenario
+
+	column premise_code
+		dataType: string
+		lineageTag: 9c5a43b8-fd9c-54b6-9ad8-3267405677b7
+		summarizeBy: none
+		sourceColumn: premise_code
+
+	column item_code
+		dataType: string
+		lineageTag: 8a0c90a8-a8fa-5d76-b67f-d4a8b4a53429
+		summarizeBy: none
+		sourceColumn: item_code
+
+	column district
+		dataType: string
+		lineageTag: 97c3260f-604f-5ece-bd5d-fc05291ec696
+		summarizeBy: none
+		sourceColumn: district
+
+	column target_banner
+		dataType: string
+		lineageTag: 7ae2b9fd-3e58-5f7b-b792-50f22bb1332c
+		summarizeBy: none
+		sourceColumn: target_banner
+
+	column latest_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 0bb79ec9-f7fd-5207-b866-553ca065647e
+		summarizeBy: none
+		sourceColumn: latest_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column age_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 8bd21373-2aea-5d07-822a-f8bafe4215c9
+		summarizeBy: none
+		sourceColumn: age_days
+
+	column latest_price
+		dataType: double
+		formatString: "RM "#,0.00;"-RM "#,0.00;"RM "0.00
+		lineageTag: 9e4cc04a-ab3f-5dd6-887a-8c88a0d9d9db
+		summarizeBy: none
+		sourceColumn: latest_price
+
+	column benchmark_price
+		dataType: double
+		formatString: "RM "#,0.00;"-RM "#,0.00;"RM "0.00
+		lineageTag: bc2da6a2-d2e1-56c2-a414-98be29cfe4aa
+		summarizeBy: none
+		sourceColumn: benchmark_price
+
+	column gap_rm
+		dataType: double
+		formatString: "RM "#,0.00;"-RM "#,0.00;"RM "0.00
+		lineageTag: dbb0affb-2738-5747-be40-e9fd7abb441a
+		summarizeBy: none
+		sourceColumn: gap_rm
+
+	column gap_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 106587dc-4a88-56e1-b4b0-2be089bea0b6
+		summarizeBy: none
+		sourceColumn: gap_pct
+
+	column external_banners
+		dataType: int64
+		formatString: 0
+		lineageTag: f8edbdae-ffb8-579b-8344-dbec4826ea8c
+		summarizeBy: none
+		sourceColumn: external_banners
+
+	column external_outlets
+		dataType: int64
+		formatString: 0
+		lineageTag: bebe2f4b-929d-5641-a34d-b3b4fae11daf
+		summarizeBy: none
+		sourceColumn: external_outlets
+
+	column observed_days
+		dataType: int64
+		formatString: 0
+		lineageTag: c16a7c03-9499-5f8a-bfa4-a1707d157146
+		summarizeBy: none
+		sourceColumn: observed_days
+
+	column eligible_days
+		dataType: int64
+		formatString: 0
+		lineageTag: e8239021-543d-5526-b837-ff638d0267db
+		summarizeBy: none
+		sourceColumn: eligible_days
+
+	column eligible_share_of_observed
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 75b8cdaf-ed28-5430-aae1-d9aacd8b569d
+		summarizeBy: none
+		sourceColumn: eligible_share_of_observed
+
+	column calendar_days_in_window
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fec1fcf-6fbf-5efd-a2da-96acdf861277
+		summarizeBy: none
+		sourceColumn: calendar_days_in_window
+
+	column same_direction_material_days
+		dataType: int64
+		formatString: 0
+		lineageTag: bb2f21ae-dcd4-5b1a-a6c5-2049322fdb55
+		summarizeBy: none
+		sourceColumn: same_direction_material_days
+
+	column persistence
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 8e5148b2-7f1c-5c0a-94b0-579869d2a468
+		summarizeBy: none
+		sourceColumn: persistence
+
+	column median_adjacent_eligible_peer_jaccard
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 38f6b467-fb0c-5b95-8b9e-a02e5ecc3ca1
+		summarizeBy: none
+		sourceColumn: median_adjacent_eligible_peer_jaccard
+
+	column extreme_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f4fc5ce-d26b-5af6-ae7d-02bd89dde788
+		summarizeBy: none
+		sourceColumn: extreme_days
+
+	column extreme_dates
+		dataType: string
+		lineageTag: d280dbc2-f58f-525c-9776-6bf7ce98b48e
+		summarizeBy: none
+		sourceColumn: extreme_dates
+
+	column evidence_tier
+		dataType: string
+		lineageTag: b854f70a-5640-5c70-b132-42cb0ebf8879
+		summarizeBy: none
+		sourceColumn: evidence_tier
+
+	column status
+		dataType: string
+		lineageTag: 00f01573-b296-58f9-b4bc-f7d04e5ea450
+		summarizeBy: none
+		sourceColumn: status
+
+	column recommended_action
+		dataType: string
+		lineageTag: 3def3196-a3e1-5ddb-b37d-ff4fca227dc2
+		summarizeBy: none
+		sourceColumn: recommended_action
+
+	column premise
+		dataType: string
+		lineageTag: 2a6240cd-5e17-57f3-adf0-0890d1803e54
+		summarizeBy: none
+		sourceColumn: premise
+
+	column item
+		dataType: string
+		lineageTag: 4fe51ab4-02b6-59c5-afdc-63ccd92f0944
+		summarizeBy: none
+		sourceColumn: item
+
+	column unit
+		dataType: string
+		lineageTag: 3559eaae-4d0d-5415-b4d9-341e3d04531b
+		summarizeBy: none
+		sourceColumn: unit
+
+	column identity_status
+		dataType: string
+		lineageTag: 5cf780f3-8ba5-5e0b-b52a-b5656a6fa301
+		summarizeBy: none
+		sourceColumn: identity_status
+
+	column rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 1994ae3b-32fa-597e-845d-983773bd3c72
+		summarizeBy: none
+		sourceColumn: rank
+
+	column gap_fraction
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 71f8e9a2-7e59-589c-ad4c-217654f2a723
+		summarizeBy: none
+		sourceColumn: gap_fraction
+
+	partition Cases = m
+		mode: import
+		source =
+				let
+				    Raw = Csv.Document(File.Contents("__PRICECATCHER_DASHBOARD_DIR__\Cases.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"case_id", "case_label", "queue", "as_of", "window_start", "scenario", "premise_code", "item_code", "district", "target_banner", "latest_date", "age_days", "latest_price", "benchmark_price", "gap_rm", "gap_pct", "external_banners", "external_outlets", "observed_days", "eligible_days", "eligible_share_of_observed", "calendar_days_in_window", "same_direction_material_days", "persistence", "median_adjacent_eligible_peer_jaccard", "extreme_days", "extreme_dates", "evidence_tier", "status", "recommended_action", "premise", "item", "unit", "identity_status", "rank", "gap_fraction"}),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"case_id", type text}, {"case_label", type text}, {"queue", type text}, {"as_of", type date}, {"window_start", type date}, {"scenario", type text}, {"premise_code", type text}, {"item_code", type text}, {"district", type text}, {"target_banner", type text}, {"latest_date", type date}, {"age_days", Int64.Type}, {"latest_price", type number}, {"benchmark_price", type number}, {"gap_rm", type number}, {"gap_pct", type number}, {"external_banners", Int64.Type}, {"external_outlets", Int64.Type}, {"observed_days", Int64.Type}, {"eligible_days", Int64.Type}, {"eligible_share_of_observed", type number}, {"calendar_days_in_window", Int64.Type}, {"same_direction_material_days", Int64.Type}, {"persistence", type number}, {"median_adjacent_eligible_peer_jaccard", type number}, {"extreme_days", Int64.Type}, {"extreme_dates", type text}, {"evidence_tier", type text}, {"status", type text}, {"recommended_action", type text}, {"premise", type text}, {"item", type text}, {"unit", type text}, {"identity_status", type text}, {"rank", Int64.Type}, {"gap_fraction", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

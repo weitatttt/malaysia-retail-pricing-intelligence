@@ -1,0 +1,71 @@
+{
+  "phase": "6 dashboard export and browser preview",
+  "generated_at_utc": "2026-11-26T08:29:34.874986+00:00",
+  "as_of": "2026-10-31",
+  "snapshot_id": "fb0d8a3bb3ce76e70e4339f3ed5c308b7ce21f3d2ca537b4c0ee0d130661479d",
+  "upstream_sha256": {
+    "investigation": "3a50566fcef4930ac59d79b5019535338bde82202ba2bb70892751af986cbf3d",
+    "benchmark": "e81baf77e6b4dbf7f434ea7dce90768c3164abb6b02a4336a73fadf3b222c088",
+    "replay": "0e377ec6d0f4d9442c2cb62e49551cbf7c494bf3930cfba0071562e20af04cb2"
+  },
+  "script_sha256": "f0f98b8dc27e672fd88cfc57282a519562ec79c9cf99c16dbcc2c97a58eb03ff",
+  "template_sha256": "229fc32386b230f8b5b98ae1d5dfe1fde5d6788d2a2f160556f48a66916eed52",
+  "fixture": {
+    "passed": true,
+    "cases": 3
+  },
+  "checks_passed": true,
+  "table_rows": {
+    "Cases": 153,
+    "History": 2879,
+    "BannerEvidence": 8658,
+    "OutletEvidence": 9184,
+    "ReplayWorkload": 9,
+    "FollowupOutcomes": 10,
+    "Sensitivity": 8
+  },
+  "queue_counts": {
+    "Monitor / suppressed": 112,
+    "Pricing investigation": 26,
+    "Data verification": 15
+  },
+  "benchmark_reconciled": true,
+  "all_evidence_reconciled": true,
+  "limitations": [
+    "Browser report generated; Power BI Desktop authoring and rendering not yet validated. Historical pilot only. No live prices, verified historical ownership, physical SKU equivalence or causal business outcomes."
+  ],
+  "files": {
+    "BannerEvidence.csv": {
+      "sha256": "9d3200a8b7873b71ce59fa88a372e5dc62b4301321d8bc419c3843e3acb5380a",
+      "bytes": 1326667
+    },
+    "Cases.csv": {
+      "sha256": "b5cbdb8ff940698c56386ab77c2a421d153d573577a30757ae5e3816df572c44",
+      "bytes": 66526
+    },
+    "FollowupOutcomes.csv": {
+      "sha256": "19a9ca59aefcfc28fc9505a6dc2147526652f253b25d837638876749c131e036",
+      "bytes": 551
+    },
+    "History.csv": {
+      "sha256": "6c2fa1a71493b20a65bfd9ea0d185da2f3ee56330b2c91ccaca3b9060438afbb",
+      "bytes": 505693
+    },
+    "investigation_centre.html": {
+      "sha256": "130250ca293012a2e0abc1bb3d43b523067135bc970a4f54c136a33efc81e077",
+      "bytes": 7915239
+    },
+    "OutletEvidence.csv": {
+      "sha256": "b89b5861258af1f0b523239ed3db2e7f11a3485f6c68a1921868a6a506e79043",
+      "bytes": 1423722
+    },
+    "ReplayWorkload.csv": {
+      "sha256": "1c62ff5db0728337899ff65aa3a29bf1ff7feb33ee5de041737ac1a9b0294e8c",
+      "bytes": 574
+    },
+    "Sensitivity.csv": {
+      "sha256": "919017c2c2c2dd1c7b3936b563061ac598778533f6d94297fb18f40e0c1838d6",
+      "bytes": 568
+    }
+  }
+}

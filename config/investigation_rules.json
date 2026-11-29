@@ -1,0 +1,14 @@
+{
+  "version": "pilot-v1",
+  "as_of": "2026-10-31",
+  "lookback_calendar_days": 14,
+  "max_age_days": 2,
+  "min_eligible_days": 5,
+  "min_coverage": 0.8,
+  "min_banners": 3,
+  "gap_pct": 10,
+  "gap_rm": 0.5,
+  "persistence": 0.7,
+  "extreme_gap_pct": 50,
+  "max_priority_items": 10
+}

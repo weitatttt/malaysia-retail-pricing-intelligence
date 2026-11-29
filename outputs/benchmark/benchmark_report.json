@@ -1,0 +1,244 @@
+{
+  "phase": "3 pilot benchmark",
+  "generated_at_utc": "2026-11-26T08:14:46.932773+00:00",
+  "snapshot_id": "fb0d8a3bb3ce76e70e4339f3ed5c308b7ce21f3d2ca537b4c0ee0d130661479d",
+  "snapshot_manifest_sha256": "ed4e67efda68b4aa6690930ca4338b4dfeae4f5ac649a8cba638d5647b717e43",
+  "config_sha256": "4573d5b59ed2d8c09a207124ea5b837e7cac98f4542c0e1caa8ee791d7e2b567",
+  "script_sha256": "9e7976b5e86ea42ff2c308be759f8eb055072126b1283ef4c83ee01b8c96cd2d",
+  "sql_sha256": "ad677014163f6d70325fbd0c879c8fb98bced00d8bf26f4acf0bef26c3821cba",
+  "prior_feasibility_sha256": "ee5ec6c94225c3201bdcad6b85c9abd3d2ad459b0923b72b53dc9c5093f5f182",
+  "duckdb_version": "1.5.6",
+  "fixture": {
+    "passed": true,
+    "target_scenario_rows": 28,
+    "peer_evidence_rows": 82,
+    "banner_evidence_rows": 53
+  },
+  "independent_full_pilot_check": {
+    "passed": true,
+    "target_scenario_rows": 5758,
+    "peer_evidence_rows": 22230,
+    "banner_evidence_rows": 20218
+  },
+  "prior_feasibility_reconciled": true,
+  "metrics": {
+    "supported_only": {
+      "all_targets": 2879,
+      "mapped_targets": 2021,
+      "eligible_targets": 2017,
+      "unmapped_targets": 858,
+      "insufficient_targets": 4,
+      "ge4_external_banners": 1897,
+      "ge3_banners_ge5_outlets": 1202,
+      "median_gap_pct": 0.0,
+      "min_gap_pct": -93.26301463082682,
+      "max_gap_pct": 80.95238095238095,
+      "illustrative_premium_ge10": 586,
+      "illustrative_discount_ge10": 476,
+      "series_ge5_days": 107
+    },
+    "including_secondary": {
+      "all_targets": 2879,
+      "mapped_targets": 2367,
+      "eligible_targets": 2363,
+      "unmapped_targets": 512,
+      "insufficient_targets": 4,
+      "ge4_external_banners": 2286,
+      "ge3_banners_ge5_outlets": 1812,
+      "median_gap_pct": 1.3380281690140936,
+      "min_gap_pct": -93.26301463082682,
+      "max_gap_pct": 95.87628865979383,
+      "illustrative_premium_ge10": 740,
+      "illustrative_discount_ge10": 506,
+      "series_ge5_days": 125
+    }
+  },
+  "sample_daily_benchmarks": [
+    {
+      "scenario": "supported_only",
+      "date": "2026-10-10",
+      "district": "Petaling Jaya",
+      "item_code": 1,
+      "premise_code": 183,
+      "target_banner": "giant",
+      "price": 8.99,
+      "n_external_banners": 5,
+      "n_external_outlets": 5,
+      "benchmark_price": 8.99,
+      "gap_rm": 0.0,
+      "gap_pct": 0.0
+    },
+    {
+      "scenario": "supported_only",
+      "date": "2026-10-10",
+      "district": "Petaling",
+      "item_code": 1,
+      "premise_code": 3336,
+      "target_banner": "giant",
+      "price": 8.99,
+      "n_external_banners": 4,
+      "n_external_outlets": 5,
+      "benchmark_price": 8.99,
+      "gap_rm": 0.0,
+      "gap_pct": 0.0
+    },
+    {
+      "scenario": "supported_only",
+      "date": "2026-10-10",
+      "district": "Petaling",
+      "item_code": 1,
+      "premise_code": 10203,
+      "target_banner": "econsave",
+      "price": 8.99,
+      "n_external_banners": 4,
+      "n_external_outlets": 5,
+      "benchmark_price": 8.99,
+      "gap_rm": 0.0,
+      "gap_pct": 0.0
+    },
+    {
+      "scenario": "supported_only",
+      "date": "2026-10-10",
+      "district": "Petaling Jaya",
+      "item_code": 1,
+      "premise_code": 16482,
+      "target_banner": "matahari",
+      "price": 7.99,
+      "n_external_banners": 5,
+      "n_external_outlets": 5,
+      "benchmark_price": 8.99,
+      "gap_rm": -1.0,
+      "gap_pct": -11.123470522803114
+    },
+    {
+      "scenario": "supported_only",
+      "date": "2026-10-10",
+      "district": "Petaling Jaya",
+      "item_code": 1,
+      "premise_code": 18116,
+      "target_banner": "hero",
+      "price": 8.99,
+      "n_external_banners": 5,
+      "n_external_outlets": 5,
+      "benchmark_price": 8.99,
+      "gap_rm": 0.0,
+      "gap_pct": 0.0
+    },
+    {
+      "scenario": "supported_only",
+      "date": "2026-10-10",
+      "district": "Petaling Jaya",
+      "item_code": 1,
+      "premise_code": 20902,
+      "target_banner": "jaya_grocer",
+      "price": 9.89,
+      "n_external_banners": 5,
+      "n_external_outlets": 5,
+      "benchmark_price": 8.99,
+      "gap_rm": 0.9000000000000004,
+      "gap_pct": 10.011123470522806
+    },
+    {
+      "scenario": "supported_only",
+      "date": "2026-10-10",
+      "district": "Petaling Jaya",
+      "item_code": 1,
+      "premise_code": 21174,
+      "target_banner": "nsk_grocer",
+      "price": 8.8,
+      "n_external_banners": 5,
+      "n_external_outlets": 5,
+      "benchmark_price": 8.99,
+      "gap_rm": -0.1899999999999995,
+      "gap_pct": -2.1134593993325863
+    },
+    {
+      "scenario": "supported_only",
+      "date": "2026-10-10",
+      "district": "Petaling",
+      "item_code": 1,
+      "premise_code": 21245,
+      "target_banner": "mydin",
+      "price": 8.69,
+      "n_external_banners": 4,
+      "n_external_outlets": 5,
+      "benchmark_price": 8.99,
+      "gap_rm": -0.3000000000000007,
+      "gap_pct": -3.337041156840942
+    },
+    {
+      "scenario": "supported_only",
+      "date": "2026-10-10",
+      "district": "Petaling Jaya",
+      "item_code": 1,
+      "premise_code": 21284,
+      "target_banner": "segi",
+      "price": 9.39,
+      "n_external_banners": 5,
+      "n_external_outlets": 5,
+      "benchmark_price": 8.99,
+      "gap_rm": 0.40000000000000036,
+      "gap_pct": 4.44938820912125
+    },
+    {
+      "scenario": "supported_only",
+      "date": "2026-10-10",
+      "district": "Petaling",
+      "item_code": 1,
+      "premise_code": 21301,
+      "target_banner": "segi",
+      "price": 9.29,
+      "n_external_banners": 4,
+      "n_external_outlets": 4,
+      "benchmark_price": 8.99,
+      "gap_rm": 0.29999999999999893,
+      "gap_pct": 3.3370411568409226
+    },
+    {
+      "scenario": "supported_only",
+      "date": "2026-10-10",
+      "district": "Petaling",
+      "item_code": 1,
+      "premise_code": 21303,
+      "target_banner": "segi",
+      "price": 9.39,
+      "n_external_banners": 4,
+      "n_external_outlets": 4,
+      "benchmark_price": 8.99,
+      "gap_rm": 0.40000000000000036,
+      "gap_pct": 4.44938820912125
+    },
+    {
+      "scenario": "supported_only",
+      "date": "2026-10-10",
+      "district": "Petaling",
+      "item_code": 1,
+      "premise_code": 21336,
+      "target_banner": "hero",
+      "price": 8.99,
+      "n_external_banners": 4,
+      "n_external_outlets": 5,
+      "benchmark_price": 8.99,
+      "gap_rm": 0.0,
+      "gap_pct": 0.0
+    }
+  ],
+  "files": {
+    "banner_evidence.csv": {
+      "sha256": "794206c31348ee7940644e2a537dcdbeb52d891d58d46d649729729fca38d7e4",
+      "bytes": 2165775
+    },
+    "daily_benchmark.csv": {
+      "sha256": "95aba2718c59b062123c8679d93a717d5c7c5ad6312d6b0a63422c1575f9445b",
+      "bytes": 861391
+    },
+    "peer_evidence.csv": {
+      "sha256": "f0e213b082f7284deaf10afda9d0f872ef93a8c4fc34a69fc9e09f0dc9dab413",
+      "bytes": 2463872
+    }
+  },
+  "elapsed_seconds": 4.455,
+  "limitations": [
+    "Historical October pilot only; not current prices. Banner affiliations are provisional, not ownership verification. Category-level exact code and unit, not physical SKU equivalence. Recorded district is not verified trade area. Missing observations are not imputed. Threshold of three external banners is a design choice, not statistically proven reliability. Illustrative +/-10% counts are not investigations or commercial impact."
+  ]
+}

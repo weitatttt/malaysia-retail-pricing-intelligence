@@ -1,0 +1,12 @@
+relationship e9651445-4426-532a-878c-9cf0a265064d
+	fromColumn: History.case_id
+	toColumn: Cases.case_id
+
+relationship e54c042a-dd83-5711-8f92-a93372593675
+	fromColumn: BannerEvidence.observation_id
+	toColumn: History.observation_id
+
+relationship 89a9adbd-d638-529d-8fd4-7597a1e940e0
+	fromColumn: OutletEvidence.observation_id
+	toColumn: History.observation_id
+

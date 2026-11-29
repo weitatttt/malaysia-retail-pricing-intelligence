@@ -1,0 +1,362 @@
+as_of,premise_code,item_code,district,direction,cohort,rank,origin_gap_pct,origin_persistence,followup_end,future_observed_days,future_eligible_days,future_material_same_direction_days,future_persistence,future_extreme_days,followup_status
+2026-11-20,183,1564,Petaling Jaya,discount,persistence_gate_pass,1,-38.87755102040817,1.0,2026-11-23,3,3,3,1.0,0,observed_gap_persists
+2026-11-20,21174,2045,Petaling Jaya,discount,persistence_gate_pass,2,-37.735849056603776,1.0,2026-11-23,3,3,3,1.0,0,observed_gap_persists
+2026-11-20,20902,1131,Petaling Jaya,premium,persistence_gate_pass,3,36.956521739130444,1.0,2026-11-23,3,3,3,1.0,0,observed_gap_persists
+2026-11-20,21303,1564,Petaling,premium,persistence_gate_pass,4,35.09127789046654,1.0,2026-11-23,3,3,3,1.0,0,observed_gap_persists
+2026-11-20,3336,70,Petaling,premium,persistence_gate_pass,5,31.446540880503132,1.0,2026-11-23,2,2,2,1.0,0,observed_gap_persists
+2026-11-20,21245,2045,Petaling,discount,persistence_gate_pass,6,-29.426999028811913,1.0,2026-11-23,3,3,3,1.0,0,observed_gap_persists
+2026-11-20,10203,1131,Petaling,discount,persistence_gate_pass,7,-28.112449799196792,1.0,2026-11-23,2,2,2,1.0,0,observed_gap_persists
+2026-11-20,21284,1564,Petaling Jaya,premium,persistence_gate_pass,8,28.07692307692308,1.0,2026-11-23,3,3,3,1.0,0,observed_gap_persists
+2026-11-20,20902,1436,Petaling Jaya,premium,persistence_gate_pass,9,26.751167444963308,1.0,2026-11-23,3,3,3,1.0,0,observed_gap_persists
+2026-11-20,21245,1131,Petaling,discount,persistence_gate_pass,10,-24.096385542168683,1.0,2026-11-23,3,3,3,1.0,0,observed_gap_persists
+2026-11-20,21174,70,Petaling Jaya,discount,persistence_gate_pass,11,-21.693121693121682,1.0,2026-11-23,3,3,3,1.0,0,observed_gap_persists
+2026-11-20,21174,1436,Petaling Jaya,discount,persistence_gate_pass,12,-20.57142857142857,1.0,2026-11-23,3,3,3,1.0,0,observed_gap_persists
+2026-11-20,10203,47,Petaling,discount,persistence_gate_pass,13,-19.658119658119656,1.0,2026-11-23,2,2,2,1.0,0,observed_gap_persists
+2026-11-20,183,70,Petaling Jaya,premium,persistence_gate_pass,14,17.262569832402235,1.0,2026-11-23,3,3,3,1.0,0,observed_gap_persists
+2026-11-20,10203,70,Petaling,discount,persistence_gate_pass,15,-11.83431952662721,1.0,2026-11-23,2,2,2,1.0,0,observed_gap_persists
+2026-11-20,3336,1564,Petaling,discount,persistence_gate_pass,16,-10.955414012738848,1.0,2026-11-23,3,3,3,1.0,0,observed_gap_persists
+2026-11-20,16482,70,Petaling Jaya,discount,persistence_gate_pass,17,-10.582010582010582,1.0,2026-11-23,2,2,1,0.5,0,observed_gap_not_persistent
+2026-11-20,16482,1564,Petaling Jaya,premium,persistence_gate_pass,18,25.641025641025653,0.9166666666666666,2026-11-23,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-20,21174,1564,Petaling Jaya,discount,persistence_gate_pass,19,-23.469387755102044,0.9166666666666666,2026-11-23,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-20,18116,1564,Petaling Jaya,discount,persistence_gate_pass,20,-20.40816326530613,0.9166666666666666,2026-11-23,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-20,16482,1131,Petaling Jaya,discount,persistence_gate_pass,21,-20.08032128514057,0.9166666666666666,2026-11-23,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-20,21303,1111,Petaling,premium,persistence_gate_pass,22,12.845138055222076,0.9166666666666666,2026-11-23,3,3,3,1.0,0,observed_gap_persists
+2026-11-20,16482,2045,Petaling Jaya,discount,persistence_gate_pass,23,-25.157232704402514,0.8333333333333334,2026-11-23,2,2,2,1.0,0,observed_gap_persists
+2026-11-20,21336,70,Petaling,premium,persistence_gate_pass,24,12.578616352201246,0.8333333333333334,2026-11-23,3,2,1,0.5,0,insufficient_future_evidence
+2026-11-20,21245,47,Petaling,discount,persistence_gate_pass,25,-19.658119658119656,0.8181818181818182,2026-11-23,3,3,3,1.0,0,observed_gap_persists
+2026-11-20,21303,1436,Petaling,premium,persistence_gate_fail,,35.53244890641806,0.6666666666666666,2026-11-23,3,3,3,1.0,0,observed_gap_persists
+2026-11-20,10203,2045,Petaling,discount,persistence_gate_fail,,-16.47782453868566,0.6666666666666666,2026-11-23,2,2,1,0.5,0,observed_gap_not_persistent
+2026-11-20,21336,47,Petaling,premium,persistence_gate_fail,,40.91178211959739,0.5833333333333334,2026-11-23,3,3,3,1.0,0,observed_gap_persists
+2026-11-20,21336,2045,Petaling,premium,persistence_gate_fail,,14.019361778415202,0.5833333333333334,2026-11-23,3,3,1,0.3333333333333333,0,observed_gap_not_persistent
+2026-11-20,183,1436,Petaling Jaya,discount,persistence_gate_fail,,-14.342857142857142,0.5555555555555556,2026-11-23,3,3,3,1.0,0,observed_gap_persists
+2026-11-20,21301,1436,Petaling,premium,persistence_gate_fail,,35.53244890641806,0.5,2026-11-23,3,3,1,0.3333333333333333,0,observed_gap_not_persistent
+2026-11-20,16482,1436,Petaling Jaya,premium,persistence_gate_fail,,16.744496330887255,0.5,2026-11-23,3,3,3,1.0,0,observed_gap_persists
+2026-11-20,3336,47,Petaling,premium,persistence_gate_fail,,30.13617525162818,0.4166666666666667,2026-11-23,3,3,3,1.0,0,observed_gap_persists
+2026-11-20,18116,1436,Petaling Jaya,discount,persistence_gate_fail,,-25.771428571428572,0.25,2026-11-23,3,3,0,0.0,0,observed_gap_not_persistent
+2026-11-20,21336,1436,Petaling,discount,persistence_gate_fail,,-10.072689511941848,0.25,2026-11-23,3,3,0,0.0,0,observed_gap_not_persistent
+2026-11-20,21301,2045,Petaling,premium,persistence_gate_fail,,21.19039082108281,0.18181818181818182,2026-11-23,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-20,16482,47,Petaling Jaya,premium,persistence_gate_fail,,13.73976342129208,0.16666666666666666,2026-11-23,2,2,1,0.5,0,observed_gap_not_persistent
+2026-11-20,21284,47,Petaling Jaya,discount,persistence_gate_fail,,-25.210084033613445,0.08333333333333333,2026-11-23,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-20,21245,1564,Petaling,discount,persistence_gate_fail,,-10.955414012738848,0.08333333333333333,2026-11-23,3,3,3,1.0,0,observed_gap_persists
+2026-11-21,21174,2045,Petaling Jaya,discount,persistence_gate_pass,1,-37.735849056603776,1.0,2026-11-24,3,3,3,1.0,0,observed_gap_persists
+2026-11-21,20902,1131,Petaling Jaya,premium,persistence_gate_pass,2,36.956521739130444,1.0,2026-11-24,3,3,3,1.0,0,observed_gap_persists
+2026-11-21,20902,1436,Petaling Jaya,premium,persistence_gate_pass,3,36.690647482014384,1.0,2026-11-24,3,3,3,1.0,0,observed_gap_persists
+2026-11-21,21303,1564,Petaling,premium,persistence_gate_pass,4,35.09127789046654,1.0,2026-11-24,3,3,3,1.0,0,observed_gap_persists
+2026-11-21,3336,70,Petaling,premium,persistence_gate_pass,5,31.446540880503132,1.0,2026-11-24,2,2,1,0.5,0,observed_gap_not_persistent
+2026-11-21,183,1564,Petaling Jaya,discount,persistence_gate_pass,6,-28.673469387755105,1.0,2026-11-24,3,3,3,1.0,0,observed_gap_persists
+2026-11-21,10203,1131,Petaling,discount,persistence_gate_pass,7,-28.112449799196792,1.0,2026-11-24,1,1,1,1.0,0,insufficient_future_evidence
+2026-11-21,21245,1131,Petaling,discount,persistence_gate_pass,8,-28.112449799196792,1.0,2026-11-24,3,3,3,1.0,0,observed_gap_persists
+2026-11-21,21284,1564,Petaling Jaya,premium,persistence_gate_pass,9,28.07692307692308,1.0,2026-11-24,3,3,3,1.0,0,observed_gap_persists
+2026-11-21,21245,2045,Petaling,discount,persistence_gate_pass,10,-27.284856571047364,1.0,2026-11-24,3,3,3,1.0,0,observed_gap_persists
+2026-11-21,16482,1564,Petaling Jaya,premium,persistence_gate_pass,11,25.641025641025653,1.0,2026-11-24,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-21,183,70,Petaling Jaya,premium,persistence_gate_pass,12,23.66863905325444,1.0,2026-11-24,3,3,3,1.0,0,observed_gap_persists
+2026-11-21,21174,1564,Petaling Jaya,discount,persistence_gate_pass,13,-23.469387755102044,1.0,2026-11-24,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-21,18116,1564,Petaling Jaya,discount,persistence_gate_pass,14,-20.40816326530613,1.0,2026-11-24,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-21,10203,47,Petaling,discount,persistence_gate_pass,15,-19.658119658119656,1.0,2026-11-24,3,3,3,1.0,0,observed_gap_persists
+2026-11-21,21174,70,Petaling Jaya,discount,persistence_gate_pass,16,-17.318435754189935,1.0,2026-11-24,3,3,3,1.0,0,observed_gap_persists
+2026-11-21,21174,1436,Petaling Jaya,discount,persistence_gate_pass,17,-12.578616352201257,1.0,2026-11-24,3,3,3,1.0,0,observed_gap_persists
+2026-11-21,10203,70,Petaling,discount,persistence_gate_pass,18,-11.83431952662721,1.0,2026-11-24,1,1,1,1.0,0,insufficient_future_evidence
+2026-11-21,3336,1564,Petaling,discount,persistence_gate_pass,19,-10.955414012738848,1.0,2026-11-24,3,3,3,1.0,0,observed_gap_persists
+2026-11-21,16482,2045,Petaling Jaya,discount,persistence_gate_pass,20,-25.157232704402514,0.9166666666666666,2026-11-24,2,2,2,1.0,0,observed_gap_persists
+2026-11-21,16482,1131,Petaling Jaya,discount,persistence_gate_pass,21,-20.08032128514057,0.9166666666666666,2026-11-24,3,3,1,0.3333333333333333,0,observed_gap_not_persistent
+2026-11-21,21303,1111,Petaling,premium,persistence_gate_pass,22,12.845138055222076,0.9166666666666666,2026-11-24,3,3,3,1.0,0,observed_gap_persists
+2026-11-21,21336,70,Petaling,premium,persistence_gate_pass,23,12.578616352201246,0.9166666666666666,2026-11-24,3,2,0,0.0,0,insufficient_future_evidence
+2026-11-21,21245,47,Petaling,discount,persistence_gate_pass,24,-27.2975432211101,0.8181818181818182,2026-11-24,3,3,3,1.0,0,observed_gap_persists
+2026-11-21,21336,1436,Petaling,premium,persistence_gate_pass,25,10.072689511941848,0.75,2026-11-24,3,3,3,1.0,0,observed_gap_persists
+2026-11-21,21303,1436,Petaling,premium,persistence_gate_pass,26,30.84112149532709,0.7142857142857143,2026-11-24,3,3,3,1.0,0,observed_gap_persists
+2026-11-21,21284,70,Petaling Jaya,discount,persistence_gate_pass,27,-11.17318435754189,0.7142857142857143,2026-11-24,2,2,1,0.5,0,observed_gap_not_persistent
+2026-11-21,10203,2045,Petaling,discount,persistence_gate_fail,,-16.47782453868566,0.6363636363636364,2026-11-24,3,3,1,0.3333333333333333,0,observed_gap_not_persistent
+2026-11-21,21301,1436,Petaling,premium,persistence_gate_fail,,30.84112149532709,0.625,2026-11-24,3,3,1,0.3333333333333333,0,observed_gap_not_persistent
+2026-11-21,183,1436,Petaling Jaya,discount,persistence_gate_fail,,-24.59119496855346,0.6,2026-11-24,3,3,3,1.0,0,observed_gap_persists
+2026-11-21,21336,47,Petaling,premium,persistence_gate_fail,,33.70786516853932,0.5833333333333334,2026-11-24,3,3,3,1.0,0,observed_gap_persists
+2026-11-21,16482,1436,Petaling Jaya,premium,persistence_gate_fail,,25.899280575539564,0.5833333333333334,2026-11-24,3,3,3,1.0,0,observed_gap_persists
+2026-11-21,3336,47,Petaling,premium,persistence_gate_fail,,23.483146067415728,0.5,2026-11-24,3,3,3,1.0,0,observed_gap_persists
+2026-11-21,3336,2045,Petaling,premium,persistence_gate_fail,,25.96638655462185,0.4166666666666667,2026-11-24,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-21,21301,2045,Petaling,premium,persistence_gate_fail,,42.01680672268906,0.2727272727272727,2026-11-24,3,3,1,0.3333333333333333,0,observed_gap_not_persistent
+2026-11-21,16482,47,Petaling Jaya,premium,persistence_gate_fail,,13.73976342129208,0.25,2026-11-24,1,1,0,0.0,0,insufficient_future_evidence
+2026-11-21,21284,47,Petaling Jaya,discount,persistence_gate_fail,,-25.210084033613445,0.16666666666666666,2026-11-24,2,2,1,0.5,0,observed_gap_not_persistent
+2026-11-21,18116,1436,Petaling Jaya,premium,persistence_gate_fail,,14.388489208633093,0.16666666666666666,2026-11-24,3,3,0,0.0,0,observed_gap_not_persistent
+2026-11-21,21245,1564,Petaling,discount,persistence_gate_fail,,-10.955414012738848,0.16666666666666666,2026-11-24,3,3,3,1.0,0,observed_gap_persists
+2026-11-21,21336,2045,Petaling,discount,persistence_gate_fail,,-20.613742494996664,0.08333333333333333,2026-11-24,3,3,0,0.0,0,observed_gap_not_persistent
+2026-11-22,21174,2045,Petaling Jaya,discount,persistence_gate_pass,1,-37.735849056603776,1.0,2026-11-25,3,3,3,1.0,0,observed_gap_persists
+2026-11-22,20902,1131,Petaling Jaya,premium,persistence_gate_pass,2,36.956521739130444,1.0,2026-11-25,3,3,3,1.0,0,observed_gap_persists
+2026-11-22,21303,1564,Petaling,premium,persistence_gate_pass,3,35.09127789046654,1.0,2026-11-25,3,3,3,1.0,0,observed_gap_persists
+2026-11-22,21284,1564,Petaling Jaya,premium,persistence_gate_pass,4,33.2,1.0,2026-11-25,3,3,3,1.0,0,observed_gap_persists
+2026-11-22,21245,2045,Petaling,discount,persistence_gate_pass,5,-29.426999028811913,1.0,2026-11-25,3,3,3,1.0,0,observed_gap_persists
+2026-11-22,10203,1131,Petaling,discount,persistence_gate_pass,6,-28.112449799196792,1.0,2026-11-25,0,0,0,,0,insufficient_future_evidence
+2026-11-22,21245,1131,Petaling,discount,persistence_gate_pass,7,-28.112449799196792,1.0,2026-11-25,3,3,3,1.0,0,observed_gap_persists
+2026-11-22,20902,1436,Petaling Jaya,premium,persistence_gate_pass,8,27.51677852348993,1.0,2026-11-25,3,3,3,1.0,0,observed_gap_persists
+2026-11-22,183,70,Petaling Jaya,premium,persistence_gate_pass,9,25.149700598802394,1.0,2026-11-25,3,3,3,1.0,0,observed_gap_persists
+2026-11-22,21174,70,Petaling Jaya,discount,persistence_gate_pass,10,-23.711340206185557,1.0,2026-11-25,3,3,3,1.0,0,observed_gap_persists
+2026-11-22,3336,70,Petaling,premium,persistence_gate_pass,11,23.66863905325444,1.0,2026-11-25,2,2,1,0.5,0,observed_gap_not_persistent
+2026-11-22,10203,47,Petaling,discount,persistence_gate_pass,12,-19.658119658119656,1.0,2026-11-25,3,3,3,1.0,0,observed_gap_persists
+2026-11-22,21174,1436,Petaling Jaya,discount,persistence_gate_pass,13,-16.76646706586826,1.0,2026-11-25,3,3,3,1.0,0,observed_gap_persists
+2026-11-22,10203,70,Petaling,discount,persistence_gate_pass,14,-16.75977653631284,1.0,2026-11-25,1,1,1,1.0,0,insufficient_future_evidence
+2026-11-22,3336,1564,Petaling,discount,persistence_gate_pass,15,-10.955414012738848,1.0,2026-11-25,3,3,3,1.0,0,observed_gap_persists
+2026-11-22,183,1564,Petaling Jaya,discount,persistence_gate_pass,16,-10.38461538461538,1.0,2026-11-25,3,3,3,1.0,0,observed_gap_persists
+2026-11-22,16482,1131,Petaling Jaya,discount,persistence_gate_pass,17,-20.08032128514057,0.9230769230769231,2026-11-25,3,3,0,0.0,0,observed_gap_not_persistent
+2026-11-22,21303,1111,Petaling,premium,persistence_gate_pass,18,11.993645750595709,0.9230769230769231,2026-11-25,3,3,3,1.0,0,observed_gap_persists
+2026-11-22,16482,2045,Petaling Jaya,discount,persistence_gate_pass,19,-25.157232704402514,0.9166666666666666,2026-11-25,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-22,16482,70,Petaling Jaya,discount,persistence_gate_pass,20,-20.10309278350515,0.9090909090909091,2026-11-25,2,2,1,0.5,0,observed_gap_not_persistent
+2026-11-22,21245,47,Petaling,discount,persistence_gate_pass,21,-19.658119658119656,0.8333333333333334,2026-11-25,3,3,3,1.0,0,observed_gap_persists
+2026-11-22,21336,1436,Petaling,premium,persistence_gate_pass,22,10.072689511941848,0.7692307692307693,2026-11-25,3,3,3,1.0,0,observed_gap_persists
+2026-11-22,21303,1436,Petaling,premium,persistence_gate_pass,23,30.84112149532709,0.75,2026-11-25,2,2,2,1.0,0,observed_gap_persists
+2026-11-22,21284,70,Petaling Jaya,discount,persistence_gate_pass,24,-11.17318435754189,0.7142857142857143,2026-11-25,3,3,1,0.3333333333333333,0,observed_gap_not_persistent
+2026-11-22,10203,2045,Petaling,discount,persistence_gate_fail,,-16.47782453868566,0.6666666666666666,2026-11-25,3,3,1,0.3333333333333333,0,observed_gap_not_persistent
+2026-11-22,183,1436,Petaling Jaya,discount,persistence_gate_fail,,-28.20359281437125,0.6363636363636364,2026-11-25,3,3,3,1.0,0,observed_gap_persists
+2026-11-22,21336,47,Petaling,premium,persistence_gate_fail,,40.91178211959739,0.6153846153846154,2026-11-25,3,3,3,1.0,0,observed_gap_persists
+2026-11-22,16482,1436,Petaling Jaya,premium,persistence_gate_fail,,17.4496644295302,0.6153846153846154,2026-11-25,3,3,3,1.0,0,observed_gap_persists
+2026-11-22,21336,2045,Petaling,premium,persistence_gate_fail,,14.019361778415202,0.6153846153846154,2026-11-25,3,3,1,0.3333333333333333,0,observed_gap_not_persistent
+2026-11-22,3336,47,Petaling,premium,persistence_gate_fail,,30.13617525162818,0.5384615384615384,2026-11-25,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-22,21245,70,Petaling,discount,persistence_gate_fail,,-11.17318435754189,0.46153846153846156,2026-11-25,3,2,2,1.0,0,insufficient_future_evidence
+2026-11-22,21303,70,Petaling,premium,persistence_gate_fail,,17.75147928994083,0.4166666666666667,2026-11-25,3,2,2,1.0,0,insufficient_future_evidence
+2026-11-22,21303,2045,Petaling,premium,persistence_gate_fail,,14.019361778415202,0.4,2026-11-25,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-22,21301,2045,Petaling,premium,persistence_gate_fail,,21.19039082108281,0.3333333333333333,2026-11-25,3,3,0,0.0,0,observed_gap_not_persistent
+2026-11-22,16482,47,Petaling Jaya,premium,persistence_gate_fail,,13.73976342129208,0.25,2026-11-25,2,2,0,0.0,0,observed_gap_not_persistent
+2026-11-22,21284,47,Petaling Jaya,discount,persistence_gate_fail,,-22.236784622105723,0.23076923076923078,2026-11-25,2,2,0,0.0,0,observed_gap_not_persistent
+2026-11-22,21245,1564,Petaling,discount,persistence_gate_fail,,-10.955414012738848,0.23076923076923078,2026-11-25,3,3,3,1.0,0,observed_gap_persists
+2026-11-22,18116,47,Petaling Jaya,premium,persistence_gate_fail,,19.658119658119656,0.07692307692307693,2026-11-25,2,2,0,0.0,0,observed_gap_not_persistent
+2026-11-22,16482,1564,Petaling Jaya,discount,persistence_gate_fail,,-10.38461538461538,0.07692307692307693,2026-11-25,3,3,0,0.0,0,observed_gap_not_persistent
+2026-11-23,20902,1131,Petaling Jaya,premium,persistence_gate_pass,1,36.956521739130444,1.0,2026-11-26,3,3,3,1.0,0,observed_gap_persists
+2026-11-23,21303,1564,Petaling,premium,persistence_gate_pass,2,35.09127789046654,1.0,2026-11-26,3,3,3,1.0,0,observed_gap_persists
+2026-11-23,21174,2045,Petaling Jaya,discount,persistence_gate_pass,3,-33.95597064709806,1.0,2026-11-26,3,3,3,1.0,0,observed_gap_persists
+2026-11-23,10203,47,Petaling,discount,persistence_gate_pass,4,-30.18785495849716,1.0,2026-11-26,3,3,3,1.0,0,observed_gap_persists
+2026-11-23,183,1564,Petaling Jaya,discount,persistence_gate_pass,5,-28.673469387755105,1.0,2026-11-26,3,3,3,1.0,0,observed_gap_persists
+2026-11-23,10203,1131,Petaling,discount,persistence_gate_pass,6,-28.112449799196792,1.0,2026-11-26,0,0,0,,0,insufficient_future_evidence
+2026-11-23,21245,1131,Petaling,discount,persistence_gate_pass,7,-28.112449799196792,1.0,2026-11-26,3,3,3,1.0,0,observed_gap_persists
+2026-11-23,21284,1564,Petaling Jaya,premium,persistence_gate_pass,8,28.07692307692308,1.0,2026-11-26,3,3,3,1.0,0,observed_gap_persists
+2026-11-23,21174,70,Petaling Jaya,discount,persistence_gate_pass,9,-23.711340206185557,1.0,2026-11-26,3,3,3,1.0,0,observed_gap_persists
+2026-11-23,3336,70,Petaling,premium,persistence_gate_pass,10,23.66863905325444,1.0,2026-11-26,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-23,20902,1436,Petaling Jaya,premium,persistence_gate_pass,11,23.376623376623385,1.0,2026-11-26,3,3,3,1.0,0,observed_gap_persists
+2026-11-23,183,70,Petaling Jaya,premium,persistence_gate_pass,12,23.303834808259584,1.0,2026-11-26,3,3,3,1.0,0,observed_gap_persists
+2026-11-23,21174,1436,Petaling Jaya,discount,persistence_gate_pass,13,-19.1860465116279,1.0,2026-11-26,3,3,3,1.0,0,observed_gap_persists
+2026-11-23,21245,2045,Petaling,discount,persistence_gate_pass,14,-17.98507462686567,1.0,2026-11-26,3,3,3,1.0,0,observed_gap_persists
+2026-11-23,10203,70,Petaling,discount,persistence_gate_pass,15,-16.75977653631284,1.0,2026-11-26,2,2,2,1.0,0,observed_gap_persists
+2026-11-23,3336,1564,Petaling,discount,persistence_gate_pass,16,-10.955414012738848,1.0,2026-11-26,3,3,3,1.0,0,observed_gap_persists
+2026-11-23,16482,1564,Petaling Jaya,premium,persistence_gate_pass,17,25.641025641025653,0.9285714285714286,2026-11-26,3,3,3,1.0,0,observed_gap_persists
+2026-11-23,21174,1564,Petaling Jaya,discount,persistence_gate_pass,18,-23.469387755102044,0.9285714285714286,2026-11-26,3,3,3,1.0,0,observed_gap_persists
+2026-11-23,18116,1564,Petaling Jaya,discount,persistence_gate_pass,19,-20.40816326530613,0.9285714285714286,2026-11-26,3,3,3,1.0,0,observed_gap_persists
+2026-11-23,21303,1111,Petaling,premium,persistence_gate_pass,20,12.845138055222076,0.9285714285714286,2026-11-26,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-23,16482,2045,Petaling Jaya,discount,persistence_gate_pass,21,-27.284856571047364,0.9230769230769231,2026-11-26,3,3,1,0.3333333333333333,0,observed_gap_not_persistent
+2026-11-23,16482,70,Petaling Jaya,discount,persistence_gate_pass,22,-20.10309278350515,0.9090909090909091,2026-11-26,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-23,21245,47,Petaling,discount,persistence_gate_pass,23,-30.18785495849716,0.8461538461538461,2026-11-26,3,3,3,1.0,0,observed_gap_persists
+2026-11-23,21336,1436,Petaling,premium,persistence_gate_pass,24,16.995500173070255,0.7857142857142857,2026-11-26,3,3,3,1.0,0,observed_gap_persists
+2026-11-23,21303,1436,Petaling,premium,persistence_gate_pass,25,30.84112149532709,0.7777777777777778,2026-11-26,2,2,2,1.0,0,observed_gap_persists
+2026-11-23,21284,70,Petaling Jaya,discount,persistence_gate_pass,26,-17.525773195876283,0.75,2026-11-26,2,2,0,0.0,0,observed_gap_not_persistent
+2026-11-23,183,1436,Petaling Jaya,discount,persistence_gate_fail,,-30.2906976744186,0.6666666666666666,2026-11-26,3,3,3,1.0,1,future_extreme_requires_verification
+2026-11-23,21336,47,Petaling,premium,persistence_gate_fail,,25.395152792413064,0.6428571428571429,2026-11-26,3,3,3,1.0,0,observed_gap_persists
+2026-11-23,16482,1436,Petaling Jaya,premium,persistence_gate_fail,,13.636363636363647,0.6428571428571429,2026-11-26,3,3,3,1.0,0,observed_gap_persists
+2026-11-23,3336,47,Petaling,premium,persistence_gate_fail,,10.507792860734037,0.5714285714285714,2026-11-26,3,3,1,0.3333333333333333,0,observed_gap_not_persistent
+2026-11-23,21303,2045,Petaling,premium,persistence_gate_fail,,25.1968503937008,0.45454545454545453,2026-11-26,3,3,1,0.3333333333333333,0,observed_gap_not_persistent
+2026-11-23,3336,2045,Petaling,premium,persistence_gate_fail,,18.031496062992133,0.42857142857142855,2026-11-26,3,3,3,1.0,0,observed_gap_persists
+2026-11-23,21245,1436,Petaling,discount,persistence_gate_fail,,-10.6070287539936,0.35714285714285715,2026-11-26,3,3,3,1.0,0,observed_gap_persists
+2026-11-23,21284,47,Petaling Jaya,premium,persistence_gate_fail,,18.34823329076202,0.2857142857142857,2026-11-26,2,2,0,0.0,0,observed_gap_not_persistent
+2026-11-23,21245,1564,Petaling,discount,persistence_gate_fail,,-10.955414012738848,0.2857142857142857,2026-11-26,3,3,3,1.0,0,observed_gap_persists
+2026-11-23,10203,1436,Petaling,discount,persistence_gate_fail,,-11.182108626198072,0.23076923076923078,2026-11-26,3,3,3,1.0,0,observed_gap_persists
+2026-11-23,18116,2045,Petaling Jaya,premium,persistence_gate_fail,,14.388489208633093,0.15384615384615385,2026-11-26,3,3,0,0.0,0,observed_gap_not_persistent
+2026-11-23,183,47,Petaling Jaya,discount,persistence_gate_fail,,-16.742424242424235,0.08333333333333333,2026-11-26,3,3,0,0.0,0,observed_gap_not_persistent
+2026-11-23,18116,47,Petaling Jaya,premium,persistence_gate_fail,,19.658119658119656,0.07692307692307693,2026-11-26,3,3,0,0.0,0,observed_gap_not_persistent
+2026-11-23,3336,1111,Petaling,discount,persistence_gate_fail,,-10.818146568437374,0.07142857142857142,2026-11-26,3,3,1,0.3333333333333333,0,observed_gap_not_persistent
+2026-11-24,21174,2045,Petaling Jaya,discount,persistence_gate_pass,1,-37.735849056603776,1.0,2026-11-27,3,3,3,1.0,0,observed_gap_persists
+2026-11-24,21303,1564,Petaling,premium,persistence_gate_pass,2,35.09127789046654,1.0,2026-11-27,3,3,3,1.0,0,observed_gap_persists
+2026-11-24,10203,47,Petaling,discount,persistence_gate_pass,3,-30.18785495849716,1.0,2026-11-27,3,3,3,1.0,0,observed_gap_persists
+2026-11-24,183,1564,Petaling Jaya,discount,persistence_gate_pass,4,-28.673469387755105,1.0,2026-11-27,3,3,3,1.0,0,observed_gap_persists
+2026-11-24,10203,1131,Petaling,discount,persistence_gate_pass,5,-28.112449799196792,1.0,2026-11-27,0,0,0,,0,insufficient_future_evidence
+2026-11-24,21245,1131,Petaling,discount,persistence_gate_pass,6,-28.112449799196792,1.0,2026-11-27,3,3,3,1.0,0,observed_gap_persists
+2026-11-24,21284,1564,Petaling Jaya,premium,persistence_gate_pass,7,28.07692307692308,1.0,2026-11-27,3,3,3,1.0,0,observed_gap_persists
+2026-11-24,20902,1131,Petaling Jaya,premium,persistence_gate_pass,8,26.506024096385527,1.0,2026-11-27,3,3,3,1.0,0,observed_gap_persists
+2026-11-24,21174,70,Petaling Jaya,discount,persistence_gate_pass,9,-25.628140703517577,1.0,2026-11-27,3,3,3,1.0,0,observed_gap_persists
+2026-11-24,20902,1436,Petaling Jaya,premium,persistence_gate_pass,10,23.376623376623385,1.0,2026-11-27,3,3,3,1.0,0,observed_gap_persists
+2026-11-24,21174,1436,Petaling Jaya,discount,persistence_gate_pass,11,-19.1860465116279,1.0,2026-11-27,3,3,3,1.0,0,observed_gap_persists
+2026-11-24,21245,2045,Petaling,discount,persistence_gate_pass,12,-18.65671641791045,1.0,2026-11-27,3,3,3,1.0,0,observed_gap_persists
+2026-11-24,10203,70,Petaling,discount,persistence_gate_pass,13,-16.75977653631284,1.0,2026-11-27,3,3,3,1.0,0,observed_gap_persists
+2026-11-24,3336,1564,Petaling,discount,persistence_gate_pass,14,-10.955414012738848,1.0,2026-11-27,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-24,183,70,Petaling Jaya,premium,persistence_gate_pass,15,10.582010582010582,1.0,2026-11-27,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-24,16482,1564,Petaling Jaya,premium,persistence_gate_pass,16,25.641025641025653,0.9285714285714286,2026-11-27,3,3,3,1.0,0,observed_gap_persists
+2026-11-24,21174,1564,Petaling Jaya,discount,persistence_gate_pass,17,-23.469387755102044,0.9285714285714286,2026-11-27,3,3,3,1.0,0,observed_gap_persists
+2026-11-24,18116,1564,Petaling Jaya,discount,persistence_gate_pass,18,-20.40816326530613,0.9285714285714286,2026-11-27,3,3,3,1.0,0,observed_gap_persists
+2026-11-24,21303,1111,Petaling,premium,persistence_gate_pass,19,12.845138055222076,0.9285714285714286,2026-11-27,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-24,16482,2045,Petaling Jaya,discount,persistence_gate_pass,20,-25.157232704402514,0.9230769230769231,2026-11-27,3,3,0,0.0,0,observed_gap_not_persistent
+2026-11-24,16482,70,Petaling Jaya,discount,persistence_gate_pass,21,-22.11055276381909,0.9090909090909091,2026-11-27,3,3,1,0.3333333333333333,0,observed_gap_not_persistent
+2026-11-24,21245,47,Petaling,discount,persistence_gate_pass,22,-30.18785495849716,0.8461538461538461,2026-11-27,3,3,3,1.0,0,observed_gap_persists
+2026-11-24,21336,1436,Petaling,premium,persistence_gate_pass,23,16.995500173070255,0.7857142857142857,2026-11-27,3,3,3,1.0,0,observed_gap_persists
+2026-11-24,21303,1436,Petaling,premium,persistence_gate_pass,24,30.84112149532709,0.7777777777777778,2026-11-27,2,2,2,1.0,0,observed_gap_persists
+2026-11-24,183,1436,Petaling Jaya,discount,persistence_gate_pass,25,-30.2906976744186,0.75,2026-11-27,3,3,3,1.0,1,future_extreme_requires_verification
+2026-11-24,16482,1436,Petaling Jaya,premium,persistence_gate_pass,26,13.636363636363647,0.7142857142857143,2026-11-27,3,3,3,1.0,0,observed_gap_persists
+2026-11-24,21336,47,Petaling,premium,persistence_gate_fail,,25.395152792413064,0.6428571428571429,2026-11-27,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-24,3336,47,Petaling,premium,persistence_gate_fail,,10.507792860734037,0.6428571428571429,2026-11-27,3,3,1,0.3333333333333333,0,observed_gap_not_persistent
+2026-11-24,21301,1436,Petaling,premium,persistence_gate_fail,,37.7639321564555,0.5454545454545454,2026-11-27,3,3,3,1.0,2,future_extreme_requires_verification
+2026-11-24,21303,2045,Petaling,premium,persistence_gate_fail,,25.1968503937008,0.5454545454545454,2026-11-27,3,3,1,0.3333333333333333,0,observed_gap_not_persistent
+2026-11-24,21245,70,Petaling,discount,persistence_gate_fail,,-23.92344497607655,0.46153846153846156,2026-11-27,3,3,3,1.0,0,observed_gap_persists
+2026-11-24,3336,2045,Petaling,premium,persistence_gate_fail,,18.031496062992133,0.42857142857142855,2026-11-27,3,3,3,1.0,0,observed_gap_persists
+2026-11-24,21303,70,Petaling,premium,persistence_gate_fail,,15.075376884422111,0.4166666666666667,2026-11-27,3,3,3,1.0,0,observed_gap_persists
+2026-11-24,21245,1436,Petaling,discount,persistence_gate_fail,,-12.012578616352192,0.35714285714285715,2026-11-27,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-24,21245,1564,Petaling,discount,persistence_gate_fail,,-10.955414012738848,0.35714285714285715,2026-11-27,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-24,21284,47,Petaling Jaya,premium,persistence_gate_fail,,18.34823329076202,0.3076923076923077,2026-11-27,3,3,1,0.3333333333333333,0,observed_gap_not_persistent
+2026-11-24,10203,1436,Petaling,discount,persistence_gate_fail,,-12.578616352201248,0.2857142857142857,2026-11-27,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-24,3336,1111,Petaling,discount,persistence_gate_fail,,-10.818146568437374,0.14285714285714285,2026-11-27,3,3,0,0.0,0,observed_gap_not_persistent
+2026-11-24,16482,1111,Petaling Jaya,premium,persistence_gate_fail,,11.206896551724142,0.07142857142857142,2026-11-27,3,3,0,0.0,0,observed_gap_not_persistent
+2026-11-25,21174,2045,Petaling Jaya,discount,persistence_gate_pass,1,-35.90158627387504,1.0,2026-11-28,3,3,3,1.0,0,observed_gap_persists
+2026-11-25,21301,1564,Petaling,premium,persistence_gate_pass,2,35.09127789046654,1.0,2026-11-28,3,3,3,1.0,1,future_extreme_requires_verification
+2026-11-25,21303,1564,Petaling,premium,persistence_gate_pass,3,35.09127789046654,1.0,2026-11-28,3,3,3,1.0,0,observed_gap_persists
+2026-11-25,10203,70,Petaling,discount,persistence_gate_pass,4,-33.8235294117647,1.0,2026-11-28,3,3,3,1.0,0,observed_gap_persists
+2026-11-25,183,1564,Petaling Jaya,discount,persistence_gate_pass,5,-28.673469387755105,1.0,2026-11-28,3,3,3,1.0,0,observed_gap_persists
+2026-11-25,21245,1131,Petaling,discount,persistence_gate_pass,6,-28.112449799196792,1.0,2026-11-28,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-25,21284,1564,Petaling Jaya,premium,persistence_gate_pass,7,28.07692307692308,1.0,2026-11-28,3,3,3,1.0,0,observed_gap_persists
+2026-11-25,20902,1131,Petaling Jaya,premium,persistence_gate_pass,8,26.506024096385527,1.0,2026-11-28,3,3,3,1.0,0,observed_gap_persists
+2026-11-25,21174,70,Petaling Jaya,discount,persistence_gate_pass,9,-25.628140703517577,1.0,2026-11-28,3,3,3,1.0,0,observed_gap_persists
+2026-11-25,20902,1436,Petaling Jaya,premium,persistence_gate_pass,10,23.376623376623385,1.0,2026-11-28,3,3,3,1.0,0,observed_gap_persists
+2026-11-25,21174,1436,Petaling Jaya,discount,persistence_gate_pass,11,-22.34636871508379,1.0,2026-11-28,3,3,3,1.0,0,observed_gap_persists
+2026-11-25,21245,2045,Petaling,discount,persistence_gate_pass,12,-21.83578343492291,1.0,2026-11-28,3,3,3,1.0,0,observed_gap_persists
+2026-11-25,10203,47,Petaling,discount,persistence_gate_pass,13,-21.45041502839668,1.0,2026-11-28,3,3,3,1.0,0,observed_gap_persists
+2026-11-25,21303,1111,Petaling,premium,persistence_gate_pass,14,21.03004291845493,1.0,2026-11-28,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-25,3336,1564,Petaling,discount,persistence_gate_pass,15,-10.955414012738848,1.0,2026-11-28,3,3,1,0.3333333333333333,0,observed_gap_not_persistent
+2026-11-25,183,70,Petaling Jaya,premium,persistence_gate_pass,16,10.582010582010582,1.0,2026-11-28,3,3,1,0.3333333333333333,0,observed_gap_not_persistent
+2026-11-25,16482,1564,Petaling Jaya,premium,persistence_gate_pass,17,25.641025641025653,0.9285714285714286,2026-11-28,3,3,3,1.0,0,observed_gap_persists
+2026-11-25,21174,1564,Petaling Jaya,discount,persistence_gate_pass,18,-23.469387755102044,0.9285714285714286,2026-11-28,3,3,3,1.0,0,observed_gap_persists
+2026-11-25,18116,1564,Petaling Jaya,discount,persistence_gate_pass,19,-20.40816326530613,0.9285714285714286,2026-11-28,3,3,3,1.0,0,observed_gap_persists
+2026-11-25,3336,70,Petaling,premium,persistence_gate_pass,20,16.75977653631285,0.9230769230769231,2026-11-28,3,3,3,1.0,0,observed_gap_persists
+2026-11-25,21245,47,Petaling,discount,persistence_gate_pass,21,-30.18785495849716,0.8461538461538461,2026-11-28,3,3,3,1.0,0,observed_gap_persists
+2026-11-25,16482,1436,Petaling Jaya,premium,persistence_gate_pass,22,22.72727272727273,0.7857142857142857,2026-11-28,3,3,3,1.0,0,observed_gap_persists
+2026-11-25,21336,1436,Petaling,premium,persistence_gate_pass,23,16.995500173070255,0.7857142857142857,2026-11-28,3,3,3,1.0,0,observed_gap_persists
+2026-11-25,21303,1436,Petaling,premium,persistence_gate_pass,24,30.84112149532709,0.7777777777777778,2026-11-28,2,2,2,1.0,0,observed_gap_persists
+2026-11-25,183,1436,Petaling Jaya,discount,persistence_gate_pass,25,-33.01675977653631,0.75,2026-11-28,3,3,3,1.0,1,future_extreme_requires_verification
+2026-11-25,10203,2045,Petaling,discount,persistence_gate_fail,,-14.664754392255288,0.6923076923076923,2026-11-28,3,3,3,1.0,0,observed_gap_persists
+2026-11-25,21336,2045,Petaling,premium,persistence_gate_fail,,28.225806451612904,0.6428571428571429,2026-11-28,3,3,3,1.0,0,observed_gap_persists
+2026-11-25,21336,47,Petaling,premium,persistence_gate_fail,,19.11911911911912,0.6428571428571429,2026-11-28,3,3,1,0.3333333333333333,0,observed_gap_not_persistent
+2026-11-25,21301,1436,Petaling,premium,persistence_gate_fail,,37.7639321564555,0.6363636363636364,2026-11-28,3,3,2,0.6666666666666666,2,future_extreme_requires_verification
+2026-11-25,21245,70,Petaling,discount,persistence_gate_fail,,-22.058823529411757,0.46153846153846156,2026-11-28,3,3,3,1.0,0,observed_gap_persists
+2026-11-25,3336,2045,Petaling,premium,persistence_gate_fail,,20.887096774193548,0.42857142857142855,2026-11-28,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-25,21245,1436,Petaling,discount,persistence_gate_fail,,-12.012578616352192,0.42857142857142855,2026-11-28,3,3,1,0.3333333333333333,0,observed_gap_not_persistent
+2026-11-25,21245,1564,Petaling,discount,persistence_gate_fail,,-10.955414012738848,0.42857142857142855,2026-11-28,3,3,1,0.3333333333333333,0,observed_gap_not_persistent
+2026-11-25,21303,70,Petaling,premium,persistence_gate_fail,,27.93296089385475,0.4166666666666667,2026-11-28,2,2,2,1.0,0,observed_gap_persists
+2026-11-25,10203,1436,Petaling,discount,persistence_gate_fail,,-12.578616352201248,0.35714285714285715,2026-11-28,3,3,1,0.3333333333333333,0,observed_gap_not_persistent
+2026-11-25,21301,2045,Petaling,discount,persistence_gate_fail,,-11.491260691706954,0.07692307692307693,2026-11-28,3,3,0,0.0,0,observed_gap_not_persistent
+2026-11-25,10203,1111,Petaling,discount,persistence_gate_fail,,-10.61910619106191,0.07142857142857142,2026-11-28,3,3,2,0.6666666666666666,0,observed_gap_not_persistent
+2026-11-26,183,1564,Petaling Jaya,discount,persistence_gate_pass,1,-38.87755102040817,1.0,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,20902,1131,Petaling Jaya,premium,persistence_gate_pass,2,36.956521739130444,1.0,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,10203,70,Petaling,discount,persistence_gate_pass,3,-35.4066985645933,1.0,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,21301,1564,Petaling,premium,persistence_gate_pass,4,35.09127789046654,1.0,2026-11-29,2,2,2,1.0,1,right_censored
+2026-11-26,21303,1564,Petaling,premium,persistence_gate_pass,5,35.09127789046654,1.0,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,21174,2045,Petaling Jaya,discount,persistence_gate_pass,6,-31.72413793103448,1.0,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,21174,70,Petaling Jaya,discount,persistence_gate_pass,7,-29.186602870813388,1.0,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,21245,2045,Petaling,discount,persistence_gate_pass,8,-28.26587693320171,1.0,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,21245,1131,Petaling,discount,persistence_gate_pass,9,-28.112449799196792,1.0,2026-11-29,2,2,1,0.5,0,right_censored
+2026-11-26,21284,1564,Petaling Jaya,premium,persistence_gate_pass,10,28.07692307692308,1.0,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,21174,1436,Petaling Jaya,discount,persistence_gate_pass,11,-26.64907651715039,1.0,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,10203,47,Petaling,discount,persistence_gate_pass,12,-21.45041502839668,1.0,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,21301,1111,Petaling,premium,persistence_gate_pass,13,21.03004291845493,1.0,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,20902,1436,Petaling Jaya,premium,persistence_gate_pass,14,15.853658536585375,1.0,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,183,70,Petaling Jaya,premium,persistence_gate_pass,15,12.972972972972965,1.0,2026-11-29,2,2,0,0.0,0,right_censored
+2026-11-26,3336,1564,Petaling,discount,persistence_gate_pass,16,-10.955414012738848,1.0,2026-11-29,2,2,0,0.0,0,right_censored
+2026-11-26,16482,1564,Petaling Jaya,premium,persistence_gate_pass,17,25.641025641025653,0.9285714285714286,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,21174,1564,Petaling Jaya,discount,persistence_gate_pass,18,-23.469387755102044,0.9285714285714286,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,18116,1564,Petaling Jaya,discount,persistence_gate_pass,19,-20.40816326530613,0.9285714285714286,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,3336,70,Petaling,premium,persistence_gate_pass,20,31.446540880503132,0.9230769230769231,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,21303,1436,Petaling,premium,persistence_gate_pass,21,35.096497498213,0.8888888888888888,2026-11-29,1,1,1,1.0,0,right_censored
+2026-11-26,16482,1436,Petaling Jaya,premium,persistence_gate_pass,22,14.893617021276594,0.8571428571428571,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,21245,47,Petaling,discount,persistence_gate_pass,23,-30.18785495849716,0.8461538461538461,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,16482,70,Petaling Jaya,discount,persistence_gate_pass,24,-11.48325358851674,0.8181818181818182,2026-11-29,2,2,0,0.0,0,right_censored
+2026-11-26,21336,1436,Petaling,premium,persistence_gate_pass,25,49.39242315939956,0.7857142857142857,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,10203,2045,Petaling,discount,persistence_gate_pass,26,-27.673576834485026,0.7692307692307693,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,21336,2045,Petaling,premium,persistence_gate_pass,27,22.401847575057737,0.7142857142857143,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,21336,47,Petaling,premium,persistence_gate_fail,,19.11911911911912,0.6428571428571429,2026-11-29,2,2,0,0.0,0,right_censored
+2026-11-26,183,1131,Petaling Jaya,discount,persistence_gate_fail,,-20.08032128514057,0.5714285714285714,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,21245,1564,Petaling,discount,persistence_gate_fail,,-10.955414012738848,0.5,2026-11-29,2,2,0,0.0,0,right_censored
+2026-11-26,21245,70,Petaling,discount,persistence_gate_fail,,-23.92344497607655,0.46153846153846156,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,10203,1436,Petaling,discount,persistence_gate_fail,,-33.49282296650717,0.42857142857142855,2026-11-29,2,2,0,0.0,0,right_censored
+2026-11-26,21245,1436,Petaling,discount,persistence_gate_fail,,-33.062200956937794,0.42857142857142855,2026-11-29,2,2,0,0.0,0,right_censored
+2026-11-26,3336,2045,Petaling,premium,persistence_gate_fail,,13.603637741568775,0.42857142857142855,2026-11-29,2,2,1,0.5,0,right_censored
+2026-11-26,21303,70,Petaling,premium,persistence_gate_fail,,44.02515723270439,0.4166666666666667,2026-11-29,1,1,1,1.0,0,right_censored
+2026-11-26,21301,2045,Petaling,premium,persistence_gate_fail,,30.10007698229406,0.35714285714285715,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,21301,70,Petaling,premium,persistence_gate_fail,,18.867924528301877,0.16666666666666666,2026-11-29,1,1,0,0.0,0,right_censored
+2026-11-26,18116,1436,Petaling Jaya,premium,persistence_gate_fail,,27.439024390243905,0.14285714285714285,2026-11-29,2,2,0,0.0,0,right_censored
+2026-11-26,10203,1111,Petaling,discount,persistence_gate_fail,,-10.453891969603609,0.14285714285714285,2026-11-29,2,2,1,0.5,0,right_censored
+2026-11-26,183,2045,Petaling Jaya,premium,persistence_gate_fail,,25.96638655462185,0.07692307692307693,2026-11-29,0,0,0,,0,right_censored
+2026-11-26,16482,2045,Petaling Jaya,premium,persistence_gate_fail,,21.848739495798313,0.07692307692307693,2026-11-29,2,2,2,1.0,0,right_censored
+2026-11-26,21284,2045,Petaling Jaya,discount,persistence_gate_fail,,-17.931034482758616,0.07692307692307693,2026-11-29,2,2,1,0.5,0,right_censored
+2026-11-26,18116,2045,Petaling Jaya,discount,persistence_gate_fail,,-17.931034482758616,0.07142857142857142,2026-11-29,2,2,1,0.5,0,right_censored
+2026-11-27,21245,2045,Petaling,discount,persistence_gate_pass,1,-45.03075428941405,1.0,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,21301,1564,Petaling,premium,persistence_gate_pass,2,42.918454935622314,1.0,2026-11-30,1,1,1,1.0,1,right_censored
+2026-11-27,21303,1564,Petaling,premium,persistence_gate_pass,3,42.918454935622314,1.0,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,21174,2045,Petaling Jaya,discount,persistence_gate_pass,4,-39.634146341463406,1.0,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,20902,1131,Petaling Jaya,premium,persistence_gate_pass,5,36.956521739130444,1.0,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,21303,1436,Petaling,premium,persistence_gate_pass,6,35.53244890641806,1.0,2026-11-30,0,0,0,,0,right_censored
+2026-11-27,10203,70,Petaling,discount,persistence_gate_pass,7,-30.501930501930495,1.0,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,21174,70,Petaling Jaya,discount,persistence_gate_pass,8,-29.186602870813388,1.0,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,183,1564,Petaling Jaya,discount,persistence_gate_pass,9,-28.673469387755105,1.0,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,21245,1131,Petaling,discount,persistence_gate_pass,10,-28.112449799196792,1.0,2026-11-30,1,1,0,0.0,0,right_censored
+2026-11-27,21284,1564,Petaling Jaya,premium,persistence_gate_pass,11,28.07692307692308,1.0,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,20902,1436,Petaling Jaya,premium,persistence_gate_pass,12,23.376623376623385,1.0,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,21174,1436,Petaling Jaya,discount,persistence_gate_pass,13,-22.34636871508379,1.0,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,21301,1111,Petaling,premium,persistence_gate_pass,14,21.03004291845493,1.0,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,10203,47,Petaling,discount,persistence_gate_pass,15,-20.02002002002002,1.0,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,16482,1564,Petaling Jaya,premium,persistence_gate_pass,16,25.641025641025653,0.9285714285714286,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,21174,1564,Petaling Jaya,discount,persistence_gate_pass,17,-23.469387755102044,0.9285714285714286,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,21303,1111,Petaling,premium,persistence_gate_pass,18,21.03004291845493,0.9285714285714286,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,18116,1564,Petaling Jaya,discount,persistence_gate_pass,19,-20.40816326530613,0.9285714285714286,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,3336,70,Petaling,premium,persistence_gate_pass,20,19.942611190817775,0.9230769230769231,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,21245,47,Petaling,discount,persistence_gate_pass,21,-15.015015015015015,0.9230769230769231,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,16482,1436,Petaling Jaya,premium,persistence_gate_pass,22,22.72727272727273,0.8571428571428571,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,21336,1436,Petaling,premium,persistence_gate_pass,23,14.019361778415202,0.7857142857142857,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,10203,2045,Petaling,discount,persistence_gate_pass,24,-28.84428617675623,0.7692307692307693,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,21336,70,Petaling,premium,persistence_gate_pass,25,14.20373027259683,0.75,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,21336,2045,Petaling,premium,persistence_gate_pass,26,22.401847575057737,0.7142857142857143,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,3336,47,Petaling,premium,persistence_gate_fail,,25.74370709382151,0.6428571428571429,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,183,1131,Petaling Jaya,discount,persistence_gate_fail,,-20.08032128514057,0.5714285714285714,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,3336,2045,Petaling,premium,persistence_gate_fail,,11.491260691706954,0.5,2026-11-30,1,1,0,0.0,0,right_censored
+2026-11-27,21245,70,Petaling,discount,persistence_gate_fail,,-18.146718146718133,0.46153846153846156,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,21303,2045,Petaling,premium,persistence_gate_fail,,22.401847575057737,0.45454545454545453,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,21301,2045,Petaling,premium,persistence_gate_fail,,30.10007698229406,0.42857142857142855,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,21303,70,Petaling,premium,persistence_gate_fail,,27.93296089385475,0.4166666666666667,2026-11-30,0,0,0,,0,right_censored
+2026-11-27,21284,47,Petaling Jaya,premium,persistence_gate_fail,,19.11911911911912,0.38461538461538464,2026-11-30,1,1,0,0.0,0,right_censored
+2026-11-27,21336,1131,Petaling,premium,persistence_gate_fail,,25.12562814070353,0.35714285714285715,2026-11-30,1,1,0,0.0,0,right_censored
+2026-11-27,3336,1131,Petaling,discount,persistence_gate_fail,,-20.08032128514057,0.35714285714285715,2026-11-30,1,1,0,0.0,0,right_censored
+2026-11-27,18116,47,Petaling Jaya,discount,persistence_gate_fail,,-21.45041502839668,0.3076923076923077,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,10203,1111,Petaling,discount,persistence_gate_fail,,-10.61910619106191,0.21428571428571427,2026-11-30,1,1,0,0.0,0,right_censored
+2026-11-27,16482,2045,Petaling Jaya,premium,persistence_gate_fail,,46.51162790697673,0.15384615384615385,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,18116,2045,Petaling Jaya,discount,persistence_gate_fail,,-27.439024390243894,0.14285714285714285,2026-11-30,1,1,0,0.0,0,right_censored
+2026-11-27,183,2045,Petaling Jaya,premium,persistence_gate_fail,,25.96638655462185,0.08333333333333333,2026-11-30,0,0,0,,0,right_censored
+2026-11-27,3336,1436,Petaling,discount,persistence_gate_fail,,-23.05118768819003,0.08333333333333333,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,21301,70,Petaling,discount,persistence_gate_fail,,-16.20111731843575,0.08333333333333333,2026-11-30,0,0,0,,0,right_censored
+2026-11-27,10203,1564,Petaling,discount,persistence_gate_fail,,-18.99932386747802,0.07142857142857142,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-27,21336,1564,Petaling,premium,persistence_gate_fail,,11.58798283261802,0.07142857142857142,2026-11-30,1,1,1,1.0,0,right_censored
+2026-11-28,21245,2045,Petaling,discount,persistence_gate_pass,1,-45.90633959859828,1.0,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,21174,2045,Petaling Jaya,discount,persistence_gate_pass,2,-44.69273743016759,1.0,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,21303,1564,Petaling,premium,persistence_gate_pass,3,42.918454935622314,1.0,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,20902,1131,Petaling Jaya,premium,persistence_gate_pass,4,36.956521739130444,1.0,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,21303,1436,Petaling,premium,persistence_gate_pass,5,35.53244890641806,1.0,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,10203,70,Petaling,discount,persistence_gate_pass,6,-32.1608040201005,1.0,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,21174,70,Petaling Jaya,discount,persistence_gate_pass,7,-29.186602870813388,1.0,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,183,1564,Petaling Jaya,discount,persistence_gate_pass,8,-28.673469387755105,1.0,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,21284,1564,Petaling Jaya,premium,persistence_gate_pass,9,28.07692307692308,1.0,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,20902,1436,Petaling Jaya,premium,persistence_gate_pass,10,23.376623376623385,1.0,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,21174,1436,Petaling Jaya,discount,persistence_gate_pass,11,-22.34636871508379,1.0,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,21301,1111,Petaling,premium,persistence_gate_pass,12,21.03004291845493,1.0,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,10203,47,Petaling,discount,persistence_gate_pass,13,-20.02002002002002,1.0,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,21245,47,Petaling,discount,persistence_gate_pass,14,-20.02002002002002,1.0,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,16482,1564,Petaling Jaya,premium,persistence_gate_pass,15,25.641025641025653,0.9285714285714286,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,21174,1564,Petaling Jaya,discount,persistence_gate_pass,16,-23.469387755102044,0.9285714285714286,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,21303,1111,Petaling,premium,persistence_gate_pass,17,21.03004291845493,0.9285714285714286,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,18116,1564,Petaling Jaya,discount,persistence_gate_pass,18,-20.40816326530613,0.9285714285714286,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,3336,70,Petaling,premium,persistence_gate_pass,19,38.30188679245281,0.9230769230769231,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,16482,1436,Petaling Jaya,premium,persistence_gate_pass,20,22.72727272727273,0.8571428571428571,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,21336,1436,Petaling,premium,persistence_gate_pass,21,21.582733812949627,0.7857142857142857,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,10203,2045,Petaling,discount,persistence_gate_pass,22,-29.97769990442816,0.7692307692307693,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,21336,70,Petaling,premium,persistence_gate_pass,23,25.157232704402503,0.75,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,21336,2045,Petaling,premium,persistence_gate_pass,24,30.10007698229406,0.7142857142857143,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,3336,47,Petaling,premium,persistence_gate_fail,,29.44640753828033,0.6428571428571429,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,183,1131,Petaling Jaya,discount,persistence_gate_fail,,-20.08032128514057,0.5714285714285714,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,21303,2045,Petaling,premium,persistence_gate_fail,,22.401847575057737,0.5454545454545454,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,21301,2045,Petaling,premium,persistence_gate_fail,,30.10007698229406,0.5,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,21245,70,Petaling,discount,persistence_gate_fail,,-20.100502512562805,0.46153846153846156,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,21303,70,Petaling,premium,persistence_gate_fail,,27.93296089385475,0.45454545454545453,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,16482,47,Petaling Jaya,premium,persistence_gate_fail,,13.73976342129208,0.36363636363636365,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,18116,47,Petaling Jaya,discount,persistence_gate_fail,,-24.45378151260504,0.3076923076923077,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,16482,2045,Petaling Jaya,premium,persistence_gate_fail,,22.72727272727273,0.23076923076923078,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,3336,1436,Petaling,discount,persistence_gate_fail,,-17.53316600932234,0.16666666666666666,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,21284,2045,Petaling Jaya,discount,persistence_gate_fail,,-22.34636871508379,0.15384615384615385,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,10203,1564,Petaling,discount,persistence_gate_fail,,-18.99932386747802,0.14285714285714285,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,21336,1564,Petaling,premium,persistence_gate_fail,,11.58798283261802,0.14285714285714285,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,183,2045,Petaling Jaya,premium,persistence_gate_fail,,25.96638655462185,0.09090909090909091,2026-12-01,0,0,0,,0,right_censored
+2026-11-28,21301,70,Petaling,discount,persistence_gate_fail,,-16.20111731843575,0.09090909090909091,2026-12-01,0,0,0,,0,right_censored

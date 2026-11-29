@@ -1,0 +1,17 @@
+# Pilot identity review and banner-exclusion feasibility
+
+## Decision
+Use the October 2026 snapshot in two source-labelled Selangor markets, supermarkets only. Do not merge the district labels. The identity output supports 17 outlet codes and 20,598 target observations. Prior outlet eligibility (19,383 rows with ≥3 other outlets) is an upper bound on what an external-banner comparison could support. The task now is to measure the loss of coverage before building price metrics.
+
+## Evidence and limitations
+`config/pilot_identity_review.json` records each source outlet name, address, code, evidence URL, review date, status, rationale and provisional banner ID. Supported evidence comes from operator locators, a mall tenant listing or a dated news report. Secondary evidence is weaker, and excluded from the supported scenario. Unresolved affiliations are null, not independent retailers. For example, the current Hero Section 13 address differs from the source address, while two separately coded Segi stores are listed under the Segi network. Econsave's branch name differs but lot/street match; the Jaya 33 mall tenant listing matches the historical source unit and retailer history. Jaya Shopping Centre is provisionally mapped to the same banner only in the expanded scenario. No inference of legal independence, common ultimate owner, or historical continuity is made. The source review date is not an effective-from date. No product equivalence certification: fresh food grade, origin, freshness, packaging and promotions can still differ. See https://data.gov.my/data-catalogue/lookup_item and https://data.gov.my/data-catalogue/pricecatcher for data definitions.
+
+## Method
+- Same day, exact item code, same recorded state/district and format. Exclude self and same-banner peers; exclude unknown target and peer affiliations. Count distinct outlets and distinct external banners separately.
+- Compare supported-only versus supported plus secondary evidence. Use all observations as denominator and separately show mapped-target denominator. Report ≥2, ≥3, ≥4 external banners, ≥3 external outlets, and ≥3 external banners with ≥5 external outlets.
+- Run on all pilot items, all 30 shortlisted and nine specified-category candidates (selection based on grade/count, origin or size band explicitly in metadata, not price gap or KVI claims). Report narrower scope by product/market. All 30 reviewed, not merged. These are heuristic screening choices, not verified equivalence.
+- Count repeated eligibility over ≥3 and ≥5 distinct observed days by outlet/item/market. Do not interpret as persistent premium or calendar coverage. Compare thresholds before committing to any minimum.
+- Future benchmark may use equal-weight median of banner-level median prices, preventing chains with many surveyed outlets from dominating. That is a candidate methodology, not implemented or validated by this module.
+
+## Acceptance
+Exact hash match to reviewed identity report and its upstream manifests; validate original metadata and complete review keys; rebuild valid rows using unchanged quality logic; reconcile pilot and outlet counts to prior evidence; pass hand-labelled fixture and deterministic independent direct peer-count sample for both scenarios. Do not proceed on failed checks. The authoring environment tested the pure Python fixture and syntax only; DuckDB integration runs locally. No price metrics, prioritisation or business outcome evidence yet.

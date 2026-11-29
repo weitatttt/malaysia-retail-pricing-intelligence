@@ -1,0 +1,87 @@
+table ReplayWorkload
+	lineageTag: bb7d73f0-0f8d-5c4b-ab49-406c2fc6da36
+
+	measure 'Replay pricing cases' = SUM('ReplayWorkload'[pricing_queue])
+		formatString: 0
+		lineageTag: 63b52e8b-dc30-56ee-ae65-8968e5517c02
+
+	measure 'Replay verification cases' = SUM('ReplayWorkload'[verification_queue])
+		formatString: 0
+		lineageTag: 549db4c7-c62f-56aa-8e0e-dd3ead83253d
+
+	column as_of
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 852e3e4c-fedb-5a6b-9844-1cedf3713db6
+		summarizeBy: none
+		sourceColumn: as_of
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column series
+		dataType: int64
+		formatString: 0
+		lineageTag: 87c3b209-b2b7-5648-b7a8-9f04b4da4fad
+		summarizeBy: none
+		sourceColumn: series
+
+	column pricing_queue
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a5d79ad-ddcb-503b-a839-9999e986625c
+		summarizeBy: none
+		sourceColumn: pricing_queue
+
+	column verification_queue
+		dataType: int64
+		formatString: 0
+		lineageTag: d4b8842c-e79b-529e-8038-de1f03ddf37f
+		summarizeBy: none
+		sourceColumn: verification_queue
+
+	column new_to_previous_day
+		dataType: int64
+		formatString: 0
+		lineageTag: 172cc9ef-760d-5c28-89c8-699bedd5a4cf
+		summarizeBy: none
+		sourceColumn: new_to_previous_day
+
+	column removed_from_previous_day
+		dataType: int64
+		formatString: 0
+		lineageTag: d01860c4-7b67-5c3e-9b9f-1abba046a67b
+		summarizeBy: none
+		sourceColumn: removed_from_previous_day
+
+	column first_seen_in_replay
+		dataType: int64
+		formatString: 0
+		lineageTag: 21b18392-4ffa-5156-8cfc-f2479d43da27
+		summarizeBy: none
+		sourceColumn: first_seen_in_replay
+
+	column queue_jaccard_previous_day
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 1749cf64-f530-5a0b-b22f-ee26f9ffa9a5
+		summarizeBy: none
+		sourceColumn: queue_jaccard_previous_day
+
+	column top_k_overlap_previous_day
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c86808d-f898-5b14-a5b4-d4a5dc3934b7
+		summarizeBy: none
+		sourceColumn: top_k_overlap_previous_day
+
+	partition ReplayWorkload = m
+		mode: import
+		source =
+				let
+				    Raw = Csv.Document(File.Contents("__PRICECATCHER_DASHBOARD_DIR__\ReplayWorkload.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"as_of", "series", "pricing_queue", "verification_queue", "new_to_previous_day", "removed_from_previous_day", "first_seen_in_replay", "queue_jaccard_previous_day", "top_k_overlap_previous_day"}),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"as_of", type date}, {"series", Int64.Type}, {"pricing_queue", Int64.Type}, {"verification_queue", Int64.Type}, {"new_to_previous_day", Int64.Type}, {"removed_from_previous_day", Int64.Type}, {"first_seen_in_replay", Int64.Type}, {"queue_jaccard_previous_day", type number}, {"top_k_overlap_previous_day", Int64.Type}}, "en-US")
+				in
+				    Typed
+

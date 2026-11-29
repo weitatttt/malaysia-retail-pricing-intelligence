@@ -1,0 +1,11 @@
+﻿cohort,outcome,occurrences
+persistence_gate_pass,insufficient_future_evidence,53
+persistence_gate_pass,future_extreme_requires_verification,8
+persistence_gate_pass,observed_gap_not_persistent,21
+persistence_gate_pass,observed_gap_persists,65
+persistence_gate_pass,right_censored,75
+persistence_gate_fail,insufficient_future_evidence,37
+persistence_gate_fail,observed_gap_persists,28
+persistence_gate_fail,observed_gap_not_persistent,26
+persistence_gate_fail,future_extreme_requires_verification,3
+persistence_gate_fail,right_censored,56

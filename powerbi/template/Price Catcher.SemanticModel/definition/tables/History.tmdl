@@ -1,0 +1,167 @@
+table History
+	lineageTag: d9c28fba-260c-57a7-80a6-b693e0d68377
+
+	measure 'Observed days' = COUNTROWS('History')
+		formatString: 0
+		lineageTag: be581be9-574b-5dfe-9969-b70bb3dfd8bc
+
+	measure 'Eligible observations' = COALESCE(CALCULATE([Observed days], KEEPFILTERS('History'[status] = "eligible")), 0)
+		formatString: 0
+		lineageTag: fe9d383f-258e-5dcd-b1d2-330039274057
+
+	measure 'History observed price' = ```
+			
+			        IF(
+			            HASONEVALUE('Cases'[case_id]) &&
+			            HASONEVALUE('History'[observation_id]),
+			            SELECTEDVALUE('History'[price])
+			        )
+			```
+		formatString: "RM "#,0.00
+		lineageTag: abbf29b3-ee93-54f1-b7c6-4e370b06a5ce
+
+	measure 'History benchmark price' = ```
+			
+			        IF(
+			            HASONEVALUE('Cases'[case_id]) &&
+			            HASONEVALUE('History'[observation_id]),
+			            SELECTEDVALUE('History'[benchmark])
+			        )
+			```
+		formatString: "RM "#,0.00
+		lineageTag: 23ce3e70-ec1d-51eb-ac5f-0566bc07dc1b
+
+	column observation_id
+		dataType: string
+		lineageTag: 3d97cb9f-03df-51de-a36c-1cacb1ec6997
+		summarizeBy: none
+		sourceColumn: observation_id
+
+	column case_id
+		dataType: string
+		lineageTag: c0e85d3f-39ed-54a2-9a23-a33ede847591
+		summarizeBy: none
+		sourceColumn: case_id
+
+	column scenario
+		dataType: string
+		lineageTag: 6abc81a9-c322-5501-a8e9-c2c548d54f40
+		summarizeBy: none
+		sourceColumn: scenario
+
+	column premise_code
+		dataType: string
+		lineageTag: 8ccf8861-75a5-5aa5-8879-6ef472d25c95
+		summarizeBy: none
+		sourceColumn: premise_code
+
+	column item_code
+		dataType: string
+		lineageTag: 3c17a694-3351-54d8-858d-42176d717bfa
+		summarizeBy: none
+		sourceColumn: item_code
+
+	column day
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 02d97b47-9c6a-55d3-9445-b5d8d1c8dd96
+		summarizeBy: none
+		sourceColumn: day
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column district
+		dataType: string
+		lineageTag: a9d72b7b-b42c-5cd3-bf05-3362eeae3b03
+		summarizeBy: none
+		sourceColumn: district
+
+	column target_banner
+		dataType: string
+		lineageTag: 621c24e8-170f-5536-87e6-df700651e7c7
+		summarizeBy: none
+		sourceColumn: target_banner
+
+	column price
+		dataType: double
+		formatString: "RM "#,0.00;"-RM "#,0.00;"RM "0.00
+		lineageTag: c8ac6513-b200-592b-b138-d493e8391018
+		summarizeBy: none
+		sourceColumn: price
+
+	column benchmark
+		dataType: double
+		formatString: "RM "#,0.00;"-RM "#,0.00;"RM "0.00
+		lineageTag: 70c40e26-50bb-5bba-96aa-243739b28779
+		summarizeBy: none
+		sourceColumn: benchmark
+
+	column gap_rm
+		dataType: double
+		formatString: "RM "#,0.00;"-RM "#,0.00;"RM "0.00
+		lineageTag: 03ce73c6-a94f-5789-9444-c08a701ab168
+		summarizeBy: none
+		sourceColumn: gap_rm
+
+	column gap_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: bbd7d521-460e-5c5a-9f31-243a59ad0b51
+		summarizeBy: none
+		sourceColumn: gap_pct
+
+	column status
+		dataType: string
+		lineageTag: 5b9cdb49-ef71-5990-aa27-43530127aec4
+		summarizeBy: none
+		sourceColumn: status
+
+	column banners
+		dataType: int64
+		formatString: 0
+		lineageTag: ff58b576-2636-53d6-b6d6-c6c678001398
+		summarizeBy: none
+		sourceColumn: banners
+
+	column outlets
+		dataType: int64
+		formatString: 0
+		lineageTag: 9427bfe2-8727-5365-b813-698a51bae429
+		summarizeBy: none
+		sourceColumn: outlets
+
+	column external_banner_ids
+		dataType: string
+		lineageTag: 1e780345-2cc3-5f3c-a4a1-47aff4e24b94
+		summarizeBy: none
+		sourceColumn: external_banner_ids
+
+	column in_window
+		dataType: boolean
+		lineageTag: 471771c6-60ec-535b-a7d2-ffc10dd8d7fd
+		summarizeBy: none
+		sourceColumn: in_window
+
+	column gap_fraction
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: dac7f24a-f8a1-5dc5-b69b-7e8d4de968ac
+		summarizeBy: none
+		sourceColumn: gap_fraction
+
+	partition History = m
+		mode: import
+		source =
+				let
+				    PC_HistoryRaw = Csv.Document(File.Contents("__PRICECATCHER_DASHBOARD_DIR__\History.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PC_HistoryHeaders = Table.PromoteHeaders(PC_HistoryRaw, [PromoteAllScalars=true]),
+				    PC_HistoryNulls = Table.ReplaceValue(PC_HistoryHeaders, "", null, Replacer.ReplaceValue, {"observation_id", "case_id", "scenario", "premise_code", "item_code", "day", "district", "target_banner", "price", "benchmark", "gap_rm", "gap_pct", "status", "banners", "outlets", "external_banner_ids", "in_window", "gap_fraction"}),
+				    PC_HistoryLogical = Table.TransformColumns(PC_HistoryNulls, {{"in_window", each if _ = null then null else Logical.FromText(Text.Lower(Text.Trim(_))), type nullable logical}}),
+				    PC_HistoryTyped = Table.TransformColumnTypes(PC_HistoryLogical, {{"observation_id", type text}, {"case_id", type text}, {"scenario", type text}, {"premise_code", type text}, {"item_code", type text}, {"day", type date}, {"district", type text}, {"target_banner", type text}, {"price", type number}, {"benchmark", type number}, {"gap_rm", type number}, {"gap_pct", type number}, {"status", type text}, {"banners", Int64.Type}, {"outlets", Int64.Type}, {"external_banner_ids", type text}, {"in_window", type logical}, {"gap_fraction", type number}}, "en-US")
+				in
+				    PC_HistoryTyped
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
